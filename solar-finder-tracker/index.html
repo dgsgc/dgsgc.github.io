@@ -296,7 +296,7 @@ header .wrap { min-height: 72px; }
         <ul>
           <li><b>ESP32-S3 camera board</b> with PSRAM and a 24-pin camera socket. Its own USB-C gives power.</li>
           <li><b>OV2640 camera</b> with an M12 lens holder and a <b>16 mm M12 lens</b> (a field of about 13° × 10°).</li>
-          <li><b>Solar filter:</b> a printed cap and ring holding a 32 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
+          <li><b>Solar filter:</b> a printed cap and ring holding a 32–34 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
           <li><b>4-channel 5 V relay module</b> with optocoupled, low-level-trigger inputs.</li>
           <li><b>RJ12 screw-terminal breakout</b> and a <b>straight 6-wire RJ12 (6P6C) lead</b> to the mount's guide port.</li>
           <li>About 12 female-to-female jumper wires.</li>
@@ -329,7 +329,7 @@ header .wrap { min-height: 72px; }
 
     <h3>1 · The solar filter</h3>
     <ol>
-      <li>Cut a 32 mm square of certified ISO 12312-2 film. Eclipse-glasses lenses are often only about 32 mm tall.</li>
+      <li>Cut a 32–34 mm square of certified ISO 12312-2 film (33 mm is ideal). Eclipse-glasses lenses are often only about 32 mm tall.</li>
       <li>Hold it up to a lamp and look for pinholes or scratches. If you see any, use another piece.</li>
       <li>Fit it between the printed cap and ring, and push the cap onto the finder.</li>
     </ol>
@@ -365,7 +365,8 @@ header .wrap { min-height: 72px; }
     <ol>
       <li>Power it from USB-C, join its <b>SolarFinder</b> WiFi network and open <b>http://192.168.4.1</b> on your phone.</li>
       <li>Under <b>Tools › Relay test</b>, press RA+, RA−, DEC+ and DEC− in turn. Each relay should click on and let go after 3 s. A meter's continuity beeper between that line and Common should beep only during the pulse.</li>
-      <li>With the filter cap on, point it at a lamp through a sheet of paper: the live view should show one round disc.</li>
+      <li>Indoors, with the filter cap off, point it at a lamp through a sheet of paper: the live view should show one round disc. (Certified film lets through far too little light to see a lamp.) Put the cap back on before it goes anywhere near the Sun.</li>
+      <li>No relay should click while the board starts up or restarts.</li>
     </ol>
 
     <h3>6 · First time on the mount</h3>
@@ -374,7 +375,7 @@ header .wrap { min-height: 72px; }
       <li>For a mount without a DEC drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
       <li>Point at the Sun (GoTo Sun, or by the tube's shadow) and centre it in the <b>main camera</b> by hand. Then press <b>Set target here</b> and keep your hands off the rig for 2 s. It remembers this, so the finder doesn't need to be lined up exactly.</li>
       <li>Press <b>Start</b>. Keep the finder's page in front during a GoTo: at <b>SUN FOUND</b>, stop the GoTo, and once the Sun is still for 3 s the finder takes over.</li>
-      <li>The first time, it calibrates: it nudges each direction until the Sun moves, about 1–2 minutes each at half sidereal guide rate. Then it centres the Sun and holds it there.</li>
+      <li>The first time, it calibrates: it nudges each direction until the Sun has moved a little: about a minute per direction, 4–6 minutes in all at half sidereal guide rate. Then it centres the Sun and holds it there.</li>
       <li>After a meridian flip it notices the moves have changed and calibrates again by itself. Calibrate again by hand if you move or turn the finder.</li>
     </ol>
   </div>
