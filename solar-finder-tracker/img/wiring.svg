@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<rect width="1120" height="640" fill="#0f1216"/>
+<style>
+.box{fill:#171b21;stroke:#3a4250;stroke-width:1.6}
+.acc{stroke:#f2802e}
+.t{font-size:17px;font-weight:600;fill:#e6e9ee}
+.s{font-size:13px;fill:#a9b2bf}
+.p{font-size:14px;font-weight:600;fill:#e6e9ee}
+.pr{font-size:14px;font-weight:600;fill:#e6e9ee;text-anchor:end}
+.m{font-size:12.5px;fill:#a9b2bf}
+.w{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dot{stroke:#0f1216;stroke-width:1.5}
+</style>
+
+<!-- ESP32-S3 board -->
+<rect class="box acc" x="40" y="70" width="250" height="400" rx="14"/>
+<text class="t" x="60" y="102">ESP32-S3 camera board</text>
+<text class="s" x="60" y="122">OV2640, 16 mm lens, behind</text>
+<text class="s" x="60" y="139">the solar filter cap</text>
+<rect x="60" y="390" width="70" height="46" rx="8" fill="#0f1216" stroke="#3a4250"/>
+<text class="m" x="95" y="418" text-anchor="middle">USB-C</text>
+<text class="m" x="60" y="456">power from the rig</text>
+<g>
+<text class="pr" x="276" y="185">5V</text>
+<text class="pr" x="276" y="225">3V3</text>
+<text class="pr" x="276" y="265">GND</text>
+<text class="pr" x="276" y="315">GPIO 1</text>
+<text class="pr" x="276" y="350">GPIO 2</text>
+<text class="pr" x="276" y="385">GPIO 14</text>
+<text class="pr" x="276" y="420">GPIO 21</text>
+</g>
+
+<!-- relay module -->
+<rect class="box" x="420" y="70" width="270" height="400" rx="14"/>
+<text class="t" x="440" y="102">4-channel 5 V relay module</text>
+<text class="s" x="440" y="122">optocoupled, low-level trigger</text>
+<text class="p" x="434" y="185">JD-VCC</text>
+<text class="p" x="434" y="225">VCC</text>
+<text class="p" x="434" y="265">GND</text>
+<text class="p" x="434" y="315">IN1</text>
+<text class="p" x="434" y="350">IN2</text>
+<text class="p" x="434" y="385">IN3</text>
+<text class="p" x="434" y="420">IN4</text>
+<!-- four relays -->
+<g font-size="13">
+<rect x="545" y="150" width="125" height="58" rx="8" fill="#0f1216" stroke="#3a4250"/>
+<text class="m" x="556" y="176">Relay 1</text><text class="p" x="556" y="199" fill="#f2802e">RA+</text><text class="p" x="660" y="176" text-anchor="end">COM</text><text class="p" x="660" y="199" text-anchor="end">NO</text>
+<rect x="545" y="222" width="125" height="58" rx="8" fill="#0f1216" stroke="#3a4250"/>
+<text class="m" x="556" y="248">Relay 2</text><text class="p" x="556" y="271" fill="#f2802e">RA−</text><text class="p" x="660" y="248" text-anchor="end">COM</text><text class="p" x="660" y="271" text-anchor="end">NO</text>
+<rect x="545" y="294" width="125" height="58" rx="8" fill="#0f1216" stroke="#3a4250"/>
+<text class="m" x="556" y="320">Relay 3</text><text class="p" x="556" y="343" fill="#f2802e">DEC+</text><text class="p" x="660" y="320" text-anchor="end">COM</text><text class="p" x="660" y="343" text-anchor="end">NO</text>
+<rect x="545" y="366" width="125" height="58" rx="8" fill="#0f1216" stroke="#3a4250"/>
+<text class="m" x="556" y="392">Relay 4</text><text class="p" x="556" y="415" fill="#f2802e">DEC−</text><text class="p" x="660" y="392" text-anchor="end">COM</text><text class="p" x="660" y="415" text-anchor="end">NO</text>
+</g>
+<text class="m" x="440" y="452">NC terminals stay empty</text>
+
+<!-- RJ12 breakout -->
+<rect class="box" x="850" y="150" width="230" height="290" rx="14"/>
+<text class="t" x="870" y="182">RJ12 breakout</text>
+<text class="s" x="870" y="202">screw terminals</text>
+<text class="p" x="866" y="245">2 · Common</text>
+<text class="p" x="866" y="285">3 · RA+</text>
+<text class="p" x="866" y="325">4 · DEC+</text>
+<text class="p" x="866" y="365">5 · DEC−</text>
+<text class="p" x="866" y="405">6 · RA−</text>
+<text class="m" x="866" y="428">1 · not used</text>
+
+<!-- wires: power -->
+<path class="w" d="M290 180H420" stroke="#e25b4b"/>
+<path class="w" d="M290 220H420" stroke="#e0a43a"/>
+<path class="w" d="M290 260H420" stroke="#8a94a3"/>
+<!-- wires: signals -->
+<path class="w" d="M290 310H420" stroke="#f2d35b"/>
+<path class="w" d="M290 345H420" stroke="#4fb06d"/>
+<path class="w" d="M290 380H420" stroke="#5b8ff0"/>
+<path class="w" d="M290 415H420" stroke="#b58cf0"/>
+<!-- COM bus to Common -->
+<path class="w" d="M670 171H710V387M670 243H710M670 315H710M670 387H710M710 240H850" stroke="#c9d1ff"/>
+<!-- NO lines -->
+<path class="w" d="M670 194H780V280H850" stroke="#f2d35b"/>
+<path class="w" d="M670 266H740V462H830V400H850" stroke="#4fb06d"/>
+<path class="w" d="M670 338H760V320H850" stroke="#5b8ff0"/>
+<path class="w" d="M670 410H800V360H850" stroke="#b58cf0"/>
+<g fill="#f2802e" class="dot">
+<circle cx="290" cy="180" r="5"/><circle cx="290" cy="220" r="5"/><circle cx="290" cy="260" r="5"/><circle cx="290" cy="310" r="5"/><circle cx="290" cy="345" r="5"/><circle cx="290" cy="380" r="5"/><circle cx="290" cy="415" r="5"/>
+<circle cx="420" cy="180" r="5"/><circle cx="420" cy="220" r="5"/><circle cx="420" cy="260" r="5"/><circle cx="420" cy="310" r="5"/><circle cx="420" cy="345" r="5"/><circle cx="420" cy="380" r="5"/><circle cx="420" cy="415" r="5"/>
+<circle cx="850" cy="240" r="5"/><circle cx="850" cy="280" r="5"/><circle cx="850" cy="320" r="5"/><circle cx="850" cy="360" r="5"/><circle cx="850" cy="400" r="5"/>
+<circle cx="670" cy="171" r="4"/><circle cx="670" cy="194" r="4"/><circle cx="670" cy="243" r="4"/><circle cx="670" cy="266" r="4"/><circle cx="670" cy="315" r="4"/><circle cx="670" cy="338" r="4"/><circle cx="670" cy="387" r="4"/><circle cx="670" cy="410" r="4"/><circle cx="710" cy="240" r="4" fill="#c9d1ff"/>
+</g>
+
+<!-- lead to the mount -->
+<path d="M965 440V520" stroke="#f2802e" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<rect class="box" x="880" y="520" width="170" height="64" rx="12"/>
+<text class="t" x="965" y="548" text-anchor="middle">Mount</text>
+<text class="s" x="965" y="568" text-anchor="middle">ST-4 guide port</text>
+<text class="m" x="976" y="490">6-wire straight</text>
+<text class="m" x="976" y="506">RJ12 lead</text>
+
+<!-- notes -->
+<text class="m" x="40" y="530">Remove the relay module's JD-VCC jumper: JD-VCC to 5V (relay coils), VCC to 3V3 (inputs).</text>
+<text class="m" x="40" y="549">No JD-VCC jumper on yours? VCC to 5V, and check each relay lets go when its input is high.</text>
+<text class="m" x="40" y="568">GPIO numbers are provisional until the ESP32-S3 board has been tested: the guide will confirm them.</text>
+<text class="m" x="40" y="587">RJ12 pins as in the ST-4 standard. Some breakouts print their terminals in reverse order: check with a meter.</text>
+</svg>

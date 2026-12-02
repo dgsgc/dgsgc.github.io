@@ -59,6 +59,7 @@ header nav a:hover { color: var(--text); }
        text-decoration: none; border: 1px solid #3c434e; color: var(--text); background: #20252c; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #1a0c02; }
 .btn:hover { filter: brightness(1.1); }
+button.btn { font-family: inherit; cursor: pointer; }
 .btn .sub { font-weight: 400; font-size: 13px; opacity: .8; }
 
 /* screenshots */
@@ -90,15 +91,16 @@ header nav a:hover { color: var(--text); }
 .steps p { color: var(--text2); margin: 0; }
 
 /* settings pop-up */
-dialog#settings { width: min(720px, calc(100vw - 32px)); max-height: min(86vh, 900px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--r);
+dialog#guide { width: min(720px, calc(100vw - 32px)); max-height: min(86vh, 900px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--r);
   background: linear-gradient(180deg, #181c22, #121519); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-dialog#settings::backdrop { background: rgba(5,7,9,.7); backdrop-filter: blur(2px); }
+dialog#guide::backdrop { background: rgba(5,7,9,.7); backdrop-filter: blur(2px); }
 .dlg-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px;
   background: #181c22; border-bottom: 1px solid var(--line); }
 .dlg-head h2 { margin: 0; font-size: 21px; }
 .dlg-x { background: none; border: 1px solid var(--line); color: var(--text2); border-radius: 8px; width: 34px; height: 34px; font-size: 22px; line-height: 1; cursor: pointer; }
 .dlg-x:hover { color: var(--text); }
 .dlg-body { padding: 16px 20px 22px; font-size: 15.5px; }
+.dlg-body ol { margin: 0 0 6px; padding-left: 22px; color: var(--text2); } .dlg-body li { margin-bottom: 6px; } .dlg-body p { margin: 0 0 10px; } .dlg-body .safety p { margin: 0; }
 .dlg-body h3 { margin: 20px 0 8px; font-size: 15px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
 .dlg-body dl { margin: 0; display: grid; grid-template-columns: 11em 1fr; gap: 8px 16px; }
 .dlg-body dt { font-weight: 600; }
@@ -292,15 +294,18 @@ header .wrap { min-height: 72px; }
     <div class="builds one">
       <div class="card"><h3>Parts <span class="price">about £30–40</span></h3>
         <ul>
-          <li>ESP32-S3 camera board with PSRAM</li>
-          <li>OV2640 camera with a 16 mm M12 lens</li>
-          <li>Printed filter cap and ring holding a 32 mm square of certified solar film</li>
-          <li>4-channel 5 V opto-isolated relay module</li>
-          <li>RJ12 screw breakout and a 6-wire lead to the ST-4 port</li>
-          <li>Jumper wires and USB-C power</li>
-        </ul></div>
+          <li><b>ESP32-S3 camera board</b> with PSRAM and a 24-pin camera socket. Its own USB-C gives power.</li>
+          <li><b>OV2640 camera</b> with an M12 lens holder and a <b>16 mm M12 lens</b> (a field of about 13° × 10°).</li>
+          <li><b>Solar filter:</b> a printed cap and ring holding a 32 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
+          <li><b>4-channel 5 V relay module</b> with optocoupled, low-level-trigger inputs.</li>
+          <li><b>RJ12 screw-terminal breakout</b> and a <b>straight 6-wire RJ12 (6P6C) lead</b> to the mount's guide port.</li>
+          <li>About 12 female-to-female jumper wires.</li>
+          <li>A USB-C cable to any USB port, hub or power bank on the rig (400 mA at most).</li>
+        </ul>
+        <div class="btns"><button class="btn primary" type="button" id="open-guide">Build guide</button></div></div>
     </div>
-    <p class="small" style="margin-top:18px">Parts lists, wiring and the printed parts will come with the code.</p>
+    <figure class="diag"><a class="zoom" href="img/wiring.svg"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring: the ESP32-S3 board's 5V, 3V3, GND and four GPIO pins to the relay module; each relay's COM to RJ12 pin 2, and its NO to RA+, RA−, DEC+ or DEC−; a 6-wire lead to the mount's ST-4 port" loading="lazy"></a><figcaption>The wiring. Click to see it large. The relays connect the guide lines the way a hand controller's buttons do, so the finder and the mount share nothing electrically.</figcaption></figure>
+    <p class="small" style="margin-top:18px">The firmware and the printed filter cap will come with the code. The GPIO numbers are provisional until the ESP32-S3 board has been tested.</p>
   </div>
 </section>
 
@@ -317,6 +322,66 @@ header .wrap { min-height: 72px; }
 </section>
 </main>
 
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="dlg-head"><h2 id="guide-title">Build guide</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
+  <div class="dlg-body">
+    <div class="safety" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>The solar film goes on first, every time</b>, and the main scope needs its own proper solar filter. Never look at the Sun through the rig.</p></div></div>
+
+    <h3>1 · The solar filter</h3>
+    <ol>
+      <li>Cut a 32 mm square of certified ISO 12312-2 film. Eclipse-glasses lenses are often only about 32 mm tall.</li>
+      <li>Hold it up to a lamp and look for pinholes or scratches. If you see any, use another piece.</li>
+      <li>Fit it between the printed cap and ring, and push the cap onto the finder.</li>
+    </ol>
+
+    <h3>2 · Camera and board</h3>
+    <ol>
+      <li>Fit the OV2640 with its 16 mm lens to the board's camera socket.</li>
+      <li>Connect the board's USB-C to a computer for the first firmware install (instructions come with the code). Later updates go over WiFi.</li>
+    </ol>
+
+    <h3>3 · Board to relay module</h3>
+    <p>Follow the wiring diagram, with jumper wires:</p>
+    <dl>
+      <dt>5V</dt><dd>to the relay module's JD-VCC (relay coils), with the JD-VCC jumper removed</dd>
+      <dt>3V3</dt><dd>to VCC (the inputs)</dd>
+      <dt>GND</dt><dd>to GND</dd>
+      <dt>GPIO 1, 2, 14, 21</dt><dd>to IN1 (RA+), IN2 (RA−), IN3 (DEC+), IN4 (DEC−). Provisional until the S3 board is tested.</dd>
+    </dl>
+    <p class="muted">If your relay module has no JD-VCC jumper, connect VCC to 5V instead, and check that each relay lets go when its input is high.</p>
+
+    <h3>4 · Relays to the RJ12 breakout</h3>
+    <dl>
+      <dt>Every COM</dt><dd>linked together, to pin 2 (Common)</dd>
+      <dt>Relay 1 NO</dt><dd>pin 3 (RA+)</dd>
+      <dt>Relay 2 NO</dt><dd>pin 6 (RA−)</dd>
+      <dt>Relay 3 NO</dt><dd>pin 4 (DEC+)</dd>
+      <dt>Relay 4 NO</dt><dd>pin 5 (DEC−)</dd>
+      <dt>NC, pin 1</dt><dd>left empty</dd>
+    </dl>
+    <p class="muted">Pin numbers follow the ST-4 standard. Some breakouts print their terminals in reverse order, so check with a meter which terminal goes to which pin of the lead. Then plug a straight 6-wire RJ12 lead into the mount's guide port.</p>
+
+    <h3>5 · Checks on the bench</h3>
+    <ol>
+      <li>Power it from USB-C, join its <b>SolarFinder</b> WiFi network and open <b>http://192.168.4.1</b> on your phone.</li>
+      <li>Under <b>Tools › Relay test</b>, press RA+, RA−, DEC+ and DEC− in turn. Each relay should click on and let go after 3 s. A meter's continuity beeper between that line and Common should beep only during the pulse.</li>
+      <li>With the filter cap on, point it at a lamp through a sheet of paper: the live view should show one round disc.</li>
+    </ol>
+
+    <h3>6 · First time on the mount</h3>
+    <ol>
+      <li>Put the solar filters on the main scope and the finder. Mount the finder on the scope, and plug the lead into the guide port.</li>
+      <li>For a mount without a DEC drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
+      <li>Point at the Sun (GoTo Sun, or by the tube's shadow) and centre it in the <b>main camera</b> by hand. Then press <b>Set target here</b> and keep your hands off the rig for 2 s. It remembers this, so the finder doesn't need to be lined up exactly.</li>
+      <li>Press <b>Start</b>. Keep the finder's page in front during a GoTo: at <b>SUN FOUND</b>, stop the GoTo, and once the Sun is still for 3 s the finder takes over.</li>
+      <li>The first time, it calibrates: it nudges each direction until the Sun moves, about 1–2 minutes each at half sidereal guide rate. Then it centres the Sun and holds it there.</li>
+      <li>After a meridian flip it notices the moves have changed and calibrates again by itself. Calibrate again by hand if you move or turn the finder.</li>
+    </ol>
+  </div>
+</dialog>
+
+<dialog id="zoom" aria-label="Larger drawing"><img alt=""><div class="zbar"><span id="zoomCap"></span><button type="button" id="zoomClose" aria-label="Close">×</button></div></dialog>
+
 <footer>
   <div class="wrap">
     <a class="foot-brand" href="#" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg>Solar Finder &amp; Tracker</a>
@@ -328,6 +393,29 @@ header .wrap { min-height: 72px; }
   </div>
 </footer>
 
+<script>
+(() => {
+  const g = document.getElementById("guide"), o = document.getElementById("open-guide");
+  if (g && o && typeof g.showModal === "function") {
+    o.addEventListener("click", () => { g.showModal(); g.scrollTop = 0; });
+    g.querySelector(".dlg-x").addEventListener("click", () => g.close());
+    g.addEventListener("click", e => { if (e.target === g) g.close(); });
+  }
+  const d = document.getElementById("zoom");
+  if (!d || typeof d.showModal !== "function") return;
+  const img = d.querySelector("img"), cap = document.getElementById("zoomCap");
+  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    img.src = a.href; img.alt = a.querySelector("img").alt;
+    const fc = a.closest("figure"); cap.textContent = fc ? fc.querySelector("figcaption").textContent : "";
+    d.showModal(); d.scrollTop = 0;
+  }));
+  const close = () => d.close();
+  document.getElementById("zoomClose").addEventListener("click", close);
+  img.addEventListener("click", close);
+  d.addEventListener("click", e => { if (e.target === d) close(); });
+})();
+</script>
 <script>
 (function () {
   var h = document.querySelector('header'), b = h && h.querySelector('.menu-btn');
