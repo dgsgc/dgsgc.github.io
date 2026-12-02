@@ -222,6 +222,7 @@ header .wrap { min-height: 72px; }
 .grid2.phones { max-width: 620px; }
 .strip { margin-top: 34px; }
 .builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+.builds.one { grid-template-columns: minmax(0, 620px); }
 .card h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .card h3 .price { font-size: 15px; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .card ul { margin: 10px 0 0; padding-left: 20px; color: var(--text2); }
@@ -275,22 +276,21 @@ header .wrap { min-height: 72px; }
 
 <section id="phone">
   <div class="wrap">
-    <h2>On your phone, and on its own screen</h2>
+    <h2>On your phone</h2>
     <p class="muted">The phone page has a daylight look for sunshine and a dark one.</p>
     <div class="grid2 phones">
       <div><div class="shot phone"><img src="img/waiting-day.jpg" width="600" height="1298" alt="The phone page in daylight: the Sun found and ready to centre" loading="lazy"></div><p class="cap">Daylight look: Sun found, and it tells you when to stop the GoTo.</p></div>
       <div><div class="shot phone"><img src="img/holding-dark.jpg" width="600" height="1298" alt="The phone page in the dark look: holding the Sun 1.6 arcminutes from centre" loading="lazy"></div><p class="cap">Dark look: holding the Sun in the middle.</p></div>
     </div>
-    <figure class="diag strip"><img src="img/screens.jpg" width="1440" height="349" alt="The full build's small screen: waiting for the Sun, calibrating, and holding" loading="lazy"><figcaption>The full build's own screen, for a glance at the rig: waiting, calibrating, holding. These are mock-ups of the screen; there's no case yet.</figcaption></figure>
   </div>
 </section>
 
 <section id="build">
   <div class="wrap">
     <h2>Build it</h2>
-    <p class="muted">Two builds on an ESP32-S3 camera board. Both plug together with jumper wires, with no soldering.</p>
-    <div class="builds">
-      <div class="card"><h3>Minimal <span class="price">about £30–40</span></h3><p class="intro">Run from your phone.</p>
+    <p class="muted">One small build on an ESP32-S3 camera board, run from your phone. It plugs together with jumper wires, with no soldering.</p>
+    <div class="builds one">
+      <div class="card"><h3>Parts <span class="price">about £30–40</span></h3>
         <ul>
           <li>ESP32-S3 camera board with PSRAM</li>
           <li>OV2640 camera with a 16 mm M12 lens</li>
@@ -298,13 +298,6 @@ header .wrap { min-height: 72px; }
           <li>4-channel 5 V opto-isolated relay module</li>
           <li>RJ12 screw breakout and a 6-wire lead to the ST-4 port</li>
           <li>Jumper wires and USB-C power</li>
-        </ul></div>
-      <div class="card"><h3>Full <span class="price">about £10–15 more</span></h3><p class="intro">Everything in the minimal build, plus its own controls on the shaded back face.</p>
-        <ul>
-          <li>2.4″ landscape TFT screen</li>
-          <li>EC11 rotary knob module and knob cap</li>
-          <li>Active buzzer</li>
-          <li>RGB status light</li>
         </ul></div>
     </div>
     <p class="small" style="margin-top:18px">Parts lists, wiring and the printed parts will come with the code.</p>
@@ -317,7 +310,7 @@ header .wrap { min-height: 72px; }
     <table class="spec">
       <tr><td>Tested on the bench</td><td>Finding a bright disc (a lamp), focus, the filter cap.</td></tr>
       <tr><td>Tested on a simulated mount</td><td>All 16 test runs pass: calibration, centring, holding, meridian flips, bad seeing, backlash and RA-only. A meridian-flip bug and two calibration problems were found and fixed this way.</td></tr>
-      <tr><td>Not yet</td><td>A real mount, the Sun, PC mode, the ESP32-S3 builds themselves, and a case.</td></tr>
+      <tr><td>Not yet</td><td>A real mount, the Sun, PC mode, the ESP32-S3 build itself, and a case.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
