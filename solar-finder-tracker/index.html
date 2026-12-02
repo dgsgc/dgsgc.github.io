@@ -297,8 +297,8 @@ header .wrap { min-height: 72px; }
     <div class="builds one">
       <div class="card"><h3>Parts <span class="price">about £30–40</span></h3>
         <ul>
-          <li><b>ESP32-S3 camera board</b> with PSRAM and a 24-pin camera socket. Its own USB-C gives power.</li>
-          <li><b>OV2640 camera</b> with an M12 lens holder and a <b>16 mm M12 lens</b> (a field of about 13° × 10°).</li>
+          <li><b>ESP32-S3 camera board</b> with PSRAM and a 24-pin camera socket. Its own USB-C gives power. Choose one with its header pins already fitted, to keep it solder-free.</li>
+          <li><b>OV2640 camera</b> with an M12 lens holder and a <b>16 mm M12 lens</b> (a field of about 13° × 10°). The camera that comes with most S3 boards has a short, wide fixed lens, so buy this one as well.</li>
           <li><b>Solar filter:</b> a printed cap and ring holding a 32–34 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
           <li><b>4-channel 5 V relay module</b> with optocoupled, low-level-trigger inputs.</li>
           <li><b>RJ12 screw-terminal breakout</b> and a <b>straight 6-wire RJ12 (6P6C) lead</b> to the mount's guide port.</li>
@@ -316,9 +316,10 @@ header .wrap { min-height: 72px; }
   <div class="wrap">
     <h2>Where it's at</h2>
     <table class="spec">
-      <tr><td>Tested on the bench</td><td>Finding a bright disc (a lamp), focus, the filter cap.</td></tr>
+      <tr><td>Tested on the bench</td><td>Finding a bright disc (a lamp), focus, the filter cap, taking over after a GoTo, and noticing when the mount is knocked.</td></tr>
       <tr><td>Tested on a simulated mount</td><td>All 16 test runs pass: calibration, centring, holding, meridian flips, bad seeing, backlash and RA-only. A meridian-flip bug and two calibration problems were found and fixed this way.</td></tr>
       <tr><td>Not yet</td><td>A real mount, the Sun, PC mode, the ESP32-S3 build itself, and a case.</td></tr>
+      <tr><td>Next</td><td>The ESP32-S3 board (on order), then the first test on the Sun.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
@@ -343,7 +344,13 @@ header .wrap { min-height: 72px; }
       <li>Connect the board's USB-C to a computer for the first firmware install (instructions come with the code). Later updates go over WiFi.</li>
     </ol>
 
-    <h3>3 · Board to relay module</h3>
+    <h3>3 · Focus</h3>
+    <ol>
+      <li>Indoors with the filter cap off, focus on something far away (out of a window), using the sharpness number on the page.</li>
+      <li>Final focus is on the Sun (step 7). Then lock the lens with its nut or a dab of glue.</li>
+    </ol>
+
+    <h3>4 · Board to relay module</h3>
     <p>Follow the wiring diagram, with jumper wires:</p>
     <dl>
       <dt>5V</dt><dd>to the relay module's JD-VCC (relay coils), with the JD-VCC jumper removed</dd>
@@ -353,7 +360,7 @@ header .wrap { min-height: 72px; }
     </dl>
     <p class="muted">If your relay module has no JD-VCC jumper, connect VCC to 5V instead, and check that each relay lets go when its input is high.</p>
 
-    <h3>4 · Relays to the RJ12 breakout</h3>
+    <h3>5 · Relays to the RJ12 breakout</h3>
     <dl>
       <dt>Every COM</dt><dd>linked together, to pin 2 (Common)</dd>
       <dt>Relay 1 NO</dt><dd>pin 3 (RA+)</dd>
@@ -364,7 +371,7 @@ header .wrap { min-height: 72px; }
     </dl>
     <p class="muted">Pin numbers follow the ST-4 standard. Some breakouts print their terminals in reverse order, so check with a meter which terminal goes to which pin of the lead. Then plug a straight 6-wire RJ12 lead into the mount's guide port.</p>
 
-    <h3>5 · Checks on the bench</h3>
+    <h3>6 · Checks on the bench</h3>
     <ol>
       <li>Power it from USB-C, join its <b>SolarFinder</b> WiFi network and open <b>http://192.168.4.1</b> on your phone.</li>
       <li>Under <b>Tools › Relay test</b>, press RA+, RA−, DEC+ and DEC− in turn. Each relay should click on and let go after 3 s. A meter's continuity beeper between that line and Common should beep only during the pulse.</li>
@@ -372,13 +379,15 @@ header .wrap { min-height: 72px; }
       <li>No relay should click while the board starts up or restarts.</li>
     </ol>
 
-    <h3>6 · First time on the mount</h3>
+    <h3>7 · First time on the mount</h3>
     <ol>
       <li>Put the solar filters on the main scope and the finder. Mount the finder on the scope, and plug the lead into the guide port.</li>
+      <li>Set the mount's guide speed to 0.5× (0.25× to 1× works).</li>
       <li>For a mount without a DEC drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
       <li>Point at the Sun (GoTo Sun, or by the tube's shadow) and centre it in the <b>main camera</b> by hand. Then press <b>Set target here</b> and keep your hands off the rig for 2 s. It remembers this, so the finder doesn't need to be lined up exactly.</li>
       <li>Press <b>Start</b>. Keep the finder's page in front during a GoTo: at <b>SUN FOUND</b>, stop the GoTo, and once the Sun is still for 3 s the finder takes over.</li>
-      <li>The first time, it calibrates: it nudges each direction until the Sun has moved a little: about a minute per direction, 4–6 minutes in all at half sidereal guide rate. Then it centres the Sun and holds it there.</li>
+      <li>The first time, it calibrates: it nudges each direction until the Sun has moved a little: about a minute per direction, 4–6 minutes in all at 0.5×. Then it centres the Sun: guiding moves at the guide speed, so from a GoTo that misses by a degree or so, calibrating and centring take 15–20 minutes. After that it holds the Sun within about an arcminute.</li>
+      <li>Final focus: turn the finder well away from the Sun, take the cap off, turn the lens about 1/8 turn, put the cap back on, aim again and compare the sharpness. Keep the best, then lock the lens. <b>Never take the cap off while the finder faces the Sun.</b></li>
       <li>After a meridian flip it notices the moves have changed and calibrates again by itself. Calibrate again by hand if you move or turn the finder.</li>
     </ol>
   </div>
