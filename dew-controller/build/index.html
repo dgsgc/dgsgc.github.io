@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build a Dew Controller: parts, firmware and wiring</title>
+<title>Build an Automatic Dew Controller (ADC): parts, firmware and wiring</title>
 <meta name="description" content="Build an ESP32 dew heater controller for one or two straps: parts, numbered wiring diagrams, firmware, testing and settings.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%2362c3e6' stroke-width='2.6'/%3E%3Cpath d='M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z' fill='%2362c3e6'/%3E%3C/svg%3E">
 <style>
@@ -126,7 +126,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 </head>
 <body>
 <header><div class="wrap">
- <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z" fill="currentColor"/></svg>Dew Controller</a>
+ <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z" fill="currentColor"/></svg>Automatic Dew Controller</a>
  <span class="hlinks"><a class="suite" href="../">What it does</a><a class="suite" href="https://astroimagingtools.com/">Astro imaging tools</a></span>
 </div></header>
 
@@ -140,9 +140,9 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 </nav>
 <main id="top">
 <div class="wrap">
- <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Dew Controller</a><span aria-hidden="true">›</span><span aria-current="page">Build guide</span></nav>
- <h1>Build your Dew Controller</h1>
- <p class="lead">Answer a few questions about your build, buy the parts, install the firmware from this page, wire it with the numbered sheet, then test the sensor and set it up from your phone. New to it? See <a href="../">what the Dew Controller does</a> first.</p>
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Automatic Dew Controller</a><span aria-hidden="true">›</span><span aria-current="page">Build guide</span></nav>
+ <h1>Build your Automatic Dew Controller</h1>
+ <p class="lead">Answer a few questions about your build, buy the parts, install the firmware from this page, wire it with the numbered sheet, then test the sensor and set it up from your phone. New to it? See <a href="../">what the Automatic Dew Controller (ADC) does</a> first.</p>
 
  <section class="step" id="yours" aria-labelledby="yoursh">
   <div class="stephead"><span class="stepno">1</span><h2 id="yoursh">Your build</h2></div>
@@ -193,7 +193,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
    <li><b>Detect your board.</b> Pick its USB port when asked; Your build switches to the board it finds.<br>
     <button type="button" class="ibtn" id="detect">Connect and detect</button><span class="ires small" id="detres" aria-live="polite"></span></li>
    <li><b>Install and join your WiFi.</b> Pick the same port. On a new board, choose to erase it. When asked, enter your home WiFi: the box joins it and shows its address.<br>
-    <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install dew controller <span id="fwver"></span></button>
+    <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install ADC firmware <span id="fwver"></span></button>
      <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
      <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button></li>
    <li><b>Put your answers on the box.</b> Close the install window first, then pick the same port. The box takes the strap names, power limits and box name from <a href="#yours">Your build</a> and restarts.<br>
@@ -290,7 +290,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 </main>
 </div>
 
-<footer><div class="wrap">Dew Controller · part of Astro imaging tools · Build at your own risk: these straps draw several amps, so use a fused supply and 20 AWG wire for power and strap leads.</div></footer>
+<footer><div class="wrap">Automatic Dew Controller (ADC) · part of Astro imaging tools · Build at your own risk: these straps draw several amps, so use a fused supply and 20 AWG wire for power and strap leads.</div></footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <script>
@@ -399,12 +399,12 @@ $('q-m').addEventListener('change',e=>{st.m=e.target.value;st.b=BOARDS[st.m][0];
 for(const [id,k] of [['q-n','n'],['q-s','s']])
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
 
-function bomText(){return 'Dew controller, '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
+function bomText(){return 'Automatic Dew Controller (ADC), '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
 $('bomcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bomText());$('bommsg').textContent='Copied.';}catch(e){$('bommsg').textContent='Couldn\'t copy: select the table instead.';}});
 $('bomcsv').addEventListener('click',()=>{
  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
  const csv=[['Qty','Part','Look for','Notes','Optional'],...bomRows().map(r=>[r[0],r[1],r[2],r[3],r[4]?'yes':''])].map(r=>r.map(q).join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='dew-controller-'+key().replace('wiring-','')+'-bom.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='adc-'+key().replace('wiring-','')+'-bom.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
 
 render();
