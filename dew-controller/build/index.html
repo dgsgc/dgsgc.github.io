@@ -38,7 +38,7 @@ dialog#zoom[open]{display:flex}dialog#zoom::backdrop{background:rgba(5,7,9,.8)}
 .stephead{display:flex;align-items:center;gap:12px;margin:0 0 14px}.stephead h2{margin:0}
 .stepno{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--accent);background:rgba(98,195,230,.14);border:1px solid rgba(98,195,230,.4)}
 .step>.card{margin-top:0}.card>h3:first-child,.bomhead h3{margin:0 0 6px}
-.yours{margin:22px 0 0;border-color:rgba(98,195,230,.45)}.yours h2{margin:0 0 4px}.forline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:fit-content;max-width:100%;margin:2px 0 14px;padding:5px 12px 5px 5px;border:1px solid rgba(98,195,230,.45);background:rgba(98,195,230,.08);border-radius:var(--r-ctl);font-size:14px;color:var(--text-2)}.forline b{color:var(--text);font-weight:600}.forline .fortag{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 8px;border-radius:5px;text-transform:uppercase}.forline a{color:var(--link)}#setup tr.mine td{background:rgba(98,195,230,.08)}#setup tr.mine td:first-child{box-shadow:inset 3px 0 var(--accent)}#setup tr.mine td:first-child::after{content:attr(data-mine);display:block;font-size:13px;font-weight:600;color:var(--accent)}.wiresec{margin:22px 0 0}.wiresec h2{margin:0 0 4px}
+.yours{margin:0;border-color:rgba(98,195,230,.45)}.yours h2{margin:0 0 4px}.forline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:fit-content;max-width:100%;margin:2px 0 14px;padding:5px 12px 5px 5px;border:1px solid rgba(98,195,230,.45);background:rgba(98,195,230,.08);border-radius:var(--r-ctl);font-size:14px;color:var(--text-2)}.forline b{color:var(--text);font-weight:600}.forline .fortag{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 8px;border-radius:5px;text-transform:uppercase}.forline a{color:var(--link)}#setup tr.mine td{background:rgba(98,195,230,.08)}#setup tr.mine td:first-child{box-shadow:inset 3px 0 var(--accent)}#setup tr.mine td:first-child::after{content:attr(data-mine);display:block;font-size:13px;font-weight:600;color:var(--accent)}.wiresec{margin:22px 0 0}.wiresec h2{margin:0 0 4px}
 h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:-.02em;text-wrap:balance;max-width:900px}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
 h3{font-size:18px;margin:22px 0 6px}
@@ -85,12 +85,12 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .sheetcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--text-2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
 .card+.card{margin-top:14px}
-.wiregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:10px}.wiregrid .sheet{display:block;cursor:zoom-in}
+.wiregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:0}.wiregrid .sheet{display:block;cursor:zoom-in}
 @media(max-width:820px){.wiregrid{grid-template-columns:minmax(0,1fr)}}
 .readout{margin:16px 0 2px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(98,195,230,.08);border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:14.5px}.readout p{margin:0}.readout p+p{margin-top:4px;color:var(--text-2)}#q-sum{color:var(--text);font-weight:600}
-.pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:6px}.pfgrid .card{margin:0}.pfgrid h3{margin:0 0 6px}.pfgrid .steps{padding-left:1.3em;margin:10px 0 12px}
+.pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:0}.pfgrid .card{margin:0}.pfgrid h3{margin:0 0 6px}.pfgrid .steps{padding-left:1.3em;margin:10px 0 12px}
 @media(max-width:820px){.pfgrid{grid-template-columns:minmax(0,1fr)}}
-.bom{margin:18px 0 0}.bomhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.bomhead h2{margin:0}
+.bom{margin:0}.bomhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.bomhead h2{margin:0}
 .bom td:first-child{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.bom tr.opt td{color:var(--muted)}.bom tr.opt td:first-child{color:var(--muted);font-weight:400}
 .ibtn.quiet{background:none;border:1px solid var(--line);color:inherit}
 .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -255,7 +255,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 
 
 
-<section id="setup"><div class="wrap">
+<section id="setup" class="step"><div class="wrap">
  <div class="stephead"><span class="stepno">6</span><h2 id="setuph">Setup and settings</h2></div>
   <p class="forline"><span class="fortag">Your build</span><b class="forwhat"></b><a href="#yours">Change</a></p>
  <p>Open <code>http://dew-xxxx.local</code> (a new box is named after the end of its MAC address, shown when installing), or its IP address. With no home WiFi set, or none found within 20 seconds of power-up, the box starts its own hotspot <b>Dew-dew-xxxx</b>, password <b>dew-setup</b> until you change it: join it and open <code>http://192.168.4.1</code>. Under <b>Network and passwords</b>, set your WiFi, an update password and your own hotspot password. Under Settings, give the box a name, set <b>Channels in use</b>, name and enable each channel, and save. Restart after changing the network or the number of channels.</p>
@@ -273,7 +273,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  <p class="mut">Sensor outside the box, away from the straps and the ESP32's warmth, under a hood open at the bottom. Near the ESP32 it reads 2–5 °C high: the dew point stays right, but set <b>Air temp correction</b> (minus, towards the safe side) against a shaded thermometer outdoors. Box on the tube or top rail near the straps. Holes on the side facing down while imaging. Print in PETG, not PLA. Conformal-coat the boards if you can.</p>
 </div></section>
 
-<section id="trouble"><div class="wrap">
+<section id="trouble" class="step"><div class="wrap">
  <h2>Troubleshooting</h2>
  <div class="scroll"><table class="stack"><thead><tr><th>You see</th><th>Likely cause</th></tr></thead><tbody>
   <tr><td>FALLBACK, no readings</td><td>Sensor not found. Open <code>/api/i2c</code> on the box: an SHT31 lists 0x44, a BME280 0x76 or 0x77. Nothing listed: SDA and SCL swapped, a header pushed in but not soldered, or no 3V3.</td></tr>
