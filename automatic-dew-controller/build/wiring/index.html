@@ -225,9 +225,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let wiring=null,u=['obj','pri'];
-try{const q=JSON.parse(store.get('dew-qa')||'null');if(q&&Array.isArray(q.u))u=[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'];}catch(e){}
+try{const q=JSON.parse(store.get('adc-qa')||'null');if(q&&Array.isArray(q.u))u=[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'];}catch(e){}
 let st={n:'2',s:'12v',b:'devkit',m:'devkit38'};
-try{const s=JSON.parse(store.get('dew-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
+try{const s=JSON.parse(store.get('adc-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
 const key=()=>'wiring-'+st.b+'-'+st.n+'ch-'+st.s;
 const setSeg=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
 const what=()=>st.n+' strap'+(st.n>1?'s':'')+' ('+[0,1].slice(0,+st.n).map(i=>USES[u[i]]).join(', ')+') · '+(st.s==='usb'?'USB 5V':'12V')+' · '+BOARDS[st.m][1];
@@ -237,13 +237,13 @@ function progress(){const all=document.querySelectorAll('#check input'),d=docume
 function checklist(){
  const w=wiring&&wiring[key()];
  if(!w){$('check').innerHTML='<li>Loading the wire list…</li>';$('wagos').textContent='';progress();return;}
- const done=new Set((store.get('dew-ck-'+key())||'').split(',').filter(Boolean));
+ const done=new Set((store.get('adc-ck-'+key())||'').split(',').filter(Boolean));
  $('wagos').textContent=Object.entries(w.wagos).map(([g,v])=>g+' Wago: wires '+v.wires.join(', ')).join(' · ');
  $('check').innerHTML=w.wires.map(x=>'<li><input type="checkbox" id="ck'+x.n+'" data-n="'+x.n+'"'+(done.has(String(x.n))?' checked':'')+'><span class="sw" style="background:'+(COL[x.net]||'#888')+'"></span><label for="ck'+x.n+'">'+x.n+'. '+esc(x.text)+'</label></li>').join('');
  progress();
 }
-$('check').addEventListener('change',()=>{store.set('dew-ck-'+key(),[...document.querySelectorAll('#check input:checked')].map(i=>i.dataset.n).join(','));progress()});
-$('ckclear').addEventListener('click',()=>{store.set('dew-ck-'+key(),'');checklist()});
+$('check').addEventListener('change',()=>{store.set('adc-ck-'+key(),[...document.querySelectorAll('#check input:checked')].map(i=>i.dataset.n).join(','));progress()});
+$('ckclear').addEventListener('click',()=>{store.set('adc-ck-'+key(),'');checklist()});
 
 function render(){
  setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.m;
@@ -259,7 +259,7 @@ function render(){
  $('ampsnote').textContent=usb?'About 1A at 12V per 2A USB strap (through the buck), plus about 0.2A for the electronics.':'With typical 16W straps (about 1.35A each), plus about 0.2A for the electronics. Check your straps\' wattage: amps = watts ÷ 12.';
  $('vnote').textContent=usb?(n===2?'Two USB straps is the most one 5A buck can run. ':'')+'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':'Use a supply port that can give at least this, with some to spare.';
  checklist();
- store.set('dew-pick',JSON.stringify(st));
+ store.set('adc-pick',JSON.stringify(st));
 }
 $('q-m').innerHTML=FAMS.map(([f,l])=>'<optgroup label="'+l+'">'+Object.entries(BOARDS).filter(([,b])=>b[0]===f).map(([k,b])=>'<option value="'+k+'">'+esc(b[1])+'</option>').join('')+'</optgroup>').join('');
 $('q-m').addEventListener('change',e=>{st.m=e.target.value;st.b=BOARDS[st.m][0];render()});

@@ -258,7 +258,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 <section id="setup" class="step"><div class="wrap">
  <div class="stephead"><span class="stepno">6</span><h2 id="setuph">Setup and settings</h2></div>
   <p class="forline"><span class="fortag">Your build</span><b class="forwhat"></b><a href="#yours">Change</a></p>
- <p>Open <code>http://adc-xxxx.local</code> (a new box is named after the end of its MAC address, shown when installing), or its IP address. With no home WiFi set, or none found within 20 seconds of power-up, the box starts its own hotspot <b>ADC-adc-xxxx</b>, password <b>dew-setup</b> until you change it: join it and open <code>http://192.168.4.1</code>. Under <b>Network and passwords</b>, set your WiFi, an update password and your own hotspot password. Under Settings, give the box a name, set <b>Channels in use</b>, name and enable each channel, and save. Restart after changing the network or the number of channels.</p>
+ <p>Open <code>http://adc-xxxx.local</code> (a new box is named after the end of its MAC address, shown when installing), or its IP address. With no home WiFi set, or none found within 20 seconds of power-up, the box starts its own hotspot <b>ADC-adc-xxxx</b>, password <b>adc-setup</b> until you change it: join it and open <code>http://192.168.4.1</code>. Under <b>Network and passwords</b>, set your WiFi, an update password and your own hotspot password. Under Settings, give the box a name, set <b>Channels in use</b>, name and enable each channel, and save. Restart after changing the network or the number of channels.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>Strap on</th><th>Max power</th><th>Trickle</th><th>Why</th></tr></thead><tbody>
   <tr><td>Refractor objective</td><td>100%</td><td>10% above 50% RH</td><td>Keeps the lens a touch above air temperature all night</td></tr>
   <tr><td>RC or SCT secondary</td><td>100%</td><td>10% above 50% RH</td><td>Small, exposed, dews first</td></tr>
@@ -321,9 +321,9 @@ let wiring=null;
 const USES={obj:['Refractor objective','Objective',100,10],sec:['RC or SCT secondary','Secondary',100,10],pri:['RC or SCT primary','Primary',40,0],
  guide:['Guide scope or finder','Guide scope',100,10],lens:['Camera lens','Lens',100,10]};
 let qa={u:['obj','pri'],name:''};
-try{const q=JSON.parse(store.get('dew-qa')||'null');if(q&&Array.isArray(q.u))qa={u:[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'],name:String(q.name||'')};}catch(e){}
+try{const q=JSON.parse(store.get('adc-qa')||'null');if(q&&Array.isArray(q.u))qa={u:[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'],name:String(q.name||'')};}catch(e){}
 let st={n:'2',s:'12v',b:'devkit',m:'devkit38'};
-try{const s=JSON.parse(store.get('dew-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
+try{const s=JSON.parse(store.get('adc-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
 
 
 function key(){return 'wiring-'+st.b+'-'+st.n+'ch-'+st.s}
@@ -373,7 +373,7 @@ function questions(){
  $('q-mnote').textContent=bm[3]+'. Uses the '+BOARD[bm[0]]+' firmware and wiring sheet.';
  $('q-u1w').hidden=st.n!=='2';
  $('q-sum').textContent=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return 'Strap '+(i+1)+' "'+u[1]+'": max '+u[2]+'%, '+(u[3]?'trickle '+u[3]+'% above 50% RH':'no trickle')}).join(' · ');
- store.set('dew-qa',JSON.stringify(qa));
+ store.set('adc-qa',JSON.stringify(qa));
  if(typeof partsList==='function')partsList();
 }
 for(const i of [0,1]){
@@ -383,7 +383,7 @@ for(const i of [0,1]){
  sel.addEventListener('change',()=>{qa.u[i]=sel.value;questions()});
 }
 $('q-name').value=qa.name;
-$('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('dew-qa',JSON.stringify(qa))});
+$('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('adc-qa',JSON.stringify(qa))});
 
 function render(){
  questions();
@@ -391,7 +391,7 @@ function render(){
  $('sheet').src=src;
  $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
  partsList();
- store.set('dew-pick',JSON.stringify(st));
+ store.set('adc-pick',JSON.stringify(st));
 }
 $('q-m').innerHTML=FAMS.map(([f,l])=>'<optgroup label="'+l+'">'+Object.entries(BOARDS).filter(([,b])=>b[0]===f).map(([k,b])=>'<option value="'+k+'">'+esc(b[1])+'</option>').join('')+'</optgroup>').join('')
  +'<optgroup label="Not supported">'+NOTSUP.map(([n,why])=>'<option disabled>'+esc(n+': '+why)+'</option>').join('')+'</optgroup>';
@@ -441,13 +441,13 @@ $('detect').addEventListener('click',async()=>{
  }
 });
 
-// ---- step 4: send the answers as one text line over USB; the box answers "DEWSET OK {settings}"
-function dewsetLine(){
+// ---- step 4: send the answers as one text line over USB; the box answers "ADCSET OK {settings}"
+function adcsetLine(){
  const f=[['nch',st.n]];
  const nm=qa.name.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
  if(nm)f.push(['name',nm]);
  for(let i=0;i<+st.n;i++){const u=USES[qa.u[i]];f.push(['c'+i+'name',u[1]],['c'+i+'en','1'],['c'+i+'max',u[2]],['c'+i+'trk',u[3]],['c'+i+'trh','50']);}
- return 'DEWSET '+f.map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')+'\n';
+ return 'ADCSET '+f.map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')+'\n';
 }
 $('apply').addEventListener('click',async()=>{
  const out=$('applyres');out.className='ires small';
@@ -455,19 +455,19 @@ $('apply').addEventListener('click',async()=>{
  try{port=await navigator.serial.requestPort();}catch(e){out.textContent='No port chosen.';return;}
  try{await port.open({baudRate:115200});}catch(e){out.textContent='Couldn\'t open the port ('+(e&&e.message||e)+'). Close the install window, the Arduino IDE\'s Serial Monitor or any other page using it, then try again.';return;}
  out.textContent='Sending…';
- const line=new TextEncoder().encode(dewsetLine());
+ const line=new TextEncoder().encode(adcsetLine());
  const reader=port.readable.getReader(),writer=port.writable.getWriter();
  let buf='',ok=null,stop=false;
  const dec=new TextDecoder();
  const reading=(async()=>{try{while(!stop){const {value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});
-  const m=buf.match(/DEWSET OK (\{.*\})\r?\n/);if(m){ok=m[1];break;}if(buf.length>20000)buf=buf.slice(-4000);}}catch(e){}})();
+  const m=buf.match(/ADCSET OK (\{.*\})\r?\n/);if(m){ok=m[1];break;}if(buf.length>20000)buf=buf.slice(-4000);}}catch(e){}})();
  // The box may restart when the port opens (DevKit): keep sending for up to 15 s until it answers.
  for(let t=0;t<15&&!ok;t++){try{await writer.write(line);}catch(e){}await new Promise(r=>setTimeout(r,1000));}
  stop=true;
  try{await reader.cancel();}catch(e){}
  await reading;
  try{reader.releaseLock();writer.releaseLock();await port.close();}catch(e){}
- if(!ok){out.textContent='The box didn\'t answer. Check it has firmware 2.8.1 or later (step 3), tap its reset button, and try again.';return;}
+ if(!ok){out.textContent='The box didn\'t answer. Check it has firmware 2.9.0 or later (step 3), tap its reset button, and try again.';return;}
  let j=null;try{j=JSON.parse(ok);}catch(e){}
  out.className='ires small ok';
  out.textContent='Saved on '+(j&&j.name?j.name:'the box')+': '+[0,1].slice(0,+st.n).map(i=>USES[qa.u[i]][1]+' max '+USES[qa.u[i]][2]+'%').join(', ')+'. It restarts with these settings.';
