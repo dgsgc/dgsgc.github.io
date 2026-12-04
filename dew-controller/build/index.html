@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Dew Controller: parts, firmware and wiring</title>
+<meta name="description" content="Build an ESP32 dew heater controller for one or two straps: parts, numbered wiring diagrams, firmware, testing and settings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%2362c3e6' stroke-width='2.6'/%3E%3Cpath d='M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z' fill='%2362c3e6'/%3E%3C/svg%3E">
+<style>
+/* VOICE: a maker's build sheet, calm and exact: what to buy, how to wire it, how to check it.
+   IDEA: the printed build sheet clipped to the bench; the configurator swaps the sheet for your version.
+   PICTURE: the live, numbered wiring diagram for the chosen version, large, with its parts and checklist.
+   COLOUR and TYPE: the suite's night palette (dark in every theme), ice cyan #62c3e6 as this tool's colour;
+   system font as the suite does, 17px body. LAYOUT: picker over the sheet, parts beside it; guide below. */
+:root{color-scheme:dark;
+ --bg:#0f1216;--panel:#171b21;--panel-2:#1d2229;--line:#2a3038;--text:#e6e9ee;--text-2:#a9b2bf;--muted:#8a94a3;
+ --accent:#62c3e6;--on-accent:#04161d;--ok:#4fb06d;--warn:#f0a530;--alert:#e5534b;--link:#8fd0ec;
+ --r-card:12px;--r-ctl:8px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) radial-gradient(1100px 520px at 75% -140px,rgba(98,195,230,.10),transparent 70%) no-repeat;color:var(--text);font:17px/1.55 var(--font);overflow-x:clip}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}
+.brand svg{width:24px;height:24px;color:var(--accent);flex:none}
+header .suite{color:var(--text-2);font-size:15px;text-decoration:none}.hlinks{display:flex;gap:18px}.wiresec{margin:22px 0 0}.wiresec h2{margin:0 0 4px}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:-.02em;text-wrap:balance;max-width:900px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--text-2);max-width:760px}
+.mut{color:var(--text-2)}.small{font-size:14px;color:var(--text-2)}
+.label{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--text-2)}
+nav.toc{display:flex;gap:6px 18px;overflow-x:auto;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 0;font-size:15px;white-space:nowrap}
+nav.toc a{color:var(--text-2);text-decoration:none;flex:none}nav.toc a:hover{color:var(--text)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;background:rgba(15,18,22,.94);backdrop-filter:blur(6px);z-index:5}}
+section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+/* configurator */
+.pick{display:flex;flex-wrap:wrap;gap:14px 26px;margin:22px 0 16px;align-items:flex-end}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg .opts{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-ctl);padding:3px}
+.seg button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:6px 16px;border:0;border-radius:6px;background:none;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.inst{margin:22px 0 0}.inst h2{margin:0 0 6px}.isteps{margin:12px 0 0;padding-left:1.4em;display:grid;gap:12px}.isteps li{padding-left:4px}
+.qs{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0 2px;align-items:flex-end}.qs select,.qs input{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel);color:inherit}.qs input{width:11em}
+.ibtn,esp-web-install-button button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer;margin:6px 10px 0 0}
+.ires{display:block;margin-top:6px}.ires.ok{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheetgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:980px){.sheetgrid{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:#fff;border-radius:var(--r-card);padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+.sheet img{display:block;width:100%;height:auto}
+.sheetcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--text-2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
+.card+.card{margin-top:14px}
+.bom{margin:18px 0 0}.bomhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.bomhead h2{margin:0}
+.bom td:first-child{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.bom tr.opt td{color:var(--muted)}.bom tr.opt td:first-child{color:var(--muted);font-weight:400}
+.ibtn.quiet{background:none;border:1px solid var(--line);color:inherit}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:3px solid var(--warn);padding:2px 0 2px 12px;color:var(--text-2);font-size:15px;margin:10px 0 0}
+/* checklist */
+.check{columns:2 340px;column-gap:28px;margin:10px 0 0;padding:0;list-style:none}
+.check li{break-inside:avoid;display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.check .sw{width:14px;height:10px;border-radius:2px;flex:none;margin-top:7px}
+.check label{cursor:pointer}
+.check input:checked+.sw+label{color:var(--muted);text-decoration:line-through}
+/* text blocks */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0}
+.rules li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line)}
+.rules li::before{content:counter(r);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent)}
+.rules li:first-child{border-top:0}
+.steps li{margin:0 0 10px}
+.bad li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--text-2);font-weight:600;font-size:14px}
+.scroll{overflow-x:auto}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel-2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.fig{position:relative;height:250px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);color:var(--text-2)}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--text-2)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.sheet img{transition:opacity .2s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z" fill="currentColor"/></svg>Dew Controller</a>
+ <span class="hlinks"><a class="suite" href="../">What it does</a><a class="suite" href="https://astroimagingtools.com/">Astro imaging tools</a></span>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+ <h1>Build your Dew Controller</h1>
+ <p class="lead">Choose your version and buy the parts, install the firmware from this page, wire it with the numbered sheet, then test the sensor and set it up from your phone. New to it? See <a href="../">what the Dew Controller does</a> first.</p>
+
+ <nav class="toc" aria-label="Sections">
+  <a href="#bom">1. Parts</a><a href="#install">2. Firmware</a><a href="#wire">3. Wiring</a><a href="#salt">4. Sensor test</a><a href="#setup">5. Setup</a><a href="#parts">Choosing parts</a><a href="#wiring">Wiring rules</a><a href="#checklist">Wire checklist</a>
+  <a href="#firmware">Updates</a><a href="#trouble">Troubleshooting</a><a href="#remote">Master and remote</a>
+ </nav>
+ <section class="card bom" id="bom" aria-labelledby="bomh">
+  <div class="bomhead"><h2 id="bomh">Bill of materials <span class="mut small" id="bomfor"></span></h2>
+   <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
+  <div class="qs">
+   <div class="seg"><span class="label">Straps</span><div class="opts" id="b-n">
+    <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
+   <div class="seg"><span class="label">Strap power</span><div class="opts" id="b-s">
+    <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
+   <div class="seg"><span class="label">ESP32 board</span><div class="opts" id="b-b">
+    <button type="button" data-v="devkit">ESP32 DevKit</button><button type="button" data-v="c3">ESP32-C3 Super Mini</button></div></div>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
+  <p class="small mut" id="bommsg" aria-live="polite">Your choices here also set the installer and the wiring sheet below. Greyed rows are optional.</p>
+ </section>
+ <section class="card inst" id="install" aria-labelledby="insth">
+  <h2 id="insth">Install the firmware from this page</h2>
+  <p class="small">Plug the bare ESP32 into this computer by USB: nothing else wired, and <b>never with 12V connected</b>. Needs Chrome or Edge on a computer. No Arduino IDE, no passwords in files.</p>
+  <ol class="isteps" id="isteps">
+   <li><b>Tell it about your build.</b> The wiring sheet below follows these, and step 4 puts them on the box.
+    <div class="qs">
+     <div class="seg"><span class="label">Straps</span><div class="opts" id="q-n">
+      <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
+     <div class="seg"><span class="label">Strap power</span><div class="opts" id="q-s">
+      <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
+     <label class="seg"><span class="label">Strap 1 is on</span><select id="q-u0"></select></label>
+     <label class="seg" id="q-u1w"><span class="label">Strap 2 is on</span><select id="q-u1"></select></label>
+     <label class="seg"><span class="label">Box name (optional)</span><input id="q-name" maxlength="24" placeholder="e.g. dew-rc6" autocapitalize="none" spellcheck="false"></label>
+    </div><span class="ires small" id="q-sum"></span></li>
+   <li><b>Detect your board.</b> Pick its USB port when asked; the wiring sheet below switches to suit it.<br>
+    <button type="button" class="ibtn" id="detect">Connect and detect</button><span class="ires small" id="detres" aria-live="polite"></span></li>
+   <li><b>Install and join your WiFi.</b> Pick the same port. On a new board, choose to erase it. When asked, enter your home WiFi: the box joins it and shows its address.<br>
+    <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install dew controller <span id="fwver"></span></button>
+     <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
+     <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button></li>
+   <li><b>Put your answers on the box.</b> Close the install window first, then pick the same port. The box takes the strap names and power limits from step 1 and restarts.<br>
+    <button type="button" class="ibtn" id="apply">Send settings to the box</button><span class="ires small" id="applyres" aria-live="polite"></span></li>
+   <li><b>Open the box's page</b> at the address it gave (or <code>http://dew-xxxx.local</code>, the end of its name is on the install screen). Under <b>Network and passwords</b>, set an update password and your own hotspot password. Then wire it up with the sheet below.</li>
+  </ol>
+  <p class="note" id="instno" hidden>Installing from the browser works in Chrome or Edge on a computer, with this guide opened from its own web address (not inside another page).</p>
+ </section>
+
+ <section id="wire" class="wiresec" aria-labelledby="wireh">
+  <h2 id="wireh">Wire it</h2>
+  <p class="small mut">The numbered sheet for your version. Read the <a href="#wiring">wiring rules</a> first, and tick each wire off in the <a href="#checklist">wire checklist</a> as you go.</p>
+ <div class="pick" role="group" aria-label="Choose your version">
+  <div class="seg"><span class="label">Channels</span><div class="opts" id="pk-n">
+   <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
+  <div class="seg"><span class="label">Straps</span><div class="opts" id="pk-s">
+   <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
+  <div class="seg"><span class="label">ESP32 board</span><div class="opts" id="pk-b">
+   <button type="button" data-v="devkit">ESP32 DevKit</button><button type="button" data-v="c3">ESP32-C3 Super Mini</button></div></div>
+ </div>
+ <div class="sheetgrid">
+  <div>
+   <div class="sheet"><img id="sheet" alt="Numbered wiring diagram for the chosen version" width="1220" height="1100"></div>
+   <div class="sheetcap"><span id="sheetname"></span><a id="sheetlink" href="#">Open the diagram full size</a></div>
+  </div>
+  <aside>
+   <div class="card">
+    <div class="label">Power at full heat</div>
+    <div class="big" id="amps"></div>
+    <div class="small" id="ampsnote"></div>
+    <p class="note" id="vnote"></p>
+   </div>
+  </aside>
+ </div>
+ </section>
+</div>
+
+<section id="parts"><div class="wrap">
+ <h2>Choosing parts</h2>
+ <div class="cols">
+  <div>
+   <h3>Tested on two rigs</h3>
+   <ul class="steps">
+    <li><b>ESP32 DevKit</b>, recommended: see "Which ESP32" below.</li>
+    <li><b>SHT31-D</b> humidity sensor, I2C at 3.3V. A BME280 also works.</li>
+    <li><b>LR7843 optocoupled MOSFET module</b>, one per strap (usually sold in fours).</li>
+    <li><b>Fixed 5V buck</b>, "12V/24V to 5V 5A" with screw terminals: powers the ESP32 and up to two 2A USB straps.</li>
+    <li><b>Wago 221</b> lever connectors, a panel DC jack, PG7 glands for hardwired strap leads, and a USB-A socket per USB strap so its plug stays as it is.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Looks right, won't work</h3>
+   <ul class="bad">
+    <li><b>IRF520 modules:</b> need about 10V on the gate; a 3.3V pin leaves them half on and hot.</li>
+    <li><b>BMP280:</b> looks just like a BME280 but has no humidity sensor.</li>
+    <li><b>Feeding an LR7843 module's + from 5V:</b> it drives its MOSFET from that terminal, and at 5V only half switches on. On the test box: 0.81V lost across it at 1.5A, module and strap hot, strap at 3.9V. Module + goes to 12V, always.</li>
+    <li><b>A USB strap on a mini PC, ASIAIR or hub port:</b> they give 0.5–0.9A, so a 2A strap barely warms.</li>
+   </ul>
+   <h3>Which ESP32</h3>
+   <p><b>Recommended: an ESP32 DevKit</b> with the original ESP32 chip on an <b>ESP32-WROOM-32</b> module (4 MB), often sold as "ESP32 DevKit V1" or "ESP32-DevKitC". The 38-pin board was tested; the 30-pin version has the same GPIO numbers and also works. Buy one with the headers already soldered. It has a proper antenna and big, labelled pins.</p>
+   <p><b>Alternative: an ESP32-C3 Super Mini</b>, if space is tight. It runs the same firmware, but its antenna is poor (about −80 dBm from the house on the test rig): fine near the router, or with no WiFi at the scope, as the box works without it.</p>
+   <p class="mut"><b>Not supported:</b> ESP32-S2, S3, C6 and H2 boards, Arduino boards and ESP8266 (NodeMCU, Wemos D1). The firmware only knows the pins of the DevKit and the C3 Super Mini.</p>
+   <h3>Very likely fine</h3>
+   <p class="mut">SHT30 or SHT35 boards (same commands as the SHT31). Other optocoupled modules with logic-level MOSFETs that accept a 3.3V input. Any well-fused 12V supply that can give the current shown above.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="wiring"><div class="wrap cols">
+ <div>
+  <h2>Wiring rules that matter</h2>
+  <ol class="rules">
+   <li><b>A strap's negative goes only to its module's LOAD.</b> Wired to − or GND it bypasses the switch and runs flat out. Check, power off, meter on diode test: red on −, black on LOAD reads about 0.5V.</li>
+   <li><b>Module + always to 12V</b>, even for a USB strap.</li>
+   <li><b>Sensor power from 3V3</b>, never 5V. SDA to SDA, SCL to SCL: swapped, the sensor isn't found at all.</li>
+   <li><b>Never plug the ESP32 into USB while 12V is connected.</b> Flash the bare board first.</li>
+   <li>On the buck, OUT− is joined to IN− on the board: no wire needed.</li>
+  </ol>
+ </div>
+ <div>
+  <h3>Build order</h3>
+  <ol class="steps">
+   <li>Flash the bare ESP32 and check its page comes up.</li>
+   <li>Power the buck alone and check it reads 5.0–5.2V.</li>
+   <li>Wire the ESP32 and sensor: the page should show temperature and humidity.</li>
+   <li>Wire the modules, no straps: each LED follows the page's manual buttons. A very faint glow when off is normal.</li>
+   <li>Connect the straps, run each at 100% for a minute and feel it warm, then back to Auto.</li>
+   <li>Meter at 100%: across the strap close to the supply voltage, and under 0.1V across LOAD and −.</li>
+  </ol>
+  <div class="scroll"><table class="stack" id="pins"><thead><tr><th>Job</th><th>DevKit</th><th>C3 Super Mini</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</div></section>
+
+<section id="checklist"><div class="wrap">
+ <h2>Wire checklist <span class="pill" id="cklabel"></span></h2>
+ <p class="mut">The same numbers as the diagram. Ticks are remembered in this browser for each version.</p>
+ <p class="small" id="wagos"></p>
+ <ul class="check" id="check"></ul>
+ <p><button type="button" class="pill" id="ckclear" style="cursor:pointer;min-height:36px">Clear ticks</button></p>
+</div></section>
+
+<section id="firmware"><div class="wrap cols">
+ <div>
+  <h2>Firmware</h2>
+  <ol class="steps">
+   <li>Install it with <a href="#install">the installer at the top of this page</a>: Chrome or Edge on a computer, the bare ESP32 on USB, 12V disconnected. It picks the right firmware for your board.</li>
+   <li>To update a box later, plug it in and run the installer again. Choose not to erase: its WiFi, passwords and settings are kept.</li>
+  </ol>
+  <p class="mut">One firmware suits every build: the number of straps, 12V or USB and what each strap is on are settings, saved on the box.</p>
+ </div>
+ <div>
+  <h2 id="salt">Salt test the sensor</h2>
+  <p>A sensor that reads 10% high heats your straps all night for nothing. Damp table salt (some crystals left undissolved) in a sealed container holds the air at <b>75% RH</b>.</p>
+  <ol class="steps">
+   <li>Seal the sensor, wired to the ESP32, in an airtight box with the salt. A box beats a bag: bags leak round the wires.</li>
+   <li>Wait several hours; a big container can take a day.</li>
+   <li>A good sensor reads <b>72–78%</b>. A leak can only make it read lower.</li>
+  </ol>
+  <p class="mut">On the test rig a BME280 cleaned with IPA read well high and was retired; the SHT31-D read 70% in a leaky bag and was accepted. Never clean these sensors with IPA.</p>
+ </div>
+</div></section>
+
+<section id="setup"><div class="wrap">
+ <h2>Setup and settings</h2>
+ <p>Open <code>http://dew-xxxx.local</code> (a new box is named after the end of its MAC address, shown when installing), or its IP address. With no home WiFi set, or none found within 20 seconds of power-up, the box starts its own hotspot <b>Dew-dew-xxxx</b>, password <b>dew-setup</b> until you change it: join it and open <code>http://192.168.4.1</code>. Under <b>Network and passwords</b>, set your WiFi, an update password and your own hotspot password. Under Settings, give the box a name, set <b>Channels in use</b>, name and enable each channel, and save. Restart after changing the network or the number of channels.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Strap on</th><th>Max power</th><th>Trickle</th><th>Why</th></tr></thead><tbody>
+  <tr><td>Refractor objective</td><td>100%</td><td>10% above 50% RH</td><td>Keeps the lens a touch above air temperature all night</td></tr>
+  <tr><td>RC or SCT secondary</td><td>100%</td><td>10% above 50% RH</td><td>Small, exposed, dews first</td></tr>
+  <tr><td>RC or SCT primary</td><td>40%</td><td>none</td><td>More heat here causes tube currents that soften stars</td></tr>
+  <tr><td>Guide scope, finder</td><td>100%</td><td>10% above 50% RH</td><td>A dewed guide scope loses its star</td></tr>
+  <tr><td>Camera lens</td><td>50–100%</td><td>10% above 50% RH</td><td>Depends on the strap's wattage</td></tr>
+ </tbody></table></div>
+ <p class="small">Defaults for every channel: off at 7 °C spread, full at 2 °C, 50% fallback if the sensor fails. Still dewing? Start earlier (off at 9 °C) or raise the trickle. Stars softening? Lower that channel's max.</p>
+ <h3>NINA and ASCOM</h3>
+ <p class="mut">Firmware 2.7.0 and later speak ASCOM Alpaca: NINA finds the box on the network with no driver. Under <b>Switch</b>, each channel's power (0–100%) and auto; under <b>Weather</b>, temperature, humidity and dew point. Not saved: a restart returns to auto. The ASIAIR doesn't use ASCOM.</p>
+ <h3>Mounting</h3>
+ <p class="mut">Sensor outside the box, away from the straps and the ESP32's warmth, under a hood open at the bottom. Near the ESP32 it reads 2–5 °C high: the dew point stays right, but set <b>Air temp correction</b> (minus, towards the safe side) against a shaded thermometer outdoors. Box on the tube or top rail near the straps. Holes on the side facing down while imaging. Print in PETG, not PLA. Conformal-coat the boards if you can.</p>
+</div></section>
+
+<section id="trouble"><div class="wrap">
+ <h2>Troubleshooting</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>You see</th><th>Likely cause</th></tr></thead><tbody>
+  <tr><td>FALLBACK, no readings</td><td>Sensor not found. Open <code>/api/i2c</code> on the box: an SHT31 lists 0x44, a BME280 0x76 or 0x77. Nothing listed: SDA and SCL swapped, a header pushed in but not soldered, or no 3V3.</td></tr>
+  <tr><td>Straps on in dry weather</td><td>Humidity reads high: salt-test the sensor.</td></tr>
+  <tr><td>Strap only gently warm at 100%</td><td>Module + not on 12V, or a USB strap on a weak port. Over 0.1V across LOAD and − means the module isn't fully on.</td></tr>
+  <tr><td>Strap hot even on Off</td><td>Strap negative on − or GND instead of LOAD.</td></tr>
+  <tr><td>Module LED faintly lit when off</td><td>Normal on these modules.</td></tr>
+  <tr><td>Hotspot instead of home WiFi</td><td>WiFi details wrong (fix them on the hotspot page under Network and passwords), or out of range (likely on a C3). Power-cycle near the router.</td></tr>
+  <tr><td>Restarts when a strap switches</td><td>Add 470µF across the supply (neither test box needed it).</td></tr>
+  <tr><td><code>.local</code> address won't open</td><td>Some routers and Android phones don't support it: use the IP address.</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section id="remote"><div class="wrap">
+ <div class="cols">
+  <div>
+   <h2>Master and remote boxes</h2>
+   <p>Rigs set up close together can share one sensor. Set one box's <b>Role</b> to <b>Master</b> and the others to <b>Remote</b> in Settings, then restart each. The master shares its air readings every 5 seconds over ESP-NOW, the ESP32's own direct radio link: no router needed, so it works in the field.</p>
+   <p>Each remote uses the master's readings but keeps <b>its own strap settings on its own page</b>, so each rig can differ (an RC's primary capped at 40%, a refractor's objective at 100%). The master's page lists every remote with its strap power and link signal.</p>
+   <p class="mut">Firmware 2.6.0. Every box in a group needs the same link key (under Network and passwords; the update password if it isn't set). A remote can be left to follow any master, or set to follow one by name.</p>
+  </div>
+  <div class="card">
+   <div class="label">Bench tested, 4 Dec 2026</div>
+   <ul class="parts">
+    <li><b>15s</b><span>Remote linked to the master after starting</span></li>
+    <li><b>60s</b><span>Remote switched to its own sensor after the master was unplugged</span></li>
+    <li><b>10s</b><span>Linked again after the master restarted</span></li>
+    <li><b>−55</b><span>dBm box to box on the bench, against −82 from the remote to the house WiFi</span></li>
+   </ul>
+  </div>
+ </div>
+ <h3>Without its master</h3>
+ <p>A remote never depends on the master to keep working:</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Remote</th><th>Master heard</th><th>Master off or out of range</th></tr></thead><tbody>
+  <tr><td>With its own sensor</td><td>Master's readings, its own settings</td><td>Its own sensor, exactly like a standalone box</td></tr>
+  <tr><td>Without a sensor</td><td>Master's readings, its own settings</td><td>Fixed power: <b>Sensor fault: fixed %</b> (50% by default, capped at each channel's max)</td></tr>
+ </tbody></table></div>
+ <ul class="small">
+  <li><b>Master goes off mid-session:</b> the remote keeps the last readings for 60 seconds, then switches as above, and links again when the master returns.</li>
+  <li><b>Master never comes on:</b> the remote starts on its own sensor straight away (or at the fixed power after about 15 seconds without one), and links whenever the master appears.</li>
+  <li><b>Master's sensor fails:</b> remotes treat it as no master and switch as above.</li>
+  <li><b>No sensor and no master:</b> the strap runs at a fixed power all night and can't tell a dry night from a wet one. 50% of a 10 W strap is about 5 W, enough for most nights; raise it to 60–70% for cold, damp ones.</li>
+  <li><b>In the field:</b> a remote on its own hotspot that can't hear its master tries each WiFi channel in turn to find it. If a phone struggles to join its hotspot, try again; the search stops once a phone is connected. Set the box to <b>Standalone</b> if you're using it without its master.</li>
+ </ul>
+ <p class="mut">The saving in parts is small (one sensor and hood per remote). Keep a sensor on each remote until the link has run through a few damp nights.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Dew Controller · part of Astro imaging tools · Build at your own risk: these straps draw several amps, so use a fused supply and 20 AWG wire for power and strap leads.</div></footer>
+
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<script>
+{
+const PINS=[['Sensor SDA','GPIO 21','GPIO 8'],['Sensor SCL','GPIO 22','GPIO 9'],['Sensor power','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0'],['CH2 PWM','GPIO 26','GPIO 1'],['5V in from the buck','VIN','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4']];
+const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
+const BOARD={devkit:'ESP32 DevKit (original ESP32, WROOM-32 module, 38 or 30-pin)',c3:'ESP32-C3 Super Mini'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let wiring=null;
+// What each strap is on: the guide's good starting points (Setup and settings)
+const USES={obj:['Refractor objective','Objective',100,10],sec:['RC or SCT secondary','Secondary',100,10],pri:['RC or SCT primary','Primary',40,0],
+ guide:['Guide scope or finder','Guide scope',100,10],lens:['Camera lens','Lens',100,10]};
+let qa={u:['obj','pri'],name:''};
+try{const q=JSON.parse(store.get('dew-qa')||'null');if(q&&Array.isArray(q.u))qa={u:[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'],name:String(q.name||'')};}catch(e){}
+let st={n:'2',s:'12v',b:'devkit'};
+try{const s=JSON.parse(store.get('dew-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b)st=s;}catch(e){}
+
+$('pins').tBodies[0].innerHTML=PINS.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+
+function key(){return 'wiring-'+st.b+'-'+st.n+'ch-'+st.s}
+function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'))}
+
+// Bill of materials for the chosen version: [qty, part, look for, notes, optional]
+function bomRows(){
+ const n=+st.n,usb=st.s==='usb',w=wiring&&wiring[key()];
+ const rows=[
+  st.b==='c3'?[1,'ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Weaker WiFi: keep the box within reach of the router']
+   :[1,'ESP32 DevKit','"ESP32 DevKit V1" or "ESP32-DevKitC", ESP32-WROOM-32, 4 MB, headers soldered','38 or 30-pin. Not S2, S3, C6 or H2'],
+  [1,'Humidity sensor','"SHT31-D" breakout, I2C, 3.3V','A BME280 also works (not a BMP280). Salt-test it before fitting'],
+  usb?[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32 and the USB straps. Check it gives 5.0–5.2V before wiring']
+     :[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32. A Mini-360 set to 5.0V also works. Check the voltage before wiring'],
+  [n,'MOSFET module','"LR7843" optocoupled MOSFET module','One per strap, usually sold in fours. Not IRF520 modules'],
+ ];
+ if(usb)rows.push([n,'USB dew strap','5V USB heater strap, up to 2A','For the scope, guide scope or lens'],[n,'USB-A female socket','USB-A socket, breakout or panel type','So the strap\'s plug stays as it is']);
+ else rows.push([n,'12V dew strap','12V heater strap, about 16W (1.35A)','Check the wattage: amps = watts ÷ 12'],[n,'Cable gland','PG7 (3–6.5 mm cable)','For each hardwired strap lead; or an RCA or 2.1 mm socket']);
+ rows.push([1,'Power socket','Panel DC jack, 5.5 × 2.1 mm','Or a gland and a fixed lead. Match your power leads']);
+ const wg={};
+ if(w)for(const v of Object.values(w.wagos)){const m=v.part.match(/(?:(\d+)×|a) (221-\d+)/);if(m)wg[m[2]]=(wg[m[2]]||0)+(+m[1]||1);}
+ for(const [p,q] of Object.entries(wg).sort())rows.push([q,'Wago lever connector','Wago '+p+' ('+p.slice(-1)+'-way)','For the '+Object.keys(w.wagos).join(', ')+' groups: the wiring sheet shows which wire goes where']);
+ if(!w)rows.push(['2–5','Wago lever connector','Wago 221-413 / 221-415','One group each for 12V and GND'+(usb?', and 5V':'')]);
+ rows.push(['','Hook-up wire','20 AWG red and black; 22–26 AWG or Dupont jumpers','20 AWG for power and straps, thin wire for the sensor and PWM'],
+  [1,'Enclosure','3D-printed in PETG, or a small project box','Sensor outside the box, under a hood open at the bottom'],
+  [1,'Inline fuse','5A blade fuse and holder','Only if the 12V port isn\'t already fused (most power boxes are)',true],
+  [1,'Capacitor','470µF 25V electrolytic','Across 12V and GND, only if the ESP32 resets when straps switch',true]);
+ return rows;
+}
+function partsList(){
+ const n=+st.n,usb=st.s==='usb';
+ $('bomfor').textContent=st.n+' strap'+(n>1?'s':'')+' · '+(usb?'USB 5V':'12V')+' · '+(st.b==='c3'?'ESP32-C3':'ESP32 DevKit');
+ $('bomrows').innerHTML=bomRows().map(r=>'<tr'+(r[4]?' class="opt"':'')+'>'+r.slice(0,4).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+ const a=0.2+n*(usb?1.0:1.35);
+ $('amps').textContent=a.toFixed(1)+' A at 12V';
+ $('ampsnote').textContent=usb?'About 1A at 12V per 2A USB strap (through the buck), plus about 0.2A for the electronics.':'With typical 16W straps (about 1.35A each), plus about 0.2A for the electronics. Check your straps\' wattage: amps = watts ÷ 12.';
+ $('vnote').textContent=usb?'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.b==='c3'?'The C3\'s WiFi is weak: keep the box within reach of the router, or use the DevKit.':'Use a supply port that can give at least this, with some to spare.');
+}
+
+function checklist(){
+ const w=wiring&&wiring[key()];
+ $('cklabel').textContent=st.n+' ch · '+(st.s==='usb'?'USB':'12V')+' · '+(st.b==='c3'?'C3':'DevKit');
+ if(!w){$('check').innerHTML='<li>Open the diagram above: its list is printed underneath it.</li>';$('wagos').textContent='';return;}
+ const done=new Set((store.get('dew-ck-'+key())||'').split(',').filter(Boolean));
+ $('wagos').textContent=Object.entries(w.wagos).map(([g,v])=>g+' Wago: wires '+v.wires.join(', ')).join(' · ');
+ $('check').innerHTML=w.wires.map(x=>'<li><input type="checkbox" id="ck'+x.n+'" data-n="'+x.n+'"'+(done.has(String(x.n))?' checked':'')+'><span class="sw" style="background:'+(COL[x.net]||'#888')+'"></span><label for="ck'+x.n+'">'+x.n+'. '+esc(x.text)+'</label></li>').join('');
+}
+$('check').addEventListener('change',()=>{store.set('dew-ck-'+key(),[...document.querySelectorAll('#check input:checked')].map(i=>i.dataset.n).join(','))});
+$('ckclear').addEventListener('click',()=>{store.set('dew-ck-'+key(),'');checklist()});
+
+function questions(){
+ setSeg('q-n',st.n);setSeg('q-s',st.s);
+ $('q-u1w').hidden=st.n!=='2';
+ $('q-sum').textContent=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return 'Strap '+(i+1)+' "'+u[1]+'": max '+u[2]+'%, '+(u[3]?'trickle '+u[3]+'% above 50% RH':'no trickle')}).join(' · ');
+ store.set('dew-qa',JSON.stringify(qa));
+}
+for(const i of [0,1]){
+ const sel=$('q-u'+i);
+ sel.innerHTML=Object.entries(USES).map(([k,u])=>'<option value="'+k+'">'+esc(u[0])+'</option>').join('');
+ sel.value=qa.u[i];
+ sel.addEventListener('change',()=>{qa.u[i]=sel.value;questions()});
+}
+$('q-name').value=qa.name;
+$('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('dew-qa',JSON.stringify(qa))});
+
+function render(){
+ setSeg('pk-n',st.n);setSeg('pk-s',st.s);setSeg('pk-b',st.b);setSeg('b-n',st.n);setSeg('b-s',st.s);setSeg('b-b',st.b);questions();
+ const src='img/'+key()+'.svg';
+ $('sheet').src=src;$('sheetlink').href=src;
+ $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
+ $('sheetname').textContent=(st.s==='usb'&&st.n==='2'?'Two USB straps is the most one 5A buck can run. ':'')+'Pins are drawn by job, not by where they sit on the board.';
+ partsList();checklist();
+ store.set('dew-pick',JSON.stringify(st));
+}
+for(const [id,k] of [['pk-n','n'],['pk-s','s'],['pk-b','b'],['q-n','n'],['q-s','s'],['b-n','n'],['b-s','s'],['b-b','b']])
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
+
+function bomText(){return 'Dew controller, '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
+$('bomcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bomText());$('bommsg').textContent='Copied.';}catch(e){$('bommsg').textContent='Couldn\'t copy: select the table instead.';}});
+$('bomcsv').addEventListener('click',()=>{
+ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const csv=[['Qty','Part','Look for','Notes','Optional'],...bomRows().map(r=>[r[0],r[1],r[2],r[3],r[4]?'yes':''])].map(r=>r.map(q).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='dew-controller-'+key().replace('wiring-','')+'-bom.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+
+render();
+
+// ---- install: detect the chip with esptool-js; ESP Web Tools does the flashing and WiFi (Improv)
+const CHIP={'ESP32':'devkit','ESP32-C3':'c3'};
+const canSerial='serial' in navigator&&!(document.featurePolicy&&!document.featurePolicy.allowsFeature('serial'));
+if(!canSerial){$('isteps').hidden=true;$('instno').hidden=false;}
+fetch('firmware/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m)$('fwver').textContent=m.version}).catch(()=>{});
+$('detect').addEventListener('click',async()=>{
+ const out=$('detres');out.className='ires small';
+ let port;
+ try{port=await navigator.serial.requestPort();}catch(e){out.textContent='No port chosen.';return;}
+ out.textContent='Talking to the board…';
+ let transport;
+ try{
+  const {ESPLoader,Transport}=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');
+  transport=new Transport(port,false);
+  const loader=new ESPLoader({transport,baudrate:115200,terminal:{clean(){},writeLine(){},write(){}}});
+  const desc=await loader.main();
+  const chip=loader.chip.CHIP_NAME;
+  let flash='';try{flash=await loader.detectFlashSize()||'';}catch(e){}
+  try{await loader.after('hard_reset');}catch(e){}
+  await transport.disconnect();
+  const b=CHIP[chip],mb=parseInt(flash,10);
+  if(!b){out.textContent='Found '+desc+'. This firmware runs on the original ESP32 (DevKit) and the ESP32-C3 only, so it can\'t be installed on this board.';return;}
+  st.b=b;render();
+  out.className='ires small ok';
+  out.textContent='Found '+desc+(flash?', '+flash+' flash':'')+': the '+BOARD[b]+' version. The wiring sheet below now shows it.'+(mb&&mb<4?' This board has under 4 MB of flash, too little for updates over WiFi.':'');
+ }catch(e){
+  try{if(transport)await transport.disconnect();else await port.close();}catch(_){}
+  out.textContent='The board didn\'t answer ('+(e&&e.message||e)+'). Hold BOOT, tap RESET (EN or RST), let go of BOOT, then try again. Close the Arduino IDE\'s Serial Monitor if it\'s open.';
+ }
+});
+
+// ---- step 4: send the answers as one text line over USB; the box answers "DEWSET OK {settings}"
+function dewsetLine(){
+ const f=[['nch',st.n]];
+ const nm=qa.name.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+ if(nm)f.push(['name',nm]);
+ for(let i=0;i<+st.n;i++){const u=USES[qa.u[i]];f.push(['c'+i+'name',u[1]],['c'+i+'en','1'],['c'+i+'max',u[2]],['c'+i+'trk',u[3]],['c'+i+'trh','50']);}
+ return 'DEWSET '+f.map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')+'\n';
+}
+$('apply').addEventListener('click',async()=>{
+ const out=$('applyres');out.className='ires small';
+ let port;
+ try{port=await navigator.serial.requestPort();}catch(e){out.textContent='No port chosen.';return;}
+ try{await port.open({baudRate:115200});}catch(e){out.textContent='Couldn\'t open the port ('+(e&&e.message||e)+'). Close the install window, the Arduino IDE\'s Serial Monitor or any other page using it, then try again.';return;}
+ out.textContent='Sending…';
+ const line=new TextEncoder().encode(dewsetLine());
+ const reader=port.readable.getReader(),writer=port.writable.getWriter();
+ let buf='',ok=null,stop=false;
+ const dec=new TextDecoder();
+ const reading=(async()=>{try{while(!stop){const {value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});
+  const m=buf.match(/DEWSET OK (\{.*\})\r?\n/);if(m){ok=m[1];break;}if(buf.length>20000)buf=buf.slice(-4000);}}catch(e){}})();
+ // The box may restart when the port opens (DevKit): keep sending for up to 15 s until it answers.
+ for(let t=0;t<15&&!ok;t++){try{await writer.write(line);}catch(e){}await new Promise(r=>setTimeout(r,1000));}
+ stop=true;
+ try{await reader.cancel();}catch(e){}
+ await reading;
+ try{reader.releaseLock();writer.releaseLock();await port.close();}catch(e){}
+ if(!ok){out.textContent='The box didn\'t answer. Check it has firmware 2.8.1 or later (step 3), tap its reset button, and try again.';return;}
+ let j=null;try{j=JSON.parse(ok);}catch(e){}
+ out.className='ires small ok';
+ out.textContent='Saved on '+(j&&j.name?j.name:'the box')+': '+[0,1].slice(0,+st.n).map(i=>USES[qa.u[i]][1]+' max '+USES[qa.u[i]][2]+'%').join(', ')+'. It restarts with these settings.';
+});
+
+fetch('img/wiring.json').then(r=>r.ok?r.json():null).then(j=>{wiring=j;partsList();checklist()}).catch(()=>{});
+}
+</script>
+</body>
+</html>

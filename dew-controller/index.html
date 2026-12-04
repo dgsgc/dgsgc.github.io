@@ -3,534 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dew Controller build guide</title>
-<meta name="description" content="Build an ESP32 dew heater controller for one or two straps: parts, numbered wiring diagrams, firmware, testing and settings.">
+<title>Dew Controller: dew heaters that only heat when dew is coming</title>
+<meta name="description" content="A DIY ESP32 dew heater controller for one or two straps: it works out the dew point and powers each strap just enough. Set from your phone, works with N.I.N.A., firmware installed from your browser.">
+<meta property="og:title" content="Dew Controller">
+<meta property="og:description" content="Dew heaters that only heat when dew is coming, set from your phone.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12.5' fill='none' stroke='%2362c3e6' stroke-width='2.6'/%3E%3Cpath d='M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z' fill='%2362c3e6'/%3E%3C/svg%3E">
 <style>
-/* VOICE: a maker's build sheet, calm and exact: what to buy, how to wire it, how to check it.
-   IDEA: the printed build sheet clipped to the bench; the configurator swaps the sheet for your version.
-   PICTURE: the live, numbered wiring diagram for the chosen version, large, with its parts and checklist.
-   COLOUR and TYPE: the suite's night palette (dark in every theme), ice cyan #62c3e6 as this tool's colour;
-   system font as the suite does, 17px body. LAYOUT: picker over the sheet, parts beside it; guide below. */
-:root{color-scheme:dark;
- --bg:#0f1216;--panel:#171b21;--panel-2:#1d2229;--line:#2a3038;--text:#e6e9ee;--text-2:#a9b2bf;--muted:#8a94a3;
- --accent:#62c3e6;--on-accent:#04161d;--ok:#4fb06d;--warn:#f0a530;--alert:#e5534b;--link:#8fd0ec;
- --r-card:12px;--r-ctl:8px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg) radial-gradient(1100px 520px at 75% -140px,rgba(98,195,230,.10),transparent 70%) no-repeat;color:var(--text);font:17px/1.55 var(--font);overflow-x:clip}
-a{color:var(--link)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}
-.brand svg{width:24px;height:24px;color:var(--accent);flex:none}
-header .suite{color:var(--text-2);font-size:15px;text-decoration:none}
-h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:-.02em;text-wrap:balance;max-width:900px}
-h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
-h3{font-size:18px;margin:22px 0 6px}
-p{margin:0 0 14px}
-.lead{font-size:clamp(18px,2vw,20px);color:var(--text-2);max-width:760px}
-.mut{color:var(--text-2)}.small{font-size:14px;color:var(--text-2)}
-.label{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--text-2)}
-nav.toc{display:flex;gap:6px 18px;overflow-x:auto;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 0;font-size:15px;white-space:nowrap}
-nav.toc a{color:var(--text-2);text-decoration:none;flex:none}nav.toc a:hover{color:var(--text)}
-@media(min-width:900px){nav.toc{position:sticky;top:0;background:rgba(15,18,22,.94);backdrop-filter:blur(6px);z-index:5}}
-section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
-/* configurator */
-.pick{display:flex;flex-wrap:wrap;gap:14px 26px;margin:22px 0 16px;align-items:flex-end}
-.seg{display:flex;flex-direction:column;gap:6px}
-.seg .opts{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-ctl);padding:3px}
-.seg button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:6px 16px;border:0;border-radius:6px;background:none;color:var(--text-2);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-.seg button:disabled{opacity:.35;cursor:not-allowed}
-.inst{margin:22px 0 0}.inst h2{margin:0 0 6px}.isteps{margin:12px 0 0;padding-left:1.4em;display:grid;gap:12px}.isteps li{padding-left:4px}
-.qs{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0 2px;align-items:flex-end}.qs select,.qs input{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel);color:inherit}.qs input{width:11em}
-.ibtn,esp-web-install-button button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer;margin:6px 10px 0 0}
-.ires{display:block;margin-top:6px}.ires.ok{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.sheetgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-@media(max-width:980px){.sheetgrid{grid-template-columns:minmax(0,1fr)}}
-.sheet{background:#fff;border-radius:var(--r-card);padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
-.sheet img{display:block;width:100%;height:auto}
-.sheetcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--text-2)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
-.card+.card{margin-top:14px}
-.bom{margin:18px 0 0}.bomhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.bomhead h2{margin:0}
-.bom td:first-child{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.bom tr.opt td{color:var(--muted)}.bom tr.opt td:first-child{color:var(--muted);font-weight:400}
-.ibtn.quiet{background:none;border:1px solid var(--line);color:inherit}
-.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.note{border-left:3px solid var(--warn);padding:2px 0 2px 12px;color:var(--text-2);font-size:15px;margin:10px 0 0}
-/* checklist */
-.check{columns:2 340px;column-gap:28px;margin:10px 0 0;padding:0;list-style:none}
-.check li{break-inside:avoid;display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}
-.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
-.check .sw{width:14px;height:10px;border-radius:2px;flex:none;margin-top:7px}
-.check label{cursor:pointer}
-.check input:checked+.sw+label{color:var(--muted);text-decoration:line-through}
-/* text blocks */
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;align-items:start}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-.rules{counter-reset:r;list-style:none;padding:0;margin:0}
-.rules li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line)}
-.rules li::before{content:counter(r);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent)}
-.rules li:first-child{border-top:0}
-.steps li{margin:0 0 10px}
-.bad li{margin-bottom:8px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--text-2);font-weight:600;font-size:14px}
-.scroll{overflow-x:auto}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--panel-2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-.fig{position:relative;height:250px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--panel-2);border:1px solid var(--line);color:var(--text-2)}
-footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--text-2)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.sheet img{transition:opacity .2s}}
+:root { color-scheme: dark;
+  --bg: #0f1216; --panel: #171b21; --line: #2a3038; --text: #e6e9ee; --text2: #a9b2bf;
+  --ok: #4fb06d; --accent: #62c3e6; --warn: #e0a43a; --alert: #e25b4b; --link: #7cb8ff;
+  --r: 12px; --max: 1080px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg) radial-gradient(1100px 520px at 70% -120px, rgba(98,195,230,.10), transparent 70%) no-repeat; color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+section { padding: 64px 0; }
+/* sections told apart by a slight change of shade, each with a very gentle gradient */
+section:nth-of-type(odd)  { background: linear-gradient(180deg, #14181e 0%, #101318 100%); }
+section:nth-of-type(even) { background: linear-gradient(180deg, #0e1013 0%, #12151a 100%); }
+section#install { background: linear-gradient(180deg, #121820 0%, #0f141a 100%); }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: clamp(23px, 3.2vw, 30px); line-height: 1.2; margin: 0 0 18px; letter-spacing: -0.01em; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+p { margin: 0 0 14px; }
+.lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--text2); max-width: 720px; }
+.muted { color: var(--text2); }
+small, .small { font-size: 14px; color: var(--text2); }
+
+/* top */
+header { padding: 18px 0; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); text-decoration: none; }
+.brand svg { width: 24px; height: 24px; color: var(--accent); }
+header nav a { color: var(--text2); text-decoration: none; margin-left: 18px; font-size: 15px; }
+header nav a:hover { color: var(--text); }
+.hero { padding: 36px 0 56px; }
+.hero .shot { margin-top: 34px; }
+
+/* hero mock-up: a tablet in landscape with a phone in front of it, drawn in CSS */
+.devices { position: relative; margin: 40px 0 0; padding: 0 9% 6% 0; }
+.tablet, .handset { background: linear-gradient(145deg, #2a2f37, #0b0d10 55%, #1b1f25); box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.07); }
+.tablet { border-radius: clamp(16px, 3vw, 34px); padding: clamp(8px, 1.6vw, 18px); }
+.tablet .screen { border-radius: clamp(8px, 1.4vw, 16px); overflow: hidden; background: #000; aspect-ratio: 1600 / 1000; }
+.handset { position: absolute; right: 0; bottom: 0; width: 23%; border-radius: clamp(16px, 3.2vw, 36px); padding: clamp(4px, .7vw, 8px); }
+.handset .screen { border-radius: clamp(12px, 2.6vw, 29px); overflow: hidden; background: #000; aspect-ratio: 9 / 19.5; }
+.handset .screen img, .tablet .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.devices + .cap { margin-top: 14px; }
+
+/* buttons */
+.dl { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 16px;
+       text-decoration: none; border: 1px solid #3c434e; color: var(--text); background: #20252c; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #0b0e12; }
+.btn:hover { filter: brightness(1.1); }
+.btn .sub { font-weight: 400; font-size: 13px; opacity: .8; }
+
+/* screenshots */
+.shot { border-radius: var(--r); border: 1px solid var(--line); overflow: hidden; background: #000; }
+.cap { font-size: 14px; color: var(--text2); margin-top: 8px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.phone { aspect-ratio: 600 / 1298; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* points */
+.points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 34px; margin-top: 8px; }
+.point { padding-left: 16px; border-left: 3px solid var(--line); }
+.point p { color: var(--text2); margin: 0; }
+.point.ok { border-color: var(--ok); } .point.warn { border-color: var(--warn); } .point.alert { border-color: var(--alert); }
+
+/* levels table */
+.levels { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 16px; }
+.levels td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.levels td:first-child { white-space: nowrap; font-weight: 600; width: 1%; }
+.tag { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 13px; font-weight: 700; }
+.tag.ok { background: rgba(79,176,109,.18); color: var(--ok); }
+.tag.warn { background: rgba(224,164,58,.18); color: var(--warn); }
+.tag.alert { background: rgba(226,91,75,.2); color: var(--alert); }
+
+.steps { list-style: none; counter-reset: st; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 34px; }
+.steps li { counter-increment: st; position: relative; padding-left: 46px; }
+.steps li::before { content: counter(st); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 15px; color: var(--accent); background: rgba(98,195,230,.14); border: 1px solid rgba(98,195,230,.35); }
+.steps p { color: var(--text2); margin: 0; }
+
+/* settings pop-up */
+dialog#settings { width: min(720px, calc(100vw - 32px)); max-height: min(86vh, 900px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--r);
+  background: linear-gradient(180deg, #181c22, #121519); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+dialog#settings::backdrop { background: rgba(5,7,9,.7); backdrop-filter: blur(2px); }
+.dlg-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px;
+  background: #181c22; border-bottom: 1px solid var(--line); }
+.dlg-head h2 { margin: 0; font-size: 21px; }
+.dlg-x { background: none; border: 1px solid var(--line); color: var(--text2); border-radius: 8px; width: 34px; height: 34px; font-size: 22px; line-height: 1; cursor: pointer; }
+.dlg-x:hover { color: var(--text); }
+.dlg-body { padding: 16px 20px 22px; font-size: 15.5px; }
+.dlg-body h3 { margin: 20px 0 8px; font-size: 15px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.dlg-body dl { margin: 0; display: grid; grid-template-columns: 11em 1fr; gap: 8px 16px; }
+.dlg-body dt { font-weight: 600; }
+.dlg-body dd { margin: 0; color: var(--text2); }
+@media (max-width: 560px) { .dlg-body dl { grid-template-columns: 1fr; gap: 2px; } .dlg-body dd { margin-bottom: 8px; } }
+
+/* install */
+.install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.card ol { margin: 10px 0 0; padding-left: 20px; color: var(--text2); }
+.card li { margin-bottom: 6px; }
+.card .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #0a0c0f; border: 1px solid var(--line);
+       border-radius: 6px; padding: 2px 6px; word-break: break-all; }
+pre { margin: 10px 0 0; } pre code { display: block; padding: 10px; white-space: pre-wrap; }
+.copy { margin-top: 8px; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: none; color: var(--text2); cursor: pointer; }
+
+footer { padding: 36px 0 60px; background: #0a0c0f; color: var(--text2); font-size: 15px; }
+footer a { color: var(--text2); }
+
+@media (max-width: 820px) {
+  .points, .install, .steps { grid-template-columns: 1fr; }
+  header nav { display: none; }
+  section { padding: 48px 0; }
+}
+@media (max-width: 520px) {
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .grid3 > :nth-child(3) { display: none; }
+  .wrap { padding: 0 16px; }
+  .btn { width: 100%; justify-content: center; }
+  .devices { padding: 0 14% 10% 0; }
+  .handset { width: 30%; }
+}
+
+/* planner: the Send panel floating in front of the tablet, like a Mac window */
+.tablet .screen.wide { aspect-ratio: 1600 / 964; }
+.window { position: absolute; right: 0; bottom: 0; width: 30%; border-radius: 12px; overflow: hidden; border: 1px solid #3a3f47;
+  box-shadow: 0 30px 70px rgba(0,0,0,.6); background: #1c1f24; }
+.window img { width: 100%; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.install.two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 820px) { .grid2, .install.two { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .window { width: 38%; } }
+
+
+
+/* how it connects */
+.diagram { margin-top: 40px; background: linear-gradient(180deg, #161b22, #11151a); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram text { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: var(--text); }
+.diagram .sub { font-weight: 400; font-size: 12.5px; fill: var(--text2); }
+.diagram .link { font-weight: 500; font-size: 12.5px; fill: var(--accent); }
+table.spec { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 6px; }
+.spec td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.spec td:first-child { font-weight: 600; white-space: nowrap; width: 1%; }
+.spec td:last-child { color: var(--text2); }
+.cmd { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; }
+.cmd pre { flex: 1; margin: 0; }
+
+/* build diagrams, click to see them large */
+figure.diag { margin: 22px 0 0; }
+figure.diag img { width: 100%; height: auto; display: block; border-radius: var(--r); border: 1px solid var(--line); background: #0f1216; }
+figure.diag figcaption { font-size: 14px; color: var(--text2); margin-top: 8px; }
+a.zoom { display: block; cursor: zoom-in; position: relative; }
+a.zoom::after { content: "⤢"; position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 8px;
+  display: grid; place-items: center; font-size: 17px; color: var(--text); background: rgba(15,18,22,.75); border: 1px solid var(--line); opacity: .85; }
+dialog#zoom { width: min(96vw, 1500px); max-height: 94vh; padding: 0; border: 1px solid var(--line); border-radius: var(--r);
+  background: #0f1216; color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.7); overflow: auto; }
+dialog#zoom::backdrop { background: rgba(5,7,9,.82); }
+dialog#zoom img { display: block; width: 100%; height: auto; cursor: zoom-out; }
+dialog#zoom .zbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; font-size: 14.5px; color: var(--text2); position: sticky; bottom: 0; background: #0f1216; }
+dialog#zoom .zbar button { background: none; border: 1px solid var(--line); color: var(--text2); border-radius: 8px; width: 34px; height: 34px; font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
+
+/* the tool's short name above the headline, as on the suite home */
+.short { display: flex; align-items: center; gap: 16px; margin: 0; text-decoration: none; }
+.short svg { width: 52px; height: 52px; flex: none; }
+.short b { display: block; font-size: 38px; letter-spacing: .06em; line-height: 1; color: var(--c); }
+.short small { display: block; font-size: 17px; font-weight: 600; color: var(--text); margin-top: 6px; }
+header:has(.short) { padding: 26px 0 30px; }
+@media (max-width: 520px) { .short { gap: 12px; } .short svg { width: 42px; height: 42px; } .short b { font-size: 30px; } .short small { font-size: 15px; } }
+
+footer .foot-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 6px; font-weight: 600; font-size: 17px; color: var(--c, #c9d1ff); text-decoration: none; }
+footer .foot-brand svg { width: 30px; height: 30px; flex: none; }
+footer a.ti { display: inline-flex; align-items: center; gap: 6px; vertical-align: bottom; }
+footer a.ti svg { width: 17px; height: 17px; flex: none; }
+footer .fgrid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: start; }
+footer .fmain > p:first-of-type { max-width: 60ch; }
+footer .fstack { flex-direction: column; align-items: stretch; margin: 4px 0 0; }
+footer .fside .flabel { margin-top: 22px; }
+footer .fside > .flabel:first-child { margin-top: 6px; }
+footer .fside .flabel + .fbtns { margin-top: 10px; }
+@media (max-width: 760px) { footer .fgrid { grid-template-columns: 1fr; } footer .fstack { align-items: flex-start; } }
+footer .coffee { margin: 4px 0 0; }
+footer .bmc { margin: 10px 0 0; zoom: .8; }
+footer .fbtns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+footer .fbtns + .flabel { margin-top: 22px; }
+footer .flabel { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #8a94a3); }
+footer .flabel + .fbtns { margin-top: 10px; }
+footer a.fbtn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font-size: 14px; font-weight: 500; text-decoration: none; line-height: 1.2; }
+footer a.fbtn:hover { border-color: #3a424d; background: #1d222a; }
+footer a.fbtn svg { width: 17px; height: 17px; flex: none; }
+/* same header height on every page of the suite, so the menu sits in the same place */
+header .wrap { min-height: 72px; }
+@media (min-width: 1101px) { header nav { display: flex; align-items: center; } header nav a { line-height: 28px; } }
+@media (max-width: 520px) { header .wrap { min-height: 60px; } }
+/* Phone menu */
+.menu-btn { display: none; }
+.menu-btn .x { display: none; }
+@media (max-width: 1100px) {
+  header { position: relative; z-index: 20; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; padding: 0; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--text); cursor: pointer; }
+  .menu-btn svg { width: 22px; height: 22px; }
+  header.open .menu-btn .bars { display: none; }
+  header.open .menu-btn .x { display: block; }
+  header nav { display: none !important; position: absolute; top: calc(100% - 8px); left: 16px; right: 16px; flex-direction: column; align-items: stretch; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  header.open nav { display: flex !important; }
+  header nav a, header nav a.navtool { margin: 0; padding: 12px 14px; border-radius: 8px; font-size: 16px; color: var(--text); }
+  header nav a:hover { background: rgba(255,255,255,.05); }
+  header nav a.navtool svg { width: 22px; height: 22px; }
+}
+footer a.fbtn.gh { background: var(--text); border-color: var(--text); color: #0f1216; font-weight: 600; }
+footer a.fbtn.gh:hover { background: #fff; border-color: #fff; }
+footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.curve { margin-top: 4px; } .curve svg { width: 100%; height: auto; display: block; }
+.cols2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 34px; align-items: start; }
+.cols2 .card p:last-child { margin: 0; }
+ul.safe { margin: 6px 0 0; padding-left: 20px; color: var(--text2); } ul.safe li { margin-bottom: 6px; }
+@media (max-width: 820px) { .cols2 { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
-<header><div class="wrap">
- <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z" fill="currentColor"/></svg>Dew Controller</a>
- <a class="suite" href="https://astroimagingtools.com/">Astro imaging tools</a>
-</div></header>
-
-<main id="top">
-<div class="wrap">
- <h1>Build a dew controller that heats only when dew is coming</h1>
- <p class="lead">An ESP32 reads the air, works out the dew point and powers one or two heater straps just enough to keep your optics clear. 12V or USB straps, checked and set from your phone. Pick your version for its wiring sheet and bill of materials.</p>
-
-
- <section class="card inst" id="install" aria-labelledby="insth">
-  <h2 id="insth">Install the firmware from this page</h2>
-  <p class="small">Plug the bare ESP32 into this computer by USB: nothing else wired, and <b>never with 12V connected</b>. Needs Chrome or Edge on a computer. No Arduino IDE, no passwords in files.</p>
-  <ol class="isteps" id="isteps">
-   <li><b>Tell it about your build.</b> The wiring sheet below follows these, and step 4 puts them on the box.
-    <div class="qs">
-     <div class="seg"><span class="label">Straps</span><div class="opts" id="q-n">
-      <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
-     <div class="seg"><span class="label">Strap power</span><div class="opts" id="q-s">
-      <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-     <label class="seg"><span class="label">Strap 1 is on</span><select id="q-u0"></select></label>
-     <label class="seg" id="q-u1w"><span class="label">Strap 2 is on</span><select id="q-u1"></select></label>
-     <label class="seg"><span class="label">Box name (optional)</span><input id="q-name" maxlength="24" placeholder="e.g. dew-rc6" autocapitalize="none" spellcheck="false"></label>
-    </div><span class="ires small" id="q-sum"></span></li>
-   <li><b>Detect your board.</b> Pick its USB port when asked; the wiring sheet below switches to suit it.<br>
-    <button type="button" class="ibtn" id="detect">Connect and detect</button><span class="ires small" id="detres" aria-live="polite"></span></li>
-   <li><b>Install and join your WiFi.</b> Pick the same port. On a new board, choose to erase it. When asked, enter your home WiFi: the box joins it and shows its address.<br>
-    <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install dew controller <span id="fwver"></span></button>
-     <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
-     <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button></li>
-   <li><b>Put your answers on the box.</b> Close the install window first, then pick the same port. The box takes the strap names and power limits from step 1 and restarts.<br>
-    <button type="button" class="ibtn" id="apply">Send settings to the box</button><span class="ires small" id="applyres" aria-live="polite"></span></li>
-   <li><b>Open the box's page</b> at the address it gave (or <code>http://dew-xxxx.local</code>, the end of its name is on the install screen). Under <b>Network and passwords</b>, set an update password and your own hotspot password. Then wire it up with the sheet below.</li>
-  </ol>
-  <p class="note" id="instno" hidden>Installing from the browser works in Chrome or Edge on a computer, with this guide opened from its own web address (not inside another page).</p>
- </section>
-
- <div class="pick" role="group" aria-label="Choose your version">
-  <div class="seg"><span class="label">Channels</span><div class="opts" id="pk-n">
-   <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
-  <div class="seg"><span class="label">Straps</span><div class="opts" id="pk-s">
-   <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-  <div class="seg"><span class="label">ESP32 board</span><div class="opts" id="pk-b">
-   <button type="button" data-v="devkit">ESP32 DevKit</button><button type="button" data-v="c3">ESP32-C3 Super Mini</button></div></div>
- </div>
-
- <div class="sheetgrid">
-  <div>
-   <div class="sheet"><img id="sheet" alt="Numbered wiring diagram for the chosen version" width="1220" height="1100"></div>
-   <div class="sheetcap"><span id="sheetname"></span><a id="sheetlink" href="#">Open the diagram full size</a></div>
+<header>
+  <div class="wrap">
+    <a class="short" href="#" style="--c:#62c3e6"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#62c3e6" stroke-width="2.6"/><path d="M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z" fill="#62c3e6"/></svg><span><b>DEW</b><small>Dew Controller</small></span></a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <nav id="site-nav"><a href="#why">Why</a><a href="#phone">On your phone</a><a href="#how">How it works</a><a href="#works">Works with</a><a href="build/">Build one</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
-  <aside>
-   <div class="card">
-    <div class="label">Power at full heat</div>
-    <div class="big" id="amps"></div>
-    <div class="small" id="ampsnote"></div>
-    <p class="note" id="vnote"></p>
-   </div>
-  </aside>
- </div>
+</header>
 
- <section class="card bom" id="bom" aria-labelledby="bomh">
-  <div class="bomhead"><h2 id="bomh">Bill of materials <span class="mut small" id="bomfor"></span></h2>
-   <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
-  <div class="qs">
-   <div class="seg"><span class="label">Straps</span><div class="opts" id="b-n">
-    <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
-   <div class="seg"><span class="label">Strap power</span><div class="opts" id="b-s">
-    <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
+<main>
+<div class="wrap hero">
+  <h1>Dew heaters that only heat<br>when dew is coming.</h1>
+  <p class="lead">A small ESP32 box reads the air at your scope, works out how close dew is, and powers one or two heater straps just enough to keep the optics clear. You check it and set it from your phone. No more straps on full all night.</p>
+  <div class="dl">
+    <a class="btn primary" href="build/">Build one</a>
+    <a class="btn" href="#how">How it works</a>
   </div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
-  <p class="small mut" id="bommsg" aria-live="polite">Switch straps and power here or above: the wiring sheet follows. Greyed rows are optional.</p>
- </section>
-
- <nav class="toc" aria-label="Sections">
-  <a href="#bom">Bill of materials</a><a href="#how">How it works</a><a href="#parts">Choosing parts</a><a href="#wiring">Wiring rules</a><a href="#checklist">Wire checklist</a>
-  <a href="#firmware">Firmware</a><a href="#salt">Salt test</a><a href="#setup">Setup</a><a href="#trouble">Troubleshooting</a><a href="#remote">Master and remote</a>
- </nav>
+  <p class="small">A DIY build from common parts: an ESP32, a humidity sensor, MOSFET modules and a 5V converter, joined with screw terminals and lever connectors. The firmware is free and installs from your browser. Built and used on two rigs.</p>
+  <div class="diagram"><svg viewBox="0 0 900 320" role="img" aria-label="A humidity sensor feeds the Dew Controller box, which powers one or two heater straps on the scope. Your phone and N.I.N.A. talk to it over WiFi, and other boxes can share its readings by radio."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#62c3e6"/></marker></defs><rect x="20" y="40" width="180" height="74" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="110.0" y="73.0" text-anchor="middle">Air sensor</text><text class="sub" x="110.0" y="93.0" text-anchor="middle">temperature, humidity</text><rect x="20" y="200" width="180" height="74" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="110.0" y="233.0" text-anchor="middle">Your phone</text><text class="sub" x="110.0" y="253.0" text-anchor="middle">or N.I.N.A., over WiFi</text><rect x="350" y="110" width="200" height="100" rx="14" fill="#171b21" stroke="#62c3e6" stroke-width="1.6"/><text x="450.0" y="156.0" text-anchor="middle">Dew Controller</text><text class="sub" x="450.0" y="176.0" text-anchor="middle">ESP32 box, 12V in</text><rect x="690" y="30" width="190" height="74" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="785.0" y="63.0" text-anchor="middle">Strap 1</text><text class="sub" x="785.0" y="83.0" text-anchor="middle">e.g. the secondary</text><rect x="690" y="126" width="190" height="74" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6" stroke-dasharray="6 5"/><text x="785.0" y="159.0" text-anchor="middle">Strap 2</text><text class="sub" x="785.0" y="179.0" text-anchor="middle">e.g. the primary</text><rect x="690" y="230" width="190" height="74" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6" stroke-dasharray="6 5"/><text x="785.0" y="263.0" text-anchor="middle">Other boxes</text><text class="sub" x="785.0" y="283.0" text-anchor="middle">share one sensor</text><path d="M200 80L348 140" stroke="#62c3e6" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="270" y="96" text-anchor="middle">dew point</text><path d="M200 236L348 184" stroke="#62c3e6" stroke-width="2" fill="none" marker-end="url(#ah)" marker-start="url(#ah)"/><text class="link" x="262" y="238" text-anchor="middle">settings, readings</text><path d="M550 140L688 70" stroke="#62c3e6" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="612" y="92" text-anchor="middle">power</text><path d="M550 160L688 162" stroke="#62c3e6" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text class="link" x="618" y="152" text-anchor="middle">power</text><path d="M550 185L688 262" stroke="#62c3e6" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text class="link" x="604" y="248" text-anchor="middle">radio</text></svg></div>
+  <p class="cap">One sensor outside the box, one or two straps, and your phone or N.I.N.A. over WiFi.</p>
 </div>
 
-<section id="how"><div class="wrap cols">
- <div>
-  <h2>How it works</h2>
-  <p>Dew forms when a surface cools to the <b>dew point</b>. A humidity sensor outside the box gives the air temperature and humidity; from those the box works out the dew point and the <b>spread</b>: air temperature minus dew point.</p>
-  <p>Big spread, dry air: no heat. As the spread closes the power rises in a straight line, reaching full power (or that channel's cap) when dew is close. An optional <b>trickle</b> keeps a little warmth in the optics all night once it's humid, so they never cool to the dew point.</p>
-  <p>Each strap is switched by its own MOSFET module over a slow 2-second cycle: 50% is on for one second, off for one.</p>
-  <h3>Built-in safety</h3>
-  <ul class="bad">
-   <li>Straps stay off at power-up until the first good reading.</li>
-   <li>If the sensor fails, every strap runs at a fixed fallback power (50% by default): never off, never full.</li>
-   <li>A soaked SHT31 is dried with its own built-in heater.</li>
-   <li>Straps switch off while a firmware update runs.</li>
-  </ul>
- </div>
- <div class="card">
-  <div class="label">Strap power against spread (default settings)</div>
-  <div class="fig"><svg id="curve" role="img" aria-label="Power is 0% at 7 degrees spread or more, rising in a straight line to 100% at 2 degrees or less. A 10% trickle applies when humid."></svg></div>
-  <p class="small">Off at 7 °C spread, full at 2 °C. Dashed: a primary capped at 40%. Shaded: 10% trickle while humidity is over 50%.</p>
- </div>
-</div></section>
-
-<section id="parts"><div class="wrap">
- <h2>Choosing parts</h2>
- <div class="cols">
-  <div>
-   <h3>Tested on two rigs</h3>
-   <ul class="steps">
-    <li><b>ESP32 DevKit</b>, recommended: see "Which ESP32" below.</li>
-    <li><b>SHT31-D</b> humidity sensor, I2C at 3.3V. A BME280 also works.</li>
-    <li><b>LR7843 optocoupled MOSFET module</b>, one per strap (usually sold in fours).</li>
-    <li><b>Fixed 5V buck</b>, "12V/24V to 5V 5A" with screw terminals: powers the ESP32 and up to two 2A USB straps.</li>
-    <li><b>Wago 221</b> lever connectors, a panel DC jack, PG7 glands for hardwired strap leads, and a USB-A socket per USB strap so its plug stays as it is.</li>
-   </ul>
+<section id="why">
+  <div class="wrap">
+    <h2>Why it's useful</h2>
+    <div class="points">
+      <div class="point"><h3>Heat only when it's needed</h3><p>On a dry night the straps stay off. As the air nears its dew point the power rises, reaching full when dew is close. Less battery, and no needless warmth near the optics.</p></div>
+      <div class="point"><h3>Each strap its own limits</h3><p>Name each strap and set its maximum and a gentle all-night trickle. An RC or SCT's primary can stay at 40% so it doesn't stir up tube currents, while the secondary gets all it needs.</p></div>
+      <div class="point"><h3>Fails safe</h3><p>If the sensor fails, the straps run at a steady fallback power instead of going off. A soaked sensor dries itself with its own heater.</p></div>
+      <div class="point"><h3>On your phone</h3><p>No app: open the box's page in any browser, on your home WiFi or on the box's own hotspot in the field. Red night mode keeps your eyes dark-adapted.</p></div>
+      <div class="point"><h3>Works with N.I.N.A.</h3><p>The box speaks ASCOM Alpaca, so N.I.N.A. finds it on the network with no driver: each strap's power, and the temperature, humidity and dew point.</p></div>
+      <div class="point"><h3>One sensor for several rigs</h3><p>Rigs side by side can share one box's readings over the ESP32's own radio, with no router. Each keeps its own strap settings, and falls back to its own sensor if the link drops.</p></div>
+    </div>
   </div>
-  <div>
-   <h3>Looks right, won't work</h3>
-   <ul class="bad">
-    <li><b>IRF520 modules:</b> need about 10V on the gate; a 3.3V pin leaves them half on and hot.</li>
-    <li><b>BMP280:</b> looks just like a BME280 but has no humidity sensor.</li>
-    <li><b>Feeding an LR7843 module's + from 5V:</b> it drives its MOSFET from that terminal, and at 5V only half switches on. On the test box: 0.81V lost across it at 1.5A, module and strap hot, strap at 3.9V. Module + goes to 12V, always.</li>
-    <li><b>A USB strap on a mini PC, ASIAIR or hub port:</b> they give 0.5–0.9A, so a 2A strap barely warms.</li>
-   </ul>
-   <h3>Which ESP32</h3>
-   <p><b>Recommended: an ESP32 DevKit</b> with the original ESP32 chip on an <b>ESP32-WROOM-32</b> module (4 MB), often sold as "ESP32 DevKit V1" or "ESP32-DevKitC". The 38-pin board was tested; the 30-pin version has the same GPIO numbers and also works. Buy one with the headers already soldered. It has a proper antenna and big, labelled pins.</p>
-   <p><b>Alternative: an ESP32-C3 Super Mini</b>, if space is tight. It runs the same firmware, but its antenna is poor (about −80 dBm from the house on the test rig): fine near the router, or with no WiFi at the scope, as the box works without it.</p>
-   <p class="mut"><b>Not supported:</b> ESP32-S2, S3, C6 and H2 boards, Arduino boards and ESP8266 (NodeMCU, Wemos D1). The firmware only knows the pins of the DevKit and the C3 Super Mini.</p>
-   <h3>Very likely fine</h3>
-   <p class="mut">SHT30 or SHT35 boards (same commands as the SHT31). Other optocoupled modules with logic-level MOSFETs that accept a 3.3V input. Any well-fused 12V supply that can give the current shown above.</p>
+</section>
+
+<section id="phone">
+  <div class="wrap">
+    <h2>On your phone</h2>
+    <p class="muted">The box's own page: readings, each strap's power with a quick manual override, and every setting.</p>
+    <div class="grid3">
+      <div><div class="shot phone"><img src="img/status.jpg" width="600" height="1298" alt="The box's page: air 7.2 degrees, humidity 79%, dew point 3.8, spread 3.4; the secondary strap at 72% and the primary at its 40% limit; a remote box linked" loading="lazy"></div><p class="cap">Readings, strap power and a linked remote box.</p></div>
+      <div><div class="shot phone"><img src="img/settings.jpg" width="600" height="1298" alt="Settings: box name, sensor fault power, air temperature correction, channels, role, and each strap's name, spread limits, max and trickle" loading="lazy"></div><p class="cap">Settings for the box and each strap.</p></div>
+      <div><div class="shot phone"><img src="img/night.jpg" width="600" height="1298" alt="The same page in red night mode" loading="lazy"></div><p class="cap">Night mode at the scope.</p></div>
+    </div>
+    <p class="small">Example readings.</p>
   </div>
- </div>
-</div></section>
+</section>
 
-<section id="wiring"><div class="wrap cols">
- <div>
-  <h2>Wiring rules that matter</h2>
-  <ol class="rules">
-   <li><b>A strap's negative goes only to its module's LOAD.</b> Wired to − or GND it bypasses the switch and runs flat out. Check, power off, meter on diode test: red on −, black on LOAD reads about 0.5V.</li>
-   <li><b>Module + always to 12V</b>, even for a USB strap.</li>
-   <li><b>Sensor power from 3V3</b>, never 5V. SDA to SDA, SCL to SCL: swapped, the sensor isn't found at all.</li>
-   <li><b>Never plug the ESP32 into USB while 12V is connected.</b> Flash the bare board first.</li>
-   <li>On the buck, OUT− is joined to IN− on the board: no wire needed.</li>
-  </ol>
- </div>
- <div>
-  <h3>Build order</h3>
-  <ol class="steps">
-   <li>Flash the bare ESP32 and check its page comes up.</li>
-   <li>Power the buck alone and check it reads 5.0–5.2V.</li>
-   <li>Wire the ESP32 and sensor: the page should show temperature and humidity.</li>
-   <li>Wire the modules, no straps: each LED follows the page's manual buttons. A very faint glow when off is normal.</li>
-   <li>Connect the straps, run each at 100% for a minute and feel it warm, then back to Auto.</li>
-   <li>Meter at 100%: across the strap close to the supply voltage, and under 0.1V across LOAD and −.</li>
-  </ol>
-  <div class="scroll"><table class="stack" id="pins"><thead><tr><th>Job</th><th>DevKit</th><th>C3 Super Mini</th></tr></thead><tbody></tbody></table></div>
- </div>
-</div></section>
-
-<section id="checklist"><div class="wrap">
- <h2>Wire checklist <span class="pill" id="cklabel"></span></h2>
- <p class="mut">The same numbers as the diagram. Ticks are remembered in this browser for each version.</p>
- <p class="small" id="wagos"></p>
- <ul class="check" id="check"></ul>
- <p><button type="button" class="pill" id="ckclear" style="cursor:pointer;min-height:36px">Clear ticks</button></p>
-</div></section>
-
-<section id="firmware"><div class="wrap cols">
- <div>
-  <h2>Firmware</h2>
-  <ol class="steps">
-   <li>Install it with <a href="#install">the installer at the top of this page</a>: Chrome or Edge on a computer, the bare ESP32 on USB, 12V disconnected. It picks the right firmware for your board.</li>
-   <li>To update a box later, plug it in and run the installer again. Choose not to erase: its WiFi, passwords and settings are kept.</li>
-  </ol>
-  <p class="mut">One firmware suits every build: the number of straps, 12V or USB and what each strap is on are settings, saved on the box.</p>
- </div>
- <div>
-  <h2 id="salt">Salt test the sensor</h2>
-  <p>A sensor that reads 10% high heats your straps all night for nothing. Damp table salt (some crystals left undissolved) in a sealed container holds the air at <b>75% RH</b>.</p>
-  <ol class="steps">
-   <li>Seal the sensor, wired to the ESP32, in an airtight box with the salt. A box beats a bag: bags leak round the wires.</li>
-   <li>Wait several hours; a big container can take a day.</li>
-   <li>A good sensor reads <b>72–78%</b>. A leak can only make it read lower.</li>
-  </ol>
-  <p class="mut">On the test rig a BME280 cleaned with IPA read well high and was retired; the SHT31-D read 70% in a leaky bag and was accepted. Never clean these sensors with IPA.</p>
- </div>
-</div></section>
-
-<section id="setup"><div class="wrap">
- <h2>Setup and settings</h2>
- <p>Open <code>http://dew-xxxx.local</code> (a new box is named after the end of its MAC address, shown when installing), or its IP address. With no home WiFi set, or none found within 20 seconds of power-up, the box starts its own hotspot <b>Dew-dew-xxxx</b>, password <b>dew-setup</b> until you change it: join it and open <code>http://192.168.4.1</code>. Under <b>Network and passwords</b>, set your WiFi, an update password and your own hotspot password. Under Settings, give the box a name, set <b>Channels in use</b>, name and enable each channel, and save. Restart after changing the network or the number of channels.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>Strap on</th><th>Max power</th><th>Trickle</th><th>Why</th></tr></thead><tbody>
-  <tr><td>Refractor objective</td><td>100%</td><td>10% above 50% RH</td><td>Keeps the lens a touch above air temperature all night</td></tr>
-  <tr><td>RC or SCT secondary</td><td>100%</td><td>10% above 50% RH</td><td>Small, exposed, dews first</td></tr>
-  <tr><td>RC or SCT primary</td><td>40%</td><td>none</td><td>More heat here causes tube currents that soften stars</td></tr>
-  <tr><td>Guide scope, finder</td><td>100%</td><td>10% above 50% RH</td><td>A dewed guide scope loses its star</td></tr>
-  <tr><td>Camera lens</td><td>50–100%</td><td>10% above 50% RH</td><td>Depends on the strap's wattage</td></tr>
- </tbody></table></div>
- <p class="small">Defaults for every channel: off at 7 °C spread, full at 2 °C, 50% fallback if the sensor fails. Still dewing? Start earlier (off at 9 °C) or raise the trickle. Stars softening? Lower that channel's max.</p>
- <h3>NINA and ASCOM</h3>
- <p class="mut">Firmware 2.7.0 and later speak ASCOM Alpaca: NINA finds the box on the network with no driver. Under <b>Switch</b>, each channel's power (0–100%) and auto; under <b>Weather</b>, temperature, humidity and dew point. Not saved: a restart returns to auto. The ASIAIR doesn't use ASCOM.</p>
- <h3>Mounting</h3>
- <p class="mut">Sensor outside the box, away from the straps and the ESP32's warmth, under a hood open at the bottom. Near the ESP32 it reads 2–5 °C high: the dew point stays right, but set <b>Air temp correction</b> (minus, towards the safe side) against a shaded thermometer outdoors. Box on the tube or top rail near the straps. Holes on the side facing down while imaging. Print in PETG, not PLA. Conformal-coat the boards if you can.</p>
-</div></section>
-
-<section id="trouble"><div class="wrap">
- <h2>Troubleshooting</h2>
- <div class="scroll"><table class="stack"><thead><tr><th>You see</th><th>Likely cause</th></tr></thead><tbody>
-  <tr><td>FALLBACK, no readings</td><td>Sensor not found. Open <code>/api/i2c</code> on the box: an SHT31 lists 0x44, a BME280 0x76 or 0x77. Nothing listed: SDA and SCL swapped, a header pushed in but not soldered, or no 3V3.</td></tr>
-  <tr><td>Straps on in dry weather</td><td>Humidity reads high: salt-test the sensor.</td></tr>
-  <tr><td>Strap only gently warm at 100%</td><td>Module + not on 12V, or a USB strap on a weak port. Over 0.1V across LOAD and − means the module isn't fully on.</td></tr>
-  <tr><td>Strap hot even on Off</td><td>Strap negative on − or GND instead of LOAD.</td></tr>
-  <tr><td>Module LED faintly lit when off</td><td>Normal on these modules.</td></tr>
-  <tr><td>Hotspot instead of home WiFi</td><td>WiFi details wrong (fix them on the hotspot page under Network and passwords), or out of range (likely on a C3). Power-cycle near the router.</td></tr>
-  <tr><td>Restarts when a strap switches</td><td>Add 470µF across the supply (neither test box needed it).</td></tr>
-  <tr><td><code>.local</code> address won't open</td><td>Some routers and Android phones don't support it: use the IP address.</td></tr>
- </tbody></table></div>
-</div></section>
-
-<section id="remote"><div class="wrap">
- <div class="cols">
-  <div>
-   <h2>Master and remote boxes</h2>
-   <p>Rigs set up close together can share one sensor. Set one box's <b>Role</b> to <b>Master</b> and the others to <b>Remote</b> in Settings, then restart each. The master shares its air readings every 5 seconds over ESP-NOW, the ESP32's own direct radio link: no router needed, so it works in the field.</p>
-   <p>Each remote uses the master's readings but keeps <b>its own strap settings on its own page</b>, so each rig can differ (an RC's primary capped at 40%, a refractor's objective at 100%). The master's page lists every remote with its strap power and link signal.</p>
-   <p class="mut">Firmware 2.6.0. Every box in a group needs the same link key (under Network and passwords; the update password if it isn't set). A remote can be left to follow any master, or set to follow one by name.</p>
+<section id="how">
+  <div class="wrap cols2">
+    <div>
+      <h2>How it works</h2>
+      <p>Dew forms when a surface cools to the <b>dew point</b>. A sensor outside the box measures the air's temperature and humidity, and from those the box works out the dew point and the <b>spread</b>: how far the air is above it.</p>
+      <p>A big spread means dry air and no heat. As the spread closes, each strap's power rises in a straight line, reaching full (or that strap's cap) when dew is close. An optional <b>trickle</b> keeps a little warmth in the optics all night once it's humid, so they never cool to the dew point.</p>
+      <h3>Built-in safety</h3>
+      <ul class="safe">
+        <li>Straps stay off at power-up until the first good reading.</li>
+        <li>If the sensor fails, every strap runs at a fixed fallback power (50% by default): never off, never full.</li>
+        <li>A soaked SHT31 sensor is dried with its own built-in heater.</li>
+        <li>Straps switch off while a firmware update runs.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="small" style="margin:0 0 6px"><b style="color:var(--text)">Strap power against spread</b> (default settings)</p>
+      <div class="curve"><svg viewBox="0 0 620 270" role="img" aria-label="Strap power is 0% at 7 degrees spread or more, rising in a straight line to 100% at 2 degrees or less. Dashed: a primary capped at 40%. A 10% trickle applies when humid."><line x1="44" x2="606" y1="232" y2="232" stroke="#2a3038"/><text x="38" y="236" fill="#8a94a3" font-size="13" text-anchor="end">0%</text><line x1="44" x2="606" y1="123" y2="123" stroke="#2a3038"/><text x="38" y="127" fill="#8a94a3" font-size="13" text-anchor="end">50%</text><line x1="44" x2="606" y1="14" y2="14" stroke="#2a3038"/><text x="38" y="18" fill="#8a94a3" font-size="13" text-anchor="end">100%</text><text x="606" y="252" fill="#8a94a3" font-size="13" text-anchor="middle">0°</text><text x="494" y="252" fill="#8a94a3" font-size="13" text-anchor="middle">2°</text><text x="381" y="252" fill="#8a94a3" font-size="13" text-anchor="middle">4°</text><text x="269" y="252" fill="#8a94a3" font-size="13" text-anchor="middle">6°</text><text x="213" y="252" fill="#8a94a3" font-size="13" text-anchor="middle">7°</text><text x="156" y="252" fill="#8a94a3" font-size="13" text-anchor="middle">8°</text><text x="44" y="252" fill="#8a94a3" font-size="13" text-anchor="middle">10°</text><rect x="44" y="210" width="562" height="22" fill="rgba(98,195,230,.14)"/><polyline fill="none" stroke="#62c3e6" stroke-width="3" points="44,232 213,232 494,14 606,14"/><polyline fill="none" stroke="#a9b2bf" stroke-width="2" stroke-dasharray="6 5" points="44,232 213,232 494,145 606,145"/><text x="325" y="268" fill="#a9b2bf" font-size="13" text-anchor="middle">spread: air temperature − dew point (dew is close on the right)</text></svg></div>
+      <p class="small">Off at 7 °C spread, full at 2 °C. Dashed: a primary capped at 40%. Shaded: a 10% trickle while the humidity is over 50%.</p>
+    </div>
   </div>
-  <div class="card">
-   <div class="label">Bench tested, 4 Dec 2026</div>
-   <ul class="parts">
-    <li><b>15s</b><span>Remote linked to the master after starting</span></li>
-    <li><b>60s</b><span>Remote switched to its own sensor after the master was unplugged</span></li>
-    <li><b>10s</b><span>Linked again after the master restarted</span></li>
-    <li><b>−55</b><span>dBm box to box on the bench, against −82 from the remote to the house WiFi</span></li>
-   </ul>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>What it works with</h2>
+    <table class="spec">
+      <tr><td>Straps</td><td>One or two: 12V straps, or 5V USB straps (up to 2A each). Each has its own name, maximum and trickle.</td></tr>
+      <tr><td>Power</td><td>12V from a power box port or battery. About 3A at full heat with two typical 16W straps.</td></tr>
+      <tr><td>Phone or computer</td><td>Any browser, on your home WiFi or the box's own hotspot.</td></tr>
+      <tr><td>N.I.N.A.</td><td>ASCOM Alpaca, no driver: a switch for each strap, and the weather readings.</td></tr>
+      <tr><td>ASIAIR</td><td>Runs alongside on its own power port. The ASIAIR doesn't use ASCOM, so set and check the box from your phone.</td></tr>
+      <tr><td>Other boxes</td><td>Share one sensor between rigs set up close together, with no router.</td></tr>
+    </table>
   </div>
- </div>
- <h3>Without its master</h3>
- <p>A remote never depends on the master to keep working:</p>
- <div class="scroll"><table class="stack"><thead><tr><th>Remote</th><th>Master heard</th><th>Master off or out of range</th></tr></thead><tbody>
-  <tr><td>With its own sensor</td><td>Master's readings, its own settings</td><td>Its own sensor, exactly like a standalone box</td></tr>
-  <tr><td>Without a sensor</td><td>Master's readings, its own settings</td><td>Fixed power: <b>Sensor fault: fixed %</b> (50% by default, capped at each channel's max)</td></tr>
- </tbody></table></div>
- <ul class="small">
-  <li><b>Master goes off mid-session:</b> the remote keeps the last readings for 60 seconds, then switches as above, and links again when the master returns.</li>
-  <li><b>Master never comes on:</b> the remote starts on its own sensor straight away (or at the fixed power after about 15 seconds without one), and links whenever the master appears.</li>
-  <li><b>Master's sensor fails:</b> remotes treat it as no master and switch as above.</li>
-  <li><b>No sensor and no master:</b> the strap runs at a fixed power all night and can't tell a dry night from a wet one. 50% of a 10 W strap is about 5 W, enough for most nights; raise it to 60–70% for cold, damp ones.</li>
-  <li><b>In the field:</b> a remote on its own hotspot that can't hear its master tries each WiFi channel in turn to find it. If a phone struggles to join its hotspot, try again; the search stops once a phone is connected. Set the box to <b>Standalone</b> if you're using it without its master.</li>
- </ul>
- <p class="mut">The saving in parts is small (one sensor and hood per remote). Keep a sensor on each remote until the link has run through a few damp nights.</p>
-</div></section>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2>Build one</h2>
+    <ol class="steps">
+      <li><h3>Choose your version</h3><p>One or two straps, 12V or USB, and the ESP32 board. The build page gives the bill of materials for it.</p></li>
+      <li><h3>Install the firmware</h3><p>Plug the bare ESP32 into a computer and install from the page in Chrome or Edge. It joins your WiFi and takes your strap settings over the same cable.</p></li>
+      <li><h3>Wire it</h3><p>A numbered wiring sheet for your version, with a checklist to tick off. Screw terminals and lever connectors.</p></li>
+      <li><h3>Test and set up</h3><p>Check the sensor against damp salt, then fine-tune each strap from your phone.</p></li>
+    </ol>
+    <div class="dl"><a class="btn primary" href="build/">Open the build guide</a></div>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">Dew Controller · part of Astro imaging tools · Build at your own risk: these straps draw several amps, so use a fused supply and 20 AWG wire for power and strap leads.</div></footer>
+<footer>
+  <div class="wrap fgrid">
+    <div class="fmain">
+    <a class="foot-brand" href="https://astroimagingtools.com/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24L14 9L26 20" fill="none" stroke="#c9d1ff" stroke-width="1.6" stroke-opacity=".55"/><circle cx="14" cy="9" r="6.2" fill="none" stroke="#4fb06d" stroke-width="1.6"/><path d="M14 1v3.2M14 13.8V17M6 9h3.2M18.8 9H22" stroke="#4fb06d" stroke-width="1.6"/><circle cx="6" cy="24" r="3.2" fill="#3bb3a1"/><circle cx="14" cy="9" r="2.4" fill="#f2802e"/><circle cx="26" cy="20" r="3.2" fill="#5b8ff0"/></svg>Astro imaging tools</a>
+    <p class="maker">Hi! I'm Dave, an amateur astrophotographer and software developer. I wanted simple tools that each do one job really well, and where I found gaps, I've tried to fill them. I hope you find them useful too.</p>
+    <p>Free. These tools aren't made by or connected with ZWO or the N.I.N.A. and PHD2 projects.</p>
+    <p class="small">Build at your own risk: straps draw several amps, so use a fused supply.</p>
+    <p class="coffee">They'll always be free, but if you'd like to support my work:</p>
+    <div class="bmc"><script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="GGkl5SdDcp" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script><noscript><a href="https://buymeacoffee.com/ggkl5sddcp">Buy me a coffee</a></noscript></div>
+    </div>
+    <div class="fbtns fstack"><a class="fbtn gh" href="https://github.com/dgsgc"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>All the projects on GitHub</a><a class="fbtn" href="https://github.com/dgsgc/astro-rig-monitor"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#4fb06d" stroke-width="3"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#4fb06d" stroke-width="3"/></svg>Astro Rig Monitor on GitHub</a><a class="fbtn" href="https://github.com/dgsgc/astro-target-planner"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="14" height="11" rx="1.5" fill="none" stroke="#3bb3a1" stroke-width="2.6"/><rect x="14" y="15" width="14" height="11" rx="1.5" fill="none" stroke="#3bb3a1" stroke-width="2.6"/></svg>Astro Target Planner on GitHub</a><a class="fbtn" href="https://github.com/dgsgc/star-tracker-controller"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="20" height="14" rx="3" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19" r="4" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2-3h6l2 3" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 2.2l1.06 2.74 2.74 1.06-2.74 1.06-1.06 2.74-1.06-2.74-2.74-1.06 2.74-1.06z" fill="#5b8ff0"/></svg>Star Tracker Controller on GitHub</a><a class="fbtn" href="https://astroimagingtools.com/solar-finder-tracker/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg>Solar Finder &amp; Tracker (code coming)</a></div>
+  </div>
+</footer>
 
-<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <script>
-{
-const PINS=[['Sensor SDA','GPIO 21','GPIO 8'],['Sensor SCL','GPIO 22','GPIO 9'],['Sensor power','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0'],['CH2 PWM','GPIO 26','GPIO 1'],['5V in from the buck','VIN','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4']];
-const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
-const BOARD={devkit:'ESP32 DevKit (original ESP32, WROOM-32 module, 38 or 30-pin)',c3:'ESP32-C3 Super Mini'};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=id=>document.getElementById(id);
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let wiring=null;
-// What each strap is on: the guide's good starting points (Setup and settings)
-const USES={obj:['Refractor objective','Objective',100,10],sec:['RC or SCT secondary','Secondary',100,10],pri:['RC or SCT primary','Primary',40,0],
- guide:['Guide scope or finder','Guide scope',100,10],lens:['Camera lens','Lens',100,10]};
-let qa={u:['obj','pri'],name:''};
-try{const q=JSON.parse(store.get('dew-qa')||'null');if(q&&Array.isArray(q.u))qa={u:[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'],name:String(q.name||'')};}catch(e){}
-let st={n:'2',s:'12v',b:'devkit'};
-try{const s=JSON.parse(store.get('dew-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b)st=s;}catch(e){}
-
-$('pins').tBodies[0].innerHTML=PINS.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
-
-function key(){return 'wiring-'+st.b+'-'+st.n+'ch-'+st.s}
-function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'))}
-
-// Bill of materials for the chosen version: [qty, part, look for, notes, optional]
-function bomRows(){
- const n=+st.n,usb=st.s==='usb',w=wiring&&wiring[key()];
- const rows=[
-  st.b==='c3'?[1,'ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Weaker WiFi: keep the box within reach of the router']
-   :[1,'ESP32 DevKit','"ESP32 DevKit V1" or "ESP32-DevKitC", ESP32-WROOM-32, 4 MB, headers soldered','38 or 30-pin. Not S2, S3, C6 or H2'],
-  [1,'Humidity sensor','"SHT31-D" breakout, I2C, 3.3V','A BME280 also works (not a BMP280). Salt-test it before fitting'],
-  usb?[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32 and the USB straps. Check it gives 5.0–5.2V before wiring']
-     :[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32. A Mini-360 set to 5.0V also works. Check the voltage before wiring'],
-  [n,'MOSFET module','"LR7843" optocoupled MOSFET module','One per strap, usually sold in fours. Not IRF520 modules'],
- ];
- if(usb)rows.push([n,'USB dew strap','5V USB heater strap, up to 2A','For the scope, guide scope or lens'],[n,'USB-A female socket','USB-A socket, breakout or panel type','So the strap\'s plug stays as it is']);
- else rows.push([n,'12V dew strap','12V heater strap, about 16W (1.35A)','Check the wattage: amps = watts ÷ 12'],[n,'Cable gland','PG7 (3–6.5 mm cable)','For each hardwired strap lead; or an RCA or 2.1 mm socket']);
- rows.push([1,'Power socket','Panel DC jack, 5.5 × 2.1 mm','Or a gland and a fixed lead. Match your power leads']);
- const wg={};
- if(w)for(const v of Object.values(w.wagos)){const m=v.part.match(/(?:(\d+)×|a) (221-\d+)/);if(m)wg[m[2]]=(wg[m[2]]||0)+(+m[1]||1);}
- for(const [p,q] of Object.entries(wg).sort())rows.push([q,'Wago lever connector','Wago '+p+' ('+p.slice(-1)+'-way)','For the '+Object.keys(w.wagos).join(', ')+' groups: the wiring sheet shows which wire goes where']);
- if(!w)rows.push(['2–5','Wago lever connector','Wago 221-413 / 221-415','One group each for 12V and GND'+(usb?', and 5V':'')]);
- rows.push(['','Hook-up wire','20 AWG red and black; 22–26 AWG or Dupont jumpers','20 AWG for power and straps, thin wire for the sensor and PWM'],
-  [1,'Enclosure','3D-printed in PETG, or a small project box','Sensor outside the box, under a hood open at the bottom'],
-  [1,'Inline fuse','5A blade fuse and holder','Only if the 12V port isn\'t already fused (most power boxes are)',true],
-  [1,'Capacitor','470µF 25V electrolytic','Across 12V and GND, only if the ESP32 resets when straps switch',true]);
- return rows;
-}
-function partsList(){
- const n=+st.n,usb=st.s==='usb';
- $('bomfor').textContent=st.n+' strap'+(n>1?'s':'')+' · '+(usb?'USB 5V':'12V')+' · '+(st.b==='c3'?'ESP32-C3':'ESP32 DevKit');
- $('bomrows').innerHTML=bomRows().map(r=>'<tr'+(r[4]?' class="opt"':'')+'>'+r.slice(0,4).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
- const a=0.2+n*(usb?1.0:1.35);
- $('amps').textContent=a.toFixed(1)+' A at 12V';
- $('ampsnote').textContent=usb?'About 1A at 12V per 2A USB strap (through the buck), plus about 0.2A for the electronics.':'With typical 16W straps (about 1.35A each), plus about 0.2A for the electronics. Check your straps\' wattage: amps = watts ÷ 12.';
- $('vnote').textContent=usb?'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.b==='c3'?'The C3\'s WiFi is weak: keep the box within reach of the router, or use the DevKit.':'Use a supply port that can give at least this, with some to spare.');
-}
-
-function checklist(){
- const w=wiring&&wiring[key()];
- $('cklabel').textContent=st.n+' ch · '+(st.s==='usb'?'USB':'12V')+' · '+(st.b==='c3'?'C3':'DevKit');
- if(!w){$('check').innerHTML='<li>Open the diagram above: its list is printed underneath it.</li>';$('wagos').textContent='';return;}
- const done=new Set((store.get('dew-ck-'+key())||'').split(',').filter(Boolean));
- $('wagos').textContent=Object.entries(w.wagos).map(([g,v])=>g+' Wago: wires '+v.wires.join(', ')).join(' · ');
- $('check').innerHTML=w.wires.map(x=>'<li><input type="checkbox" id="ck'+x.n+'" data-n="'+x.n+'"'+(done.has(String(x.n))?' checked':'')+'><span class="sw" style="background:'+(COL[x.net]||'#888')+'"></span><label for="ck'+x.n+'">'+x.n+'. '+esc(x.text)+'</label></li>').join('');
-}
-$('check').addEventListener('change',()=>{store.set('dew-ck-'+key(),[...document.querySelectorAll('#check input:checked')].map(i=>i.dataset.n).join(','))});
-$('ckclear').addEventListener('click',()=>{store.set('dew-ck-'+key(),'');checklist()});
-
-function questions(){
- setSeg('q-n',st.n);setSeg('q-s',st.s);
- $('q-u1w').hidden=st.n!=='2';
- $('q-sum').textContent=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return 'Strap '+(i+1)+' "'+u[1]+'": max '+u[2]+'%, '+(u[3]?'trickle '+u[3]+'% above 50% RH':'no trickle')}).join(' · ');
- store.set('dew-qa',JSON.stringify(qa));
-}
-for(const i of [0,1]){
- const sel=$('q-u'+i);
- sel.innerHTML=Object.entries(USES).map(([k,u])=>'<option value="'+k+'">'+esc(u[0])+'</option>').join('');
- sel.value=qa.u[i];
- sel.addEventListener('change',()=>{qa.u[i]=sel.value;questions()});
-}
-$('q-name').value=qa.name;
-$('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('dew-qa',JSON.stringify(qa))});
-
-function render(){
- setSeg('pk-n',st.n);setSeg('pk-s',st.s);setSeg('pk-b',st.b);setSeg('b-n',st.n);setSeg('b-s',st.s);questions();
- const src='img/'+key()+'.svg';
- $('sheet').src=src;$('sheetlink').href=src;
- $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
- $('sheetname').textContent=(st.s==='usb'&&st.n==='2'?'Two USB straps is the most one 5A buck can run. ':'')+'Pins are drawn by job, not by where they sit on the board.';
- partsList();checklist();
- store.set('dew-pick',JSON.stringify(st));
-}
-for(const [id,k] of [['pk-n','n'],['pk-s','s'],['pk-b','b'],['q-n','n'],['q-s','s'],['b-n','n'],['b-s','s']])
- $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
-
-function bomText(){return 'Dew controller, '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
-$('bomcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bomText());$('bommsg').textContent='Copied.';}catch(e){$('bommsg').textContent='Couldn\'t copy: select the table instead.';}});
-$('bomcsv').addEventListener('click',()=>{
- const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
- const csv=[['Qty','Part','Look for','Notes','Optional'],...bomRows().map(r=>[r[0],r[1],r[2],r[3],r[4]?'yes':''])].map(r=>r.map(q).join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='dew-controller-'+key().replace('wiring-','')+'-bom.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-});
-
-function curve(){
- const s=$('curve'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
- const L=40,R=W-12,T=12,B=H-40,x=v=>L+(10-v)/10*(R-L),y=p=>B-p/100*(B-T);
- const small=W<420;
- let g='';
- for(const p of [0,50,100])g+='<line x1="'+L+'" x2="'+R+'" y1="'+y(p)+'" y2="'+y(p)+'" stroke="#2a3038"/><text x="'+(L-6)+'" y="'+(y(p)+4)+'" fill="#8a94a3" font-size="12" text-anchor="end">'+p+'%</text>';
- for(const v of small?[0,5,10]:[0,2,4,6,7,8,10])g+='<text x="'+x(v)+'" y="'+(B+18)+'" fill="#8a94a3" font-size="12" text-anchor="middle">'+v+'°</text>';
- g+='<rect x="'+x(10)+'" y="'+y(10)+'" width="'+(x(0)-x(10))+'" height="'+(B-y(10))+'" fill="rgba(98,195,230,.14)"/>';
- g+='<polyline fill="none" stroke="#62c3e6" stroke-width="3" points="'+[[10,0],[7,0],[2,100],[0,100]].map(([v,p])=>x(v)+','+y(p)).join(' ')+'"/>';
- g+='<polyline fill="none" stroke="#a9b2bf" stroke-width="2" stroke-dasharray="6 5" points="'+[[10,0],[7,0],[2,40],[0,40]].map(([v,p])=>x(v)+','+y(p)).join(' ')+'"/>';
- g+='<text x="'+((L+R)/2)+'" y="'+(H-1)+'" fill="#a9b2bf" font-size="12" text-anchor="middle">'+(small?'spread':'spread: air temperature − dew point (dew is close on the right)')+'</text>';
- s.innerHTML=g;
-}
-const ro=new ResizeObserver(curve);ro.observe($('curve'));
-
-render();
-
-// ---- install: detect the chip with esptool-js; ESP Web Tools does the flashing and WiFi (Improv)
-const CHIP={'ESP32':'devkit','ESP32-C3':'c3'};
-const canSerial='serial' in navigator&&!(document.featurePolicy&&!document.featurePolicy.allowsFeature('serial'));
-if(!canSerial){$('isteps').hidden=true;$('instno').hidden=false;}
-fetch('firmware/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m)$('fwver').textContent=m.version}).catch(()=>{});
-$('detect').addEventListener('click',async()=>{
- const out=$('detres');out.className='ires small';
- let port;
- try{port=await navigator.serial.requestPort();}catch(e){out.textContent='No port chosen.';return;}
- out.textContent='Talking to the board…';
- let transport;
- try{
-  const {ESPLoader,Transport}=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');
-  transport=new Transport(port,false);
-  const loader=new ESPLoader({transport,baudrate:115200,terminal:{clean(){},writeLine(){},write(){}}});
-  const desc=await loader.main();
-  const chip=loader.chip.CHIP_NAME;
-  let flash='';try{flash=await loader.detectFlashSize()||'';}catch(e){}
-  try{await loader.after('hard_reset');}catch(e){}
-  await transport.disconnect();
-  const b=CHIP[chip],mb=parseInt(flash,10);
-  if(!b){out.textContent='Found '+desc+'. This firmware runs on the original ESP32 (DevKit) and the ESP32-C3 only, so it can\'t be installed on this board.';return;}
-  st.b=b;render();
-  out.className='ires small ok';
-  out.textContent='Found '+desc+(flash?', '+flash+' flash':'')+': the '+BOARD[b]+' version. The wiring sheet below now shows it.'+(mb&&mb<4?' This board has under 4 MB of flash, too little for updates over WiFi.':'');
- }catch(e){
-  try{if(transport)await transport.disconnect();else await port.close();}catch(_){}
-  out.textContent='The board didn\'t answer ('+(e&&e.message||e)+'). Hold BOOT, tap RESET (EN or RST), let go of BOOT, then try again. Close the Arduino IDE\'s Serial Monitor if it\'s open.';
- }
-});
-
-// ---- step 4: send the answers as one text line over USB; the box answers "DEWSET OK {settings}"
-function dewsetLine(){
- const f=[['nch',st.n]];
- const nm=qa.name.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
- if(nm)f.push(['name',nm]);
- for(let i=0;i<+st.n;i++){const u=USES[qa.u[i]];f.push(['c'+i+'name',u[1]],['c'+i+'en','1'],['c'+i+'max',u[2]],['c'+i+'trk',u[3]],['c'+i+'trh','50']);}
- return 'DEWSET '+f.map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')+'\n';
-}
-$('apply').addEventListener('click',async()=>{
- const out=$('applyres');out.className='ires small';
- let port;
- try{port=await navigator.serial.requestPort();}catch(e){out.textContent='No port chosen.';return;}
- try{await port.open({baudRate:115200});}catch(e){out.textContent='Couldn\'t open the port ('+(e&&e.message||e)+'). Close the install window, the Arduino IDE\'s Serial Monitor or any other page using it, then try again.';return;}
- out.textContent='Sending…';
- const line=new TextEncoder().encode(dewsetLine());
- const reader=port.readable.getReader(),writer=port.writable.getWriter();
- let buf='',ok=null,stop=false;
- const dec=new TextDecoder();
- const reading=(async()=>{try{while(!stop){const {value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});
-  const m=buf.match(/DEWSET OK (\{.*\})\r?\n/);if(m){ok=m[1];break;}if(buf.length>20000)buf=buf.slice(-4000);}}catch(e){}})();
- // The box may restart when the port opens (DevKit): keep sending for up to 15 s until it answers.
- for(let t=0;t<15&&!ok;t++){try{await writer.write(line);}catch(e){}await new Promise(r=>setTimeout(r,1000));}
- stop=true;
- try{await reader.cancel();}catch(e){}
- await reading;
- try{reader.releaseLock();writer.releaseLock();await port.close();}catch(e){}
- if(!ok){out.textContent='The box didn\'t answer. Check it has firmware 2.8.1 or later (step 3), tap its reset button, and try again.';return;}
- let j=null;try{j=JSON.parse(ok);}catch(e){}
- out.className='ires small ok';
- out.textContent='Saved on '+(j&&j.name?j.name:'the box')+': '+[0,1].slice(0,+st.n).map(i=>USES[qa.u[i]][1]+' max '+USES[qa.u[i]][2]+'%').join(', ')+'. It restarts with these settings.';
-});
-
-fetch('img/wiring.json').then(r=>r.ok?r.json():null).then(j=>{wiring=j;partsList();checklist()}).catch(()=>{});
-}
+(function () {
+  var h = document.querySelector('header'), b = h && h.querySelector('.menu-btn');
+  if (!b) return;
+  function set(open) { h.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  b.addEventListener('click', function (e) { e.stopPropagation(); set(!h.classList.contains('open')); });
+  h.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
 </script>
 </body>
 </html>
