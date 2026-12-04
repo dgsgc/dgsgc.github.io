@@ -25,7 +25,7 @@ a{color:var(--link)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}
 .brand svg{width:24px;height:24px;color:var(--accent);flex:none}
-header .suite{color:var(--text-2);font-size:15px;text-decoration:none}.hlinks{display:flex;gap:18px}.wiresec{margin:22px 0 0}.wiresec h2{margin:0 0 4px}
+header .suite{color:var(--text-2);font-size:15px;text-decoration:none}.hlinks{display:flex;gap:18px}.yours{margin:22px 0 0;border-color:rgba(98,195,230,.45)}.yours h2{margin:0 0 4px}.forline{margin:2px 0 10px}.forline b{color:var(--text)}#setup tr.mine td{background:rgba(98,195,230,.08)}#setup tr.mine td:first-child{box-shadow:inset 3px 0 var(--accent)}#setup tr.mine td:first-child::after{content:attr(data-mine);display:block;font-size:13px;font-weight:600;color:var(--accent)}.wiresec{margin:22px 0 0}.wiresec h2{margin:0 0 4px}
 h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:-.02em;text-wrap:balance;max-width:900px}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
 h3{font-size:18px;margin:22px 0 6px}
@@ -110,53 +110,53 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 </div></header>
 
 <nav class="toc" id="toc" aria-label="Sections">
- <button type="button" class="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="label">Sections</span><b id="tocnow">1. Parts</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <button type="button" class="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="label">Sections</span><b id="tocnow">1. Your build</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
  <div class="toclist" id="toclist">
   <a class="tocback" href="../">← What it does</a>
-  <p class="label">Build</p><a href="#bom">1. Parts</a><a href="#install">2. Firmware</a><a href="#wire">3. Wiring</a><a href="#salt">4. Sensor test</a><a href="#setup">5. Setup</a>
+  <p class="label">Build</p><a href="#yours">1. Your build</a><a href="#bom">2. Parts</a><a href="#install">3. Firmware</a><a href="#wire">4. Wiring</a><a href="#salt">5. Sensor test</a><a href="#setup">6. Setup</a>
   <p class="label">Reference</p><a href="#parts">Choosing parts</a><a href="#wiring">Wiring rules</a><a href="#checklist">Wire checklist</a><a href="#firmware">Updates</a><a href="#trouble">Troubleshooting</a><a href="#remote">Master and remote</a>
  </div>
 </nav>
 <main id="top">
 <div class="wrap">
  <h1>Build your Dew Controller</h1>
- <p class="lead">Choose your version and buy the parts, install the firmware from this page, wire it with the numbered sheet, then test the sensor and set it up from your phone. New to it? See <a href="../">what the Dew Controller does</a> first.</p>
+ <p class="lead">Answer a few questions about your build, buy the parts, install the firmware from this page, wire it with the numbered sheet, then test the sensor and set it up from your phone. New to it? See <a href="../">what the Dew Controller does</a> first.</p>
 
- <section class="card bom" id="bom" aria-labelledby="bomh">
-  <div class="bomhead"><h2 id="bomh">Bill of materials <span class="mut small" id="bomfor"></span></h2>
-   <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
+ <section class="card yours" id="yours" aria-labelledby="yoursh">
+  <h2 id="yoursh">Your build</h2>
+  <p class="small mut">Answer these first: the bill of materials, the installer, the wiring sheet and the checklist all follow them, and the installer puts the strap settings on the box. Not sure of the board? The installer's detect step sets it.</p>
   <div class="qs">
-   <div class="seg"><span class="label">Straps</span><div class="opts" id="b-n">
-    <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
-   <div class="seg"><span class="label">Strap power</span><div class="opts" id="b-s">
-    <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-   <div class="seg"><span class="label">ESP32 board</span><div class="opts" id="b-b">
-    <button type="button" data-v="devkit">ESP32 DevKit</button><button type="button" data-v="c3">ESP32-C3 Super Mini</button></div></div>
-  </div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
-  <p class="small mut" id="bommsg" aria-live="polite">Your choices here also set the installer and the wiring sheet below. Greyed rows are optional.</p>
- </section>
- <section class="card inst" id="install" aria-labelledby="insth">
-  <h2 id="insth">Install the firmware from this page</h2>
-  <p class="small">Plug the bare ESP32 into this computer by USB: nothing else wired, and <b>never with 12V connected</b>. Needs Chrome or Edge on a computer. No Arduino IDE, no passwords in files.</p>
-  <ol class="isteps" id="isteps">
-   <li><b>Tell it about your build.</b> The wiring sheet below follows these, and step 4 puts them on the box.
-    <div class="qs">
      <div class="seg"><span class="label">Straps</span><div class="opts" id="q-n">
       <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
      <div class="seg"><span class="label">Strap power</span><div class="opts" id="q-s">
       <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
+     <div class="seg"><span class="label">ESP32 board</span><div class="opts" id="q-b">
+      <button type="button" data-v="devkit">ESP32 DevKit</button><button type="button" data-v="c3">ESP32-C3 Super Mini</button></div></div>
      <label class="seg"><span class="label">Strap 1 is on</span><select id="q-u0"></select></label>
      <label class="seg" id="q-u1w"><span class="label">Strap 2 is on</span><select id="q-u1"></select></label>
      <label class="seg"><span class="label">Box name (optional)</span><input id="q-name" maxlength="24" placeholder="e.g. dew-rc6" autocapitalize="none" spellcheck="false"></label>
-    </div><span class="ires small" id="q-sum"></span></li>
-   <li><b>Detect your board.</b> Pick its USB port when asked; the wiring sheet below switches to suit it.<br>
+    </div>
+  <span class="ires small" id="q-sum"></span>
+ </section>
+ <section class="card bom" id="bom" aria-labelledby="bomh">
+  <div class="bomhead"><h2 id="bomh">Bill of materials</h2>
+   <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
+  <p class="forline small">For <b class="forwhat" id="bomfor"></b> · <a href="#yours">Change</a></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
+  <p class="small mut" id="bommsg" aria-live="polite">Greyed rows are optional.</p>
+ </section>
+ <section class="card inst" id="install" aria-labelledby="insth">
+  <h2 id="insth">Install the firmware from this page</h2>
+  <p class="forline small">For <b class="forwhat"></b> · <a href="#yours">Change</a></p>
+  <p class="small">Plug the bare ESP32 into this computer by USB: nothing else wired, and <b>never with 12V connected</b>. Needs Chrome or Edge on a computer. No Arduino IDE, no passwords in files.</p>
+  <ol class="isteps" id="isteps">
+   <li><b>Detect your board.</b> Pick its USB port when asked; Your build switches to the board it finds.<br>
     <button type="button" class="ibtn" id="detect">Connect and detect</button><span class="ires small" id="detres" aria-live="polite"></span></li>
    <li><b>Install and join your WiFi.</b> Pick the same port. On a new board, choose to erase it. When asked, enter your home WiFi: the box joins it and shows its address.<br>
     <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install dew controller <span id="fwver"></span></button>
      <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
      <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button></li>
-   <li><b>Put your answers on the box.</b> Close the install window first, then pick the same port. The box takes the strap names and power limits from step 1 and restarts.<br>
+   <li><b>Put your answers on the box.</b> Close the install window first, then pick the same port. The box takes the strap names, power limits and box name from <a href="#yours">Your build</a> and restarts.<br>
     <button type="button" class="ibtn" id="apply">Send settings to the box</button><span class="ires small" id="applyres" aria-live="polite"></span></li>
    <li><b>Open the box's page</b> at the address it gave (or <code>http://dew-xxxx.local</code>, the end of its name is on the install screen). Under <b>Network and passwords</b>, set an update password and your own hotspot password. Then wire it up with the sheet below.</li>
   </ol>
@@ -165,15 +165,8 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 
  <section id="wire" class="wiresec" aria-labelledby="wireh">
   <h2 id="wireh">Wire it</h2>
+  <p class="forline small">For <b class="forwhat"></b> · <a href="#yours">Change</a></p>
   <p class="small mut">The numbered sheet for your version. Read the <a href="#wiring">wiring rules</a> first, and tick each wire off in the <a href="#checklist">wire checklist</a> as you go.</p>
- <div class="pick" role="group" aria-label="Choose your version">
-  <div class="seg"><span class="label">Channels</span><div class="opts" id="pk-n">
-   <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
-  <div class="seg"><span class="label">Straps</span><div class="opts" id="pk-s">
-   <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-  <div class="seg"><span class="label">ESP32 board</span><div class="opts" id="pk-b">
-   <button type="button" data-v="devkit">ESP32 DevKit</button><button type="button" data-v="c3">ESP32-C3 Super Mini</button></div></div>
- </div>
  <div class="sheetgrid">
   <div>
    <div class="sheet"><img id="sheet" alt="Numbered wiring diagram for the chosen version" width="1220" height="1100"></div>
@@ -393,7 +386,11 @@ function bomRows(){
 }
 function partsList(){
  const n=+st.n,usb=st.s==='usb';
- $('bomfor').textContent=st.n+' strap'+(n>1?'s':'')+' · '+(usb?'USB 5V':'12V')+' · '+(st.b==='c3'?'ESP32-C3':'ESP32 DevKit');
+ const what=st.n+' strap'+(n>1?'s':'')+' ('+[0,1].slice(0,n).map(i=>USES[qa.u[i]][1]).join(', ')+') · '+(usb?'USB 5V':'12V')+' · '+(st.b==='c3'?'ESP32-C3':'ESP32 DevKit');
+ document.querySelectorAll('.forwhat').forEach(e=>e.textContent=what);
+ // Setup: mark the starting points for your straps
+ const sr=document.querySelectorAll('#setup table.stack tbody tr'),keys=Object.keys(USES);
+ sr.forEach((tr,k)=>{const mine=[0,1].slice(0,n).filter(i=>qa.u[i]===keys[k]).map(i=>'strap '+(i+1));tr.classList.toggle('mine',mine.length>0);tr.cells[0].dataset.mine=mine.length?'Your '+mine.join(' and '):''});
  $('bomrows').innerHTML=bomRows().map(r=>'<tr'+(r[4]?' class="opt"':'')+'>'+r.slice(0,4).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
  const a=0.2+n*(usb?1.0:1.35);
  $('amps').textContent=a.toFixed(1)+' A at 12V';
@@ -413,10 +410,11 @@ $('check').addEventListener('change',()=>{store.set('dew-ck-'+key(),[...document
 $('ckclear').addEventListener('click',()=>{store.set('dew-ck-'+key(),'');checklist()});
 
 function questions(){
- setSeg('q-n',st.n);setSeg('q-s',st.s);
+ setSeg('q-n',st.n);setSeg('q-s',st.s);setSeg('q-b',st.b);
  $('q-u1w').hidden=st.n!=='2';
  $('q-sum').textContent=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return 'Strap '+(i+1)+' "'+u[1]+'": max '+u[2]+'%, '+(u[3]?'trickle '+u[3]+'% above 50% RH':'no trickle')}).join(' · ');
  store.set('dew-qa',JSON.stringify(qa));
+ if(typeof partsList==='function')partsList();
 }
 for(const i of [0,1]){
  const sel=$('q-u'+i);
@@ -428,7 +426,7 @@ $('q-name').value=qa.name;
 $('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('dew-qa',JSON.stringify(qa))});
 
 function render(){
- setSeg('pk-n',st.n);setSeg('pk-s',st.s);setSeg('pk-b',st.b);setSeg('b-n',st.n);setSeg('b-s',st.s);setSeg('b-b',st.b);questions();
+ questions();
  const src='img/'+key()+'.svg';
  $('sheet').src=src;$('sheetlink').href=src;
  $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
@@ -436,7 +434,7 @@ function render(){
  partsList();checklist();
  store.set('dew-pick',JSON.stringify(st));
 }
-for(const [id,k] of [['pk-n','n'],['pk-s','s'],['pk-b','b'],['q-n','n'],['q-s','s'],['b-n','n'],['b-s','s'],['b-b','b']])
+for(const [id,k] of [['q-n','n'],['q-s','s'],['q-b','b']])
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
 
 function bomText(){return 'Dew controller, '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
@@ -473,7 +471,7 @@ $('detect').addEventListener('click',async()=>{
   if(!b){out.textContent='Found '+desc+'. This firmware runs on the original ESP32 (DevKit) and the ESP32-C3 only, so it can\'t be installed on this board.';return;}
   st.b=b;render();
   out.className='ires small ok';
-  out.textContent='Found '+desc+(flash?', '+flash+' flash':'')+': the '+BOARD[b]+' version. The wiring sheet below now shows it.'+(mb&&mb<4?' This board has under 4 MB of flash, too little for updates over WiFi.':'');
+  out.textContent='Found '+desc+(flash?', '+flash+' flash':'')+': the '+BOARD[b]+' version. Your build, the parts and the wiring sheet now use it.'+(mb&&mb<4?' This board has under 4 MB of flash, too little for updates over WiFi.':'');
  }catch(e){
   try{if(transport)await transport.disconnect();else await port.close();}catch(_){}
   out.textContent='The board didn\'t answer ('+(e&&e.message||e)+'). Hold BOOT, tap RESET (EN or RST), let go of BOOT, then try again. Close the Arduino IDE\'s Serial Monitor if it\'s open.';
