@@ -44,12 +44,10 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .seg button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:6px 16px;border:0;border-radius:6px;background:none;color:var(--text-2);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
-.rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel);font-size:15px}
-.rec b{color:var(--accent)}
 .inst{margin:22px 0 0}.inst h2{margin:0 0 6px}.isteps{margin:12px 0 0;padding-left:1.4em;display:grid;gap:12px}.isteps li{padding-left:4px}
 .qs{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0 2px;align-items:flex-end}.qs select,.qs input{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel);color:inherit}.qs input{width:11em}
 .ibtn,esp-web-install-button button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer;margin:6px 10px 0 0}
-.ires{display:block;margin-top:6px}.ires.ok{color:var(--accent)}.rec button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:6px 16px;border:1px solid var(--accent);border-radius:6px;background:none;color:var(--accent);cursor:pointer}
+.ires{display:block;margin-top:6px}.ires.ok{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sheetgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media(max-width:980px){.sheetgrid{grid-template-columns:minmax(0,1fr)}}
@@ -58,11 +56,9 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .sheetcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--text-2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
 .card+.card{margin-top:14px}
-.parts{list-style:none;margin:8px 0 0;padding:0}
-.parts li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
-.parts li:first-child{border-top:0}
-.parts b{color:var(--accent);font-variant-numeric:tabular-nums}
-.parts .opt{color:var(--muted)}
+.bom{margin:18px 0 0}.bomhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.bomhead h2{margin:0}
+.bom td:first-child{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.bom tr.opt td{color:var(--muted)}.bom tr.opt td:first-child{color:var(--muted);font-weight:400}
+.ibtn.quiet{background:none;border:1px solid var(--line);color:inherit}
 .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{border-left:3px solid var(--warn);padding:2px 0 2px 12px;color:var(--text-2);font-size:15px;margin:10px 0 0}
 /* checklist */
@@ -103,9 +99,8 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 <main id="top">
 <div class="wrap">
  <h1>Build a dew controller that heats only when dew is coming</h1>
- <p class="lead">An ESP32 reads the air, works out the dew point and powers one or two heater straps just enough to keep your optics clear. 12V or USB straps, checked and set from your phone. Start from the recommended build, or pick your own version for its wiring sheet and parts list.</p>
+ <p class="lead">An ESP32 reads the air, works out the dew point and powers one or two heater straps just enough to keep your optics clear. 12V or USB straps, checked and set from your phone. Pick your version for its wiring sheet and bill of materials.</p>
 
- <div class="rec" id="rec"></div>
 
  <section class="card inst" id="install" aria-labelledby="insth">
   <h2 id="insth">Install the firmware from this page</h2>
@@ -150,10 +145,6 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   </div>
   <aside>
    <div class="card">
-    <div class="label">Parts for this version</div>
-    <ul class="parts" id="parts"></ul>
-   </div>
-   <div class="card">
     <div class="label">Power at full heat</div>
     <div class="big" id="amps"></div>
     <div class="small" id="ampsnote"></div>
@@ -162,8 +153,15 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   </aside>
  </div>
 
+ <section class="card bom" id="bom" aria-labelledby="bomh">
+  <div class="bomhead"><h2 id="bomh">Bill of materials <span class="mut small" id="bomfor"></span></h2>
+   <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
+  <p class="small mut" id="bommsg" aria-live="polite">Changes with the choices above. Greyed rows are optional.</p>
+ </section>
+
  <nav class="toc" aria-label="Sections">
-  <a href="#how">How it works</a><a href="#parts">Choosing parts</a><a href="#wiring">Wiring rules</a><a href="#checklist">Wire checklist</a>
+  <a href="#bom">Bill of materials</a><a href="#how">How it works</a><a href="#parts">Choosing parts</a><a href="#wiring">Wiring rules</a><a href="#checklist">Wire checklist</a>
   <a href="#firmware">Firmware</a><a href="#salt">Salt test</a><a href="#setup">Setup</a><a href="#trouble">Troubleshooting</a><a href="#remote">Master and remote</a>
  </nav>
 </div>
@@ -348,7 +346,6 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 const PINS=[['Sensor SDA','GPIO 21','GPIO 8'],['Sensor SCL','GPIO 22','GPIO 9'],['Sensor power','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0'],['CH2 PWM','GPIO 26','GPIO 1'],['5V in from the buck','VIN','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4']];
 const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
 const BOARD={devkit:'ESP32 DevKit (original ESP32, WROOM-32 module, 38 or 30-pin)',c3:'ESP32-C3 Super Mini'};
-const REC={n:'2',s:'12v',b:'devkit'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -366,15 +363,34 @@ $('pins').tBodies[0].innerHTML=PINS.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>'
 function key(){return 'wiring-'+st.b+'-'+st.n+'ch-'+st.s}
 function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'))}
 
-function partsList(){
+// Bill of materials for the chosen version: [qty, part, look for, notes, optional]
+function bomRows(){
  const n=+st.n,usb=st.s==='usb',w=wiring&&wiring[key()];
- const rows=[[1,BOARD[st.b]],[1,'SHT31-D humidity sensor (3.3V, I2C)'],[1,'5V buck, fixed, "12V/24V to 5V 5A", screw terminals'],
-  [n,'LR7843 optocoupled MOSFET module'+(n>1?'s':'')],
-  usb?[n,'USB strap'+(n>1?'s':'')+' (5V 2A) and USB-A socket'+(n>1?'s':'')]:[n,'12V strap'+(n>1?'s':'')+', plus a PG7 gland each if hardwired'],
-  [1,'Panel DC jack, 5.5 × 2.1 mm']];
- if(w)for(const [g,v] of Object.entries(w.wagos))rows.push(['',g+' Wago group: '+v.part+' ('+v.wires.length+' wires)']);
- rows.push(['','Inline fuse 5A, if the 12V port isn\'t already fused','opt'],['','470µF 25V capacitor, only if the ESP32 resets','opt'],['','Hook-up wire: 20 AWG for power and straps']);
- $('parts').innerHTML=rows.map(r=>'<li'+(r[2]?' class="opt"':'')+'><b>'+esc(r[0]?r[0]+'×':'')+'</b><span>'+esc(r[1])+'</span></li>').join('');
+ const rows=[
+  st.b==='c3'?[1,'ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Weaker WiFi: keep the box within reach of the router']
+   :[1,'ESP32 DevKit','"ESP32 DevKit V1" or "ESP32-DevKitC", ESP32-WROOM-32, 4 MB, headers soldered','38 or 30-pin. Not S2, S3, C6 or H2'],
+  [1,'Humidity sensor','"SHT31-D" breakout, I2C, 3.3V','A BME280 also works (not a BMP280). Salt-test it before fitting'],
+  usb?[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32 and the USB straps. Check it gives 5.0–5.2V before wiring']
+     :[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32. A Mini-360 set to 5.0V also works. Check the voltage before wiring'],
+  [n,'MOSFET module','"LR7843" optocoupled MOSFET module','One per strap, usually sold in fours. Not IRF520 modules'],
+ ];
+ if(usb)rows.push([n,'USB dew strap','5V USB heater strap, up to 2A','For the scope, guide scope or lens'],[n,'USB-A female socket','USB-A socket, breakout or panel type','So the strap\'s plug stays as it is']);
+ else rows.push([n,'12V dew strap','12V heater strap, about 16W (1.35A)','Check the wattage: amps = watts ÷ 12'],[n,'Cable gland','PG7 (3–6.5 mm cable)','For each hardwired strap lead; or an RCA or 2.1 mm socket']);
+ rows.push([1,'Power socket','Panel DC jack, 5.5 × 2.1 mm','Or a gland and a fixed lead. Match your power leads']);
+ const wg={};
+ if(w)for(const v of Object.values(w.wagos)){const m=v.part.match(/(?:(\d+)×|a) (221-\d+)/);if(m)wg[m[2]]=(wg[m[2]]||0)+(+m[1]||1);}
+ for(const [p,q] of Object.entries(wg).sort())rows.push([q,'Wago lever connector','Wago '+p+' ('+p.slice(-1)+'-way)','For the '+Object.keys(w.wagos).join(', ')+' groups: the wiring sheet shows which wire goes where']);
+ if(!w)rows.push(['2–5','Wago lever connector','Wago 221-413 / 221-415','One group each for 12V and GND'+(usb?', and 5V':'')]);
+ rows.push(['','Hook-up wire','20 AWG red and black; 22–26 AWG or Dupont jumpers','20 AWG for power and straps, thin wire for the sensor and PWM'],
+  [1,'Enclosure','3D-printed in PETG, or a small project box','Sensor outside the box, under a hood open at the bottom'],
+  [1,'Inline fuse','5A blade fuse and holder','Only if the 12V port isn\'t already fused (most power boxes are)',true],
+  [1,'Capacitor','470µF 25V electrolytic','Across 12V and GND, only if the ESP32 resets when straps switch',true]);
+ return rows;
+}
+function partsList(){
+ const n=+st.n,usb=st.s==='usb';
+ $('bomfor').textContent=st.n+' strap'+(n>1?'s':'')+' · '+(usb?'USB 5V':'12V')+' · '+(st.b==='c3'?'ESP32-C3':'ESP32 DevKit');
+ $('bomrows').innerHTML=bomRows().map(r=>'<tr'+(r[4]?' class="opt"':'')+'>'+r.slice(0,4).map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
  const a=0.2+n*(usb?1.0:1.35);
  $('amps').textContent=a.toFixed(1)+' A at 12V';
  $('ampsnote').textContent=usb?'About 1A at 12V per 2A USB strap (through the buck), plus about 0.2A for the electronics.':'With typical 16W straps (about 1.35A each), plus about 0.2A for the electronics. Check your straps\' wattage: amps = watts ÷ 12.';
@@ -409,10 +425,6 @@ $('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('d
 
 function render(){
  setSeg('pk-n',st.n);setSeg('pk-s',st.s);setSeg('pk-b',st.b);questions();
- const isRec=st.n===REC.n&&st.s===REC.s&&st.b===REC.b;
- $('rec').innerHTML=isRec?'<span><b>Recommended build:</b> 2 channels, 12V straps, ESP32 DevKit. This is the version built and tested on an RC6 (secondary and primary).</span>'
-  :'<span><b>Recommended:</b> 2 channels, 12V straps, ESP32 DevKit, as built and tested on an RC6.</span><button type="button" id="recgo">Show the recommended build</button>';
- if(!isRec)$('recgo').addEventListener('click',()=>{st={...REC};render()});
  const src='img/'+key()+'.svg';
  $('sheet').src=src;$('sheetlink').href=src;
  $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
@@ -422,6 +434,14 @@ function render(){
 }
 for(const [id,k] of [['pk-n','n'],['pk-s','s'],['pk-b','b'],['q-n','n'],['q-s','s']])
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
+
+function bomText(){return 'Dew controller, '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
+$('bomcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bomText());$('bommsg').textContent='Copied.';}catch(e){$('bommsg').textContent='Couldn\'t copy: select the table instead.';}});
+$('bomcsv').addEventListener('click',()=>{
+ const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const csv=[['Qty','Part','Look for','Notes','Optional'],...bomRows().map(r=>[r[0],r[1],r[2],r[3],r[4]?'yes':''])].map(r=>r.map(q).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='dew-controller-'+key().replace('wiring-','')+'-bom.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
 
 function curve(){
  const s=$('curve'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
