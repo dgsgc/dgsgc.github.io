@@ -32,8 +32,8 @@ dialog#zoom[open]{display:flex}dialog#zoom::backdrop{background:rgba(5,7,9,.8)}
 .zctl{display:flex;align-items:center;gap:6px}.zctl button,.zctl a{font:inherit;font-size:15px;min-width:40px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
 .zctl #zclose{font-size:20px}.zctl output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;color:var(--text-2)}
 .zview{flex:1;overflow:auto;background:#fff;cursor:grab;touch-action:pan-x pan-y pinch-zoom}.zview.drag{cursor:grabbing}.zview img{display:block;max-width:none;margin:0 auto;user-select:none}
-.pguide{margin:14px 0 0;padding:0}.pguide summary{cursor:pointer;padding:16px 20px;list-style-position:inside}.pguide[open] summary{border-bottom:1px solid var(--line)}.pguide .scroll{padding:6px 20px 14px}.pguide td:first-child{font-weight:600;white-space:nowrap}.pguide td:last-child{color:var(--text-2)}
-.rulescard{margin:14px 0 18px}.rulescard .rules{margin-top:6px}.sub{margin:26px 0 0}.stepcard{margin:22px 0 0}.stepcard h2{margin:0 0 4px}.sub h3{margin:0 0 8px}table.pins{width:100%;border-collapse:collapse;font-size:14.5px}table.pins td{padding:5px 0;border-top:1px solid var(--line)}table.pins td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.pguide{margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pguide summary{cursor:pointer;padding:14px 0;list-style-position:inside}.pguide .scroll{padding:0 0 14px}.pguide td:first-child{font-weight:600;white-space:nowrap}.pguide td:last-child{color:var(--text-2)}
+.rulescard{margin:16px 0 22px;border-left:3px solid var(--accent);padding:2px 0 2px 16px}.side+.side{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.rulescard .rules{margin-top:6px}.sub{margin:26px 0 0}.stepcard{margin:22px 0 0}.stepcard h2{margin:0 0 4px}.sub h3{margin:0 0 8px}table.pins{width:100%;border-collapse:collapse;font-size:14.5px}table.pins td{padding:5px 0;border-top:1px solid var(--line)}table.pins td:last-child{text-align:right;font-weight:600;white-space:nowrap}
 .step{margin:56px 0 0;padding:30px 0 0;border-top:1px solid var(--line);border-bottom:0}#yours.step{margin-top:28px;border-top:0;padding:0}
 .stephead{display:flex;align-items:center;gap:12px;margin:0 0 14px}.stephead h2{margin:0}
 .stepno{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--accent);background:rgba(98,195,230,.14);border:1px solid rgba(98,195,230,.4)}
@@ -74,7 +74,7 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
 .inst{margin:22px 0 0}.inst h2{margin:0 0 6px}.isteps{margin:12px 0 0;padding-left:1.4em;display:grid;gap:12px}.isteps li{padding-left:4px}
-.qs{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0 2px;align-items:flex-end}.qs select,.qs input{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel);color:inherit}.qs input{width:11em}
+.qs{display:flex;flex-wrap:wrap;gap:12px 22px;margin:10px 0 2px;align-items:flex-end}.qs select,.qs input{font:inherit;font-size:15px;font-weight:600;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-ctl);background-color:var(--panel);color:var(--text);transition:border-color .15s}.qs select{-webkit-appearance:none;appearance:none;padding-right:42px;cursor:pointer;max-width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a9b2bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}.qs select option,.qs select optgroup{background:var(--panel);color:var(--text)}.qs select option:disabled{color:var(--muted)}.qs input{width:12em}.qs input::placeholder{color:var(--muted);font-weight:400}.qs select:hover,.qs input:hover{border-color:#3a424d}.qs select:focus-visible,.qs input:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ibtn,esp-web-install-button button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer;margin:6px 10px 0 0}
 .ires{display:block;margin-top:6px}.ires.ok{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -159,14 +159,14 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  </section>
  <section class="step" id="bom" aria-labelledby="bomh">
   <div class="stephead"><span class="stepno">2</span><h2 id="bomh">Parts</h2></div>
-  <div class="card bom">
+  <div class="bom">
   <div class="bomhead"><h3>Bill of materials</h3>
    <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
   <p class="forline small">For <b class="forwhat" id="bomfor"></b> · <a href="#yours">Change</a></p>
   <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
   <p class="small mut" id="bommsg" aria-live="polite">Greyed rows are optional.</p>
   </div>
- <details class="card pguide" id="parts">
+ <details class="pguide" id="parts">
   <summary><b>Help choosing each part</b> <span class="small mut">what to buy, what also works, what to avoid</span></summary>
   <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Buy</th><th>Also works</th><th>Avoid</th></tr></thead><tbody>
    <tr><td>ESP32 board</td><td>One from the list in <a href="#yours">Your build</a>, with the headers already soldered and 4 MB of flash or more.</td><td>A small board (C3 or S3 Super Mini) where space is tight. The C3 Super Mini's antenna is weak (about −80 dBm from the house on the test rig).</td><td>ESP32-S2, C6 and H2 boards, ESP8266 and Arduino boards: the firmware has no pins for them.</td></tr>
@@ -205,7 +205,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   <div class="stephead"><span class="stepno">4</span><h2 id="wireh">Wiring</h2></div>
   <p class="forline small">For <b class="forwhat"></b> · <a href="#yours">Change</a></p>
   <p class="small mut">Wire with nothing powered and the ESP32 unplugged from the computer. Read the five rules, follow the numbered sheet, tick each wire off in the checklist, then do the pre-flight checks in step 5.</p>
-  <div class="card rulescard" id="wiring"><div class="label">Five rules that matter</div>
+  <div class="rulescard" id="wiring"><div class="label">Five rules that matter</div>
   <ol class="rules">
    <li><b>A strap's negative goes only to its module's LOAD.</b> Wired to − or GND it bypasses the switch and runs flat out. Check, power off, meter on diode test: red on −, black on LOAD reads about 0.5V.</li>
    <li><b>Module + always to 12V</b>, even for a USB strap.</li>
@@ -219,13 +219,13 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
    <div class="sheetcap"><span id="sheetname"></span><a id="sheetlink" href="#">Open the diagram full size</a></div>
   </div>
   <aside>
-   <div class="card">
+   <div class="side">
     <div class="label">Power at full heat</div>
     <div class="big" id="amps"></div>
     <div class="small" id="ampsnote"></div>
     <p class="note" id="vnote"></p>
    </div>
-   <div class="card">
+   <div class="side">
     <div class="label">Pins on <span id="pinsfor"></span></div>
     <div class="scroll"><table class="pins" id="pins"><tbody></tbody></table></div>
    </div>
@@ -242,7 +242,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 
  <section class="step" id="salt" aria-labelledby="salth">
   <div class="stephead"><span class="stepno">5</span><h2 id="salth">Pre-flight checks</h2></div>
-  <div class="card">
+  <div class="plain">
   <p class="small mut">Before its first night out: bring the box up in stages, then check the sensor reads true.</p>
   <div class="sub" id="stages" style="margin-top:12px">
    <h3>Power it up in stages</h3>
