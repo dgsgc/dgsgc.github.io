@@ -33,9 +33,22 @@ p{margin:0 0 14px}
 .lead{font-size:clamp(18px,2vw,20px);color:var(--text-2);max-width:760px}
 .mut{color:var(--text-2)}.small{font-size:14px;color:var(--text-2)}
 .label{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--text-2)}
-nav.toc{display:flex;gap:6px 18px;overflow-x:auto;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0 0;font-size:15px;white-space:nowrap}
-nav.toc a{color:var(--text-2);text-decoration:none;flex:none}nav.toc a:hover{color:var(--text)}
-@media(min-width:900px){nav.toc{position:sticky;top:0;background:rgba(15,18,22,.94);backdrop-filter:blur(6px);z-index:5}}
+nav.toc{position:sticky;top:0;z-index:6;background:rgba(15,18,22,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tocbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 max(4vw,16px);background:none;border:0;color:var(--text);font:inherit;font-size:16px;cursor:pointer;text-align:left}
+.tocbtn b{flex:1;font-weight:600}.tocbtn svg{width:20px;height:20px;color:var(--text-2);transition:transform .15s}.tocbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.toclist{display:none;flex-direction:column;padding:4px max(4vw,16px) 14px;max-height:calc(100vh - 60px);overflow:auto}
+nav.toc.open{background:#0f1216}nav.toc.open .toclist{display:flex}
+.toclist a{color:var(--text-2);text-decoration:none;font-size:15.5px;padding:7px 10px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+.toclist a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.toclist a.on{color:var(--accent);border-left-color:var(--accent);background:rgba(98,195,230,.08)}
+.toclist .label{margin:12px 0 4px 12px}.toclist .tocback{border:0;margin-top:4px;font-size:14.5px}
+@media(min-width:1200px){
+ body{padding-left:232px}
+ nav.toc{position:fixed;left:0;top:0;bottom:0;width:232px;border-bottom:0;border-right:1px solid var(--line);background:rgba(13,16,20,.97);overflow:auto}
+ .tocbtn{display:none}
+ .toclist,nav.toc.open .toclist{display:flex;max-height:none;padding:22px 14px 22px 10px}
+ html{scroll-padding-top:16px}
+}
 section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 /* configurator */
 .pick{display:flex;flex-wrap:wrap;gap:14px 26px;margin:22px 0 16px;align-items:flex-end}
@@ -96,15 +109,19 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  <span class="hlinks"><a class="suite" href="../">What it does</a><a class="suite" href="https://astroimagingtools.com/">Astro imaging tools</a></span>
 </div></header>
 
+<nav class="toc" id="toc" aria-label="Sections">
+ <button type="button" class="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="label">Sections</span><b id="tocnow">1. Parts</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <div class="toclist" id="toclist">
+  <a class="tocback" href="../">← What it does</a>
+  <p class="label">Build</p><a href="#bom">1. Parts</a><a href="#install">2. Firmware</a><a href="#wire">3. Wiring</a><a href="#salt">4. Sensor test</a><a href="#setup">5. Setup</a>
+  <p class="label">Reference</p><a href="#parts">Choosing parts</a><a href="#wiring">Wiring rules</a><a href="#checklist">Wire checklist</a><a href="#firmware">Updates</a><a href="#trouble">Troubleshooting</a><a href="#remote">Master and remote</a>
+ </div>
+</nav>
 <main id="top">
 <div class="wrap">
  <h1>Build your Dew Controller</h1>
  <p class="lead">Choose your version and buy the parts, install the firmware from this page, wire it with the numbered sheet, then test the sensor and set it up from your phone. New to it? See <a href="../">what the Dew Controller does</a> first.</p>
 
- <nav class="toc" aria-label="Sections">
-  <a href="#bom">1. Parts</a><a href="#install">2. Firmware</a><a href="#wire">3. Wiring</a><a href="#salt">4. Sensor test</a><a href="#setup">5. Setup</a><a href="#parts">Choosing parts</a><a href="#wiring">Wiring rules</a><a href="#checklist">Wire checklist</a>
-  <a href="#firmware">Updates</a><a href="#trouble">Troubleshooting</a><a href="#remote">Master and remote</a>
- </nav>
  <section class="card bom" id="bom" aria-labelledby="bomh">
   <div class="bomhead"><h2 id="bomh">Bill of materials <span class="mut small" id="bomfor"></span></h2>
    <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
@@ -495,6 +512,28 @@ $('apply').addEventListener('click',async()=>{
  out.textContent='Saved on '+(j&&j.name?j.name:'the box')+': '+[0,1].slice(0,+st.n).map(i=>USES[qa.u[i]][1]+' max '+USES[qa.u[i]][2]+'%').join(', ')+'. It restarts with these settings.';
 });
 
+// ---- sections: sticky menu (phones) or sidebar (wide screens), showing where you are
+{
+ const toc=$('toc'),btn=toc.querySelector('.tocbtn'),links=[...toc.querySelectorAll('.toclist a[href^="#"]')];
+ const targets=links.map(a=>document.getElementById(a.hash.slice(1)));
+ const open=o=>{toc.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false')};
+ btn.addEventListener('click',()=>open(!toc.classList.contains('open')));
+ links.forEach(a=>a.addEventListener('click',()=>open(false)));
+ document.addEventListener('click',e=>{if(!toc.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+ let tick=false;
+ const spy=()=>{tick=false;
+  // the section whose heading was passed last (the page's order isn't the menu's order)
+  const line=innerWidth>=1200?120:90,tops=targets.map(t=>t?t.getBoundingClientRect().top:1e9);
+  const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  let cur=0,best=-1e9;
+  tops.forEach((y,i)=>{if((y<=line||(atEnd&&y<innerHeight))&&y>best){best=y;cur=i}});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  $('tocnow').textContent=links[cur].textContent;
+ };
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
+ addEventListener('resize',spy);spy();
+}
 fetch('img/wiring.json').then(r=>r.ok?r.json():null).then(j=>{wiring=j;partsList();checklist()}).catch(()=>{});
 }
 </script>
