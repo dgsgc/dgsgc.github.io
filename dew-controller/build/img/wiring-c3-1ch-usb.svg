@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1008" width="1220" height="1008" font-family="Helvetica, Arial, sans-serif">
 <rect width="1220" height="1008" fill="#fff"/>
-<text x="30" y="40" font-size="22" text-anchor="start" font-weight="bold" fill="#222">Dew controller: 1 channel, USB 5V straps, ESP32-C3 Super Mini</text>
+<text x="30" y="40" font-size="22" text-anchor="start" font-weight="bold" fill="#222">Dew controller: 1 channel, USB 5V straps, ESP32-C3 (Super Mini or DevKitM-1)</text>
 <text x="30" y="64" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Every wire, numbered. A coloured flag means the wire goes into that Wago; all wires with the same flag share one Wago.</text>
 <rect x="40" y="95" width="100" height="100" rx="10" fill="#f4f6f8" stroke="#333" stroke-width="2" stroke-dasharray="8 5"/>
 <text x="90.0" y="140" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">12V in</text>
@@ -17,7 +17,7 @@
 <text x="610" y="126" font-size="11" text-anchor="start" font-weight="normal" fill="#666">(joined to IN− inside)</text>
 <rect x="360" y="250" width="230" height="310" rx="10" fill="#e9edf2" stroke="#333" stroke-width="2"/>
 <text x="475.0" y="445.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">ESP32</text>
-<text x="475.0" y="463.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">ESP32-C3 Super Mini</text>
+<text x="475.0" y="463.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#444">ESP32-C3 (Super Mini or DevKitM-1)</text>
 <text x="560" y="268" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">5V</text>
 <text x="368" y="334" font-size="11" text-anchor="start" font-weight="bold" fill="#222">3V3</text>
 <text x="368" y="374" font-size="11" text-anchor="start" font-weight="bold" fill="#222">GPIO 8</text>

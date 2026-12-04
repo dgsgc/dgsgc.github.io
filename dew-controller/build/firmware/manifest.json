@@ -14,6 +14,11 @@
       { "path": "dew-2.8.1-esp32c3-bootloader.bin", "offset": 0 },
       { "path": "dew-2.8.1-esp32c3-partitions.bin", "offset": 32768 },
       { "path": "dew-2.8.1-esp32c3-boot_app0.bin", "offset": 57344 },
-      { "path": "dew-2.8.1-esp32c3-app.bin", "offset": 65536 } ] }
+      { "path": "dew-2.8.1-esp32c3-app.bin", "offset": 65536 } ] },
+    { "chipFamily": "ESP32-S3", "parts": [
+      { "path": "dew-2.8.1-esp32s3-bootloader.bin", "offset": 0 },
+      { "path": "dew-2.8.1-esp32s3-partitions.bin", "offset": 32768 },
+      { "path": "dew-2.8.1-esp32s3-boot_app0.bin", "offset": 57344 },
+      { "path": "dew-2.8.1-esp32s3-app.bin", "offset": 65536 } ] }
   ]
 }
