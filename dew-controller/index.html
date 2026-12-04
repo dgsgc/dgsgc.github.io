@@ -131,7 +131,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
     <button type="button" class="ibtn" id="apply">Send settings to the box</button><span class="ires small" id="applyres" aria-live="polite"></span></li>
    <li><b>Open the box's page</b> at the address it gave (or <code>http://dew-xxxx.local</code>, the end of its name is on the install screen). Under <b>Network and passwords</b>, set an update password and your own hotspot password. Then wire it up with the sheet below.</li>
   </ol>
-  <p class="note" id="instno" hidden>Installing from the browser works in Chrome or Edge on a computer, with this guide opened from its own web address (not inside another page). You can also build the firmware yourself: see <a href="#firmware">Firmware</a>.</p>
+  <p class="note" id="instno" hidden>Installing from the browser works in Chrome or Edge on a computer, with this guide opened from its own web address (not inside another page).</p>
  </section>
 
  <div class="pick" role="group" aria-label="Choose your version">
@@ -257,13 +257,10 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  <div>
   <h2>Firmware</h2>
   <ol class="steps">
-   <li>Install the Arduino IDE 2, and <b>esp32 by Espressif</b> from Boards Manager.</li>
-   <li>Install the <b>Adafruit BME280</b> and <b>Adafruit Unified Sensor</b> libraries (needed to build, even with an SHT31).</li>
-   <li>Optional: copy <code>secrets.example.h</code> to <code>secrets.h</code> in the sketch folder with your WiFi and passwords, so the box starts with them. Without it, set them on the box's page after uploading. Keep it private.</li>
-   <li id="fwboard"></li>
-   <li>Upload by USB with 12V disconnected. The Serial Monitor (115200) prints the box's address, or that it started its setup hotspot.</li>
+   <li>Install it with <a href="#install">the installer at the top of this page</a>: Chrome or Edge on a computer, the bare ESP32 on USB, 12V disconnected. It picks the right firmware for your board.</li>
+   <li>To update a box later, plug it in and run the installer again. Choose not to erase: its WiFi, passwords and settings are kept.</li>
   </ol>
-  <p class="mut">The easy way is the installer at the top of this page. Building it yourself suits changes to the code. Later updates go over WiFi once the box has an update password: pick the box under Port → Network ports in the Arduino IDE.</p>
+  <p class="mut">One firmware suits every build: the number of straps, 12V or USB and what each strap is on are settings, saved on the box.</p>
  </div>
  <div>
   <h2 id="salt">Salt test the sensor</h2>
@@ -420,7 +417,6 @@ function render(){
  $('sheet').src=src;$('sheetlink').href=src;
  $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
  $('sheetname').textContent=(st.s==='usb'&&st.n==='2'?'Two USB straps is the most one 5A buck can run. ':'')+'Pins are drawn by job, not by where they sit on the board.';
- $('fwboard').innerHTML=st.b==='c3'?'Board <b>ESP32C3 Dev Module</b> with <b>USB CDC On Boot: Enabled</b>; press RST after uploading.':'Board <b>ESP32 Dev Module</b>, upload speed <b>115200</b> (faster failed on the test board).';
  partsList();checklist();
  store.set('dew-pick',JSON.stringify(st));
 }
