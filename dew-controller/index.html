@@ -156,8 +156,14 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  <section class="card bom" id="bom" aria-labelledby="bomh">
   <div class="bomhead"><h2 id="bomh">Bill of materials <span class="mut small" id="bomfor"></span></h2>
    <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
+  <div class="qs">
+   <div class="seg"><span class="label">Straps</span><div class="opts" id="b-n">
+    <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
+   <div class="seg"><span class="label">Strap power</span><div class="opts" id="b-s">
+    <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
+  </div>
   <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
-  <p class="small mut" id="bommsg" aria-live="polite">Changes with the choices above. Greyed rows are optional.</p>
+  <p class="small mut" id="bommsg" aria-live="polite">Switch straps and power here or above: the wiring sheet follows. Greyed rows are optional.</p>
  </section>
 
  <nav class="toc" aria-label="Sections">
@@ -424,7 +430,7 @@ $('q-name').value=qa.name;
 $('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('dew-qa',JSON.stringify(qa))});
 
 function render(){
- setSeg('pk-n',st.n);setSeg('pk-s',st.s);setSeg('pk-b',st.b);questions();
+ setSeg('pk-n',st.n);setSeg('pk-s',st.s);setSeg('pk-b',st.b);setSeg('b-n',st.n);setSeg('b-s',st.s);questions();
  const src='img/'+key()+'.svg';
  $('sheet').src=src;$('sheetlink').href=src;
  $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
@@ -432,7 +438,7 @@ function render(){
  partsList();checklist();
  store.set('dew-pick',JSON.stringify(st));
 }
-for(const [id,k] of [['pk-n','n'],['pk-s','s'],['pk-b','b'],['q-n','n'],['q-s','s']])
+for(const [id,k] of [['pk-n','n'],['pk-s','s'],['pk-b','b'],['q-n','n'],['q-s','s'],['b-n','n'],['b-s','s']])
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
 
 function bomText(){return 'Dew controller, '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
