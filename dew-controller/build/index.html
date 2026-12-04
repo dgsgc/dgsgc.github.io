@@ -134,13 +134,13 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
       <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
      <div class="seg"><span class="label">Strap power</span><div class="opts" id="q-s">
       <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-     <div class="seg"><span class="label">ESP32 board</span><div class="opts" id="q-b">
-      <button type="button" data-v="devkit">ESP32 DevKit</button><button type="button" data-v="c3">ESP32-C3 Super Mini</button></div></div>
+     <label class="seg"><span class="label">ESP32 board</span><select id="q-m"></select></label>
      <label class="seg"><span class="label">Strap 1 is on</span><select id="q-u0"></select></label>
      <label class="seg" id="q-u1w"><span class="label">Strap 2 is on</span><select id="q-u1"></select></label>
      <label class="seg"><span class="label">Box name (optional)</span><input id="q-name" maxlength="24" placeholder="e.g. dew-rc6" autocapitalize="none" spellcheck="false"></label>
     </div>
   <span class="ires small" id="q-sum"></span>
+  <p class="small mut" id="q-mnote"></p>
  </section>
  <section class="card bom" id="bom" aria-labelledby="bomh">
   <div class="bomhead"><h2 id="bomh">Bill of materials</h2>
@@ -212,7 +212,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
    <h3>Which ESP32</h3>
    <p><b>Recommended: an ESP32 DevKit</b> with the original ESP32 chip on an <b>ESP32-WROOM-32</b> module (4 MB), often sold as "ESP32 DevKit V1" or "ESP32-DevKitC". The 38-pin board was tested; the 30-pin version has the same GPIO numbers and also works. Buy one with the headers already soldered. It has a proper antenna and big, labelled pins.</p>
    <p><b>Alternative: an ESP32-C3 Super Mini</b>, if space is tight. It runs the same firmware, but its antenna is poor (about −80 dBm from the house on the test rig): fine near the router, or with no WiFi at the scope, as the box works without it.</p>
-   <p class="mut"><b>Not supported:</b> ESP32-S2, S3, C6 and H2 boards, Arduino boards and ESP8266 (NodeMCU, Wemos D1). The firmware only knows the pins of the DevKit and the C3 Super Mini.</p>
+   <p class="mut"><b>Not supported:</b> ESP32-S2, S3, C6 and H2 boards, Arduino boards and ESP8266 (NodeMCU, Wemos D1). The firmware has pins for the original ESP32 and the ESP32-C3 only. <a href="#yours">Your build</a> lists the boards it runs on.</p>
    <h3>Very likely fine</h3>
    <p class="mut">SHT30 or SHT35 boards (same commands as the SHT31). Other optocoupled modules with logic-level MOSFETs that accept a 3.3V input. Any well-fused 12V supply that can give the current shown above.</p>
   </div>
@@ -347,7 +347,18 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 {
 const PINS=[['Sensor SDA','GPIO 21','GPIO 8'],['Sensor SCL','GPIO 22','GPIO 9'],['Sensor power','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0'],['CH2 PWM','GPIO 26','GPIO 1'],['5V in from the buck','VIN','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4']];
 const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
-const BOARD={devkit:'ESP32 DevKit (original ESP32, WROOM-32 module, 38 or 30-pin)',c3:'ESP32-C3 Super Mini'};
+// Boards the firmware runs on: the original ESP32 (pins for a DevKit) and the ESP32-C3 (pins for a Super Mini).
+// [family, name, look for, note, tested]
+const BOARDS={
+ devkit38:['devkit','ESP32 DevKit V1, 38-pin','"ESP32 DevKit V1" 38-pin, ESP32-WROOM-32, 4 MB, headers soldered','Tested. Good antenna, labelled pins',1],
+ devkit30:['devkit','ESP32 DevKit V1, 30-pin','"ESP32 DevKit V1" 30-pin, ESP32-WROOM-32, 4 MB, headers soldered','Same GPIO numbers as the 38-pin; a few unused pins are left off',0],
+ devkitc:['devkit','Espressif ESP32-DevKitC','"ESP32-DevKitC" with an ESP32-WROOM-32 (or -32E) module, 4 MB','Espressif\'s own board, same GPIO numbers. Its 5V pin is VIN on the wiring sheet',0],
+ nodemcu32s:['devkit','NodeMCU-32S','"NodeMCU-32S" (ESP32), 4 MB','Same GPIO numbers (pins may be labelled P21 and so on). Its 5V pin is VIN on the wiring sheet',0],
+ c3sm:['c3','ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Tested. Small, but a weak antenna: keep the box near the router',1],
+};
+const NOTSUP=[['ESP32-C3 XIAO (Seeed)','GPIO 0 and 1 are not on its pins'],['ESP32-S2, S3, C6 or H2 boards','different chips: the firmware has no pins for them'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
+const DEFAULT_M={devkit:'devkit38',c3:'c3sm'};
+const BOARD={devkit:'original ESP32 (DevKit pins)',c3:'ESP32-C3 (Super Mini pins)'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -357,8 +368,8 @@ const USES={obj:['Refractor objective','Objective',100,10],sec:['RC or SCT secon
  guide:['Guide scope or finder','Guide scope',100,10],lens:['Camera lens','Lens',100,10]};
 let qa={u:['obj','pri'],name:''};
 try{const q=JSON.parse(store.get('dew-qa')||'null');if(q&&Array.isArray(q.u))qa={u:[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'],name:String(q.name||'')};}catch(e){}
-let st={n:'2',s:'12v',b:'devkit'};
-try{const s=JSON.parse(store.get('dew-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b)st=s;}catch(e){}
+let st={n:'2',s:'12v',b:'devkit',m:'devkit38'};
+try{const s=JSON.parse(store.get('dew-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
 
 $('pins').tBodies[0].innerHTML=PINS.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
 
@@ -369,8 +380,7 @@ function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.s
 function bomRows(){
  const n=+st.n,usb=st.s==='usb',w=wiring&&wiring[key()];
  const rows=[
-  st.b==='c3'?[1,'ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Weaker WiFi: keep the box within reach of the router']
-   :[1,'ESP32 DevKit','"ESP32 DevKit V1" or "ESP32-DevKitC", ESP32-WROOM-32, 4 MB, headers soldered','38 or 30-pin. Not S2, S3, C6 or H2'],
+  (b=>[1,b[1],b[2],b[3]])(BOARDS[st.m]),
   [1,'Humidity sensor','"SHT31-D" breakout, I2C, 3.3V','A BME280 also works (not a BMP280). Salt-test it before fitting'],
   usb?[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32 and the USB straps. Check it gives 5.0–5.2V before wiring']
      :[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32. A Mini-360 set to 5.0V also works. Check the voltage before wiring'],
@@ -391,7 +401,7 @@ function bomRows(){
 }
 function partsList(){
  const n=+st.n,usb=st.s==='usb';
- const what=st.n+' strap'+(n>1?'s':'')+' ('+[0,1].slice(0,n).map(i=>USES[qa.u[i]][1]).join(', ')+') · '+(usb?'USB 5V':'12V')+' · '+(st.b==='c3'?'ESP32-C3':'ESP32 DevKit');
+ const what=st.n+' strap'+(n>1?'s':'')+' ('+[0,1].slice(0,n).map(i=>USES[qa.u[i]][1]).join(', ')+') · '+(usb?'USB 5V':'12V')+' · '+BOARDS[st.m][1];
  document.querySelectorAll('.forwhat').forEach(e=>e.textContent=what);
  // Setup: mark the starting points for your straps
  const sr=document.querySelectorAll('#setup table.stack tbody tr'),keys=Object.keys(USES);
@@ -400,12 +410,12 @@ function partsList(){
  const a=0.2+n*(usb?1.0:1.35);
  $('amps').textContent=a.toFixed(1)+' A at 12V';
  $('ampsnote').textContent=usb?'About 1A at 12V per 2A USB strap (through the buck), plus about 0.2A for the electronics.':'With typical 16W straps (about 1.35A each), plus about 0.2A for the electronics. Check your straps\' wattage: amps = watts ÷ 12.';
- $('vnote').textContent=usb?'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.b==='c3'?'The C3\'s WiFi is weak: keep the box within reach of the router, or use the DevKit.':'Use a supply port that can give at least this, with some to spare.');
+ $('vnote').textContent=usb?'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.b==='c3'?'The C3\'s WiFi is weak: keep the box within reach of the router, or use an original ESP32 board.':'Use a supply port that can give at least this, with some to spare.');
 }
 
 function checklist(){
  const w=wiring&&wiring[key()];
- $('cklabel').textContent=st.n+' ch · '+(st.s==='usb'?'USB':'12V')+' · '+(st.b==='c3'?'C3':'DevKit');
+ $('cklabel').textContent=st.n+' ch · '+(st.s==='usb'?'USB':'12V')+' · '+BOARDS[st.m][1];
  if(!w){$('check').innerHTML='<li>Open the diagram above: its list is printed underneath it.</li>';$('wagos').textContent='';return;}
  const done=new Set((store.get('dew-ck-'+key())||'').split(',').filter(Boolean));
  $('wagos').textContent=Object.entries(w.wagos).map(([g,v])=>g+' Wago: wires '+v.wires.join(', ')).join(' · ');
@@ -415,7 +425,9 @@ $('check').addEventListener('change',()=>{store.set('dew-ck-'+key(),[...document
 $('ckclear').addEventListener('click',()=>{store.set('dew-ck-'+key(),'');checklist()});
 
 function questions(){
- setSeg('q-n',st.n);setSeg('q-s',st.s);setSeg('q-b',st.b);
+ setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.m;
+ const bm=BOARDS[st.m];
+ $('q-mnote').textContent=(bm[4]?'Tested on a working box. ':'Not tested here, but the same chip and pin numbers as a tested board. ')+'Uses the '+BOARD[bm[0]]+' firmware and wiring sheet.';
  $('q-u1w').hidden=st.n!=='2';
  $('q-sum').textContent=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return 'Strap '+(i+1)+' "'+u[1]+'": max '+u[2]+'%, '+(u[3]?'trickle '+u[3]+'% above 50% RH':'no trickle')}).join(' · ');
  store.set('dew-qa',JSON.stringify(qa));
@@ -439,7 +451,11 @@ function render(){
  partsList();checklist();
  store.set('dew-pick',JSON.stringify(st));
 }
-for(const [id,k] of [['q-n','n'],['q-s','s'],['q-b','b']])
+$('q-m').innerHTML='<optgroup label="Original ESP32">'+Object.entries(BOARDS).filter(([,b])=>b[0]==='devkit').map(([k,b])=>'<option value="'+k+'">'+esc(b[1])+(b[4]?' (tested)':'')+'</option>').join('')+'</optgroup>'
+ +'<optgroup label="ESP32-C3">'+Object.entries(BOARDS).filter(([,b])=>b[0]==='c3').map(([k,b])=>'<option value="'+k+'">'+esc(b[1])+(b[4]?' (tested)':'')+'</option>').join('')+'</optgroup>'
+ +'<optgroup label="Not supported">'+NOTSUP.map(([n,why])=>'<option disabled>'+esc(n+': '+why)+'</option>').join('')+'</optgroup>';
+$('q-m').addEventListener('change',e=>{st.m=e.target.value;st.b=BOARDS[st.m][0];render()});
+for(const [id,k] of [['q-n','n'],['q-s','s']])
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
 
 function bomText(){return 'Dew controller, '+$('bomfor').textContent+'\n'+bomRows().map(r=>(r[0]===''?'':r[0]+' × ')+r[1]+': '+r[2]+(r[4]?' (optional)':'')).join('\n')}
@@ -474,9 +490,10 @@ $('detect').addEventListener('click',async()=>{
   await transport.disconnect();
   const b=CHIP[chip],mb=parseInt(flash,10);
   if(!b){out.textContent='Found '+desc+'. This firmware runs on the original ESP32 (DevKit) and the ESP32-C3 only, so it can\'t be installed on this board.';return;}
+  if(BOARDS[st.m][0]!==b)st.m=DEFAULT_M[b];
   st.b=b;render();
   out.className='ires small ok';
-  out.textContent='Found '+desc+(flash?', '+flash+' flash':'')+': the '+BOARD[b]+' version. Your build, the parts and the wiring sheet now use it.'+(mb&&mb<4?' This board has under 4 MB of flash, too little for updates over WiFi.':'');
+  out.textContent='Found '+desc+(flash?', '+flash+' flash':'')+': the '+BOARD[b]+' firmware'+(st.m===DEFAULT_M[b]?'':' ('+BOARDS[st.m][1]+' kept as your board)')+'. Your build, the parts and the wiring sheet now use it.'+(mb&&mb<4?' This board has under 4 MB of flash, too little for updates over WiFi.':'');
  }catch(e){
   try{if(transport)await transport.disconnect();else await port.close();}catch(_){}
   out.textContent='The board didn\'t answer ('+(e&&e.message||e)+'). Hold BOOT, tap RESET (EN or RST), let go of BOOT, then try again. Close the Arduino IDE\'s Serial Monitor if it\'s open.';
