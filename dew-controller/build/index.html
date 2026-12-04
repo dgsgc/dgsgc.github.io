@@ -42,12 +42,14 @@ nav.toc.open{background:#0f1216}nav.toc.open .toclist{display:flex}
 .toclist a:hover{color:var(--text);background:rgba(255,255,255,.04)}
 .toclist a.on{color:var(--accent);border-left-color:var(--accent);background:rgba(98,195,230,.08)}
 .toclist .label{margin:12px 0 4px 12px}.toclist .tocback{border:0;margin-top:4px;font-size:14.5px}
-@media(min-width:1200px){
- body{padding-left:232px}
- nav.toc{position:fixed;left:0;top:0;bottom:0;width:232px;border-bottom:0;border-right:1px solid var(--line);background:rgba(13,16,20,.97);overflow:auto}
+@media(min-width:1100px){
+ .layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+ .layout main .wrap{padding:0;max-width:none}
+ nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;margin-top:14px;background:none;backdrop-filter:none;border:0;border-right:1px solid var(--line)}
  .tocbtn{display:none}
- .toclist,nav.toc.open .toclist{display:flex;max-height:none;padding:22px 14px 22px 10px}
- html{scroll-padding-top:16px}
+ .toclist,nav.toc.open .toclist{display:flex;max-height:none;padding:0 14px 0 0}
+ .toclist .tocback{margin-top:0}
+ html{scroll-padding-top:20px}
 }
 section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 /* configurator */
@@ -109,6 +111,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  <span class="hlinks"><a class="suite" href="../">What it does</a><a class="suite" href="https://astroimagingtools.com/">Astro imaging tools</a></span>
 </div></header>
 
+<div class="layout">
 <nav class="toc" id="toc" aria-label="Sections">
  <button type="button" class="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="label">Sections</span><b id="tocnow">1. Your build</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
  <div class="toclist" id="toclist">
@@ -334,6 +337,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  <p class="mut">The saving in parts is small (one sensor and hood per remote). Keep a sensor on each remote until the link has run through a few damp nights.</p>
 </div></section>
 </main>
+</div>
 
 <footer><div class="wrap">Dew Controller · part of Astro imaging tools · Build at your own risk: these straps draw several amps, so use a fused supply and 20 AWG wire for power and strap leads.</div></footer>
 
@@ -522,7 +526,7 @@ $('apply').addEventListener('click',async()=>{
  let tick=false;
  const spy=()=>{tick=false;
   // the section whose heading was passed last (the page's order isn't the menu's order)
-  const line=innerWidth>=1200?120:90,tops=targets.map(t=>t?t.getBoundingClientRect().top:1e9);
+  const line=innerWidth>=1100?120:90,tops=targets.map(t=>t?t.getBoundingClientRect().top:1e9);
   const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   let cur=0,best=-1e9;
   tops.forEach((y,i)=>{if((y<=line||(atEnd&&y<innerHeight))&&y>best){best=y;cur=i}});
