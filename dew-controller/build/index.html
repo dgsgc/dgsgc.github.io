@@ -25,7 +25,7 @@ a{color:var(--link)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none}
 .brand svg{width:24px;height:24px;color:var(--accent);flex:none}
-header .suite{color:var(--text-2);font-size:15px;text-decoration:none}.hlinks{display:flex;gap:18px}.sheet{cursor:zoom-in}
+header .suite{color:var(--text-2);font-size:15px;text-decoration:none}.hlinks{display:flex;gap:18px}.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:14.5px;color:var(--text-2);margin:14px 0 0}.crumbs a{color:var(--text-2)}.crumbs a:hover{color:var(--text)}.crumbs [aria-current]{color:var(--text)}.sheet{cursor:zoom-in}
 dialog#zoom{width:96vw;height:92vh;max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel);color:var(--text);flex-direction:column;overflow:hidden}
 dialog#zoom[open]{display:flex}dialog#zoom::backdrop{background:rgba(5,7,9,.8)}
 .zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);font-size:15px}
@@ -125,13 +125,13 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 <nav class="toc" id="toc" aria-label="Sections">
  <button type="button" class="tocbtn" aria-expanded="false" aria-controls="toclist"><span class="label">Sections</span><b id="tocnow">1. Your build</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
  <div class="toclist" id="toclist">
-  <a class="tocback" href="../">← What it does</a>
   <p class="label">Build</p><a href="#yours">1. Your build</a><a href="#bom">2. Parts</a><a href="#install">3. Firmware</a><a href="#wire">4. Wiring</a><a href="#salt">5. Pre-flight checks</a><a href="#setup">6. Setup</a>
   <p class="label">Reference</p><a href="#trouble">Troubleshooting</a>
  </div>
 </nav>
 <main id="top">
 <div class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="https://astroimagingtools.com/">Astro imaging tools</a><span aria-hidden="true">›</span><a href="../">Dew Controller</a><span aria-hidden="true">›</span><span aria-current="page">Build guide</span></nav>
  <h1>Build your Dew Controller</h1>
  <p class="lead">Answer a few questions about your build, buy the parts, install the firmware from this page, wire it with the numbered sheet, then test the sensor and set it up from your phone. New to it? See <a href="../">what the Dew Controller does</a> first.</p>
 
