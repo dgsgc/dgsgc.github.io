@@ -38,7 +38,7 @@ dialog#zoom[open]{display:flex}dialog#zoom::backdrop{background:rgba(5,7,9,.8)}
 .stephead{display:flex;align-items:center;gap:12px;margin:0 0 14px}.stephead h2{margin:0}
 .stepno{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--accent);background:rgba(98,195,230,.14);border:1px solid rgba(98,195,230,.4)}
 .step>.card{margin-top:0}.card>h3:first-child,.bomhead h3{margin:0 0 6px}
-.yours{margin:22px 0 0;border-color:rgba(98,195,230,.45)}.yours h2{margin:0 0 4px}.forline{margin:2px 0 10px}.forline b{color:var(--text)}#setup tr.mine td{background:rgba(98,195,230,.08)}#setup tr.mine td:first-child{box-shadow:inset 3px 0 var(--accent)}#setup tr.mine td:first-child::after{content:attr(data-mine);display:block;font-size:13px;font-weight:600;color:var(--accent)}.wiresec{margin:22px 0 0}.wiresec h2{margin:0 0 4px}
+.yours{margin:22px 0 0;border-color:rgba(98,195,230,.45)}.yours h2{margin:0 0 4px}.forline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:fit-content;max-width:100%;margin:2px 0 14px;padding:5px 12px 5px 5px;border:1px solid rgba(98,195,230,.45);background:rgba(98,195,230,.08);border-radius:var(--r-ctl);font-size:14px;color:var(--text-2)}.forline b{color:var(--text);font-weight:600}.forline .fortag{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 8px;border-radius:5px;text-transform:uppercase}.forline a{color:var(--link)}#setup tr.mine td{background:rgba(98,195,230,.08)}#setup tr.mine td:first-child{box-shadow:inset 3px 0 var(--accent)}#setup tr.mine td:first-child::after{content:attr(data-mine);display:block;font-size:13px;font-weight:600;color:var(--accent)}.wiresec{margin:22px 0 0}.wiresec h2{margin:0 0 4px}
 h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:-.02em;text-wrap:balance;max-width:900px}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
 h3{font-size:18px;margin:22px 0 6px}
@@ -166,7 +166,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   <div class="bom">
   <div class="bomhead"><h3>Bill of materials</h3>
    <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
-  <p class="forline small">For <b class="forwhat" id="bomfor"></b> · <a href="#yours">Change</a></p>
+  <p class="forline"><span class="fortag">Your build</span><b class="forwhat" id="bomfor"></b><a href="#yours">Change</a></p>
   <div class="scroll"><table class="stack"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th><th>Notes</th></tr></thead><tbody id="bomrows"></tbody></table></div>
   <p class="small mut" id="bommsg" aria-live="polite">Greyed rows are optional.</p>
   </div>
@@ -187,7 +187,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   <div class="stephead"><span class="stepno">3</span><h2 id="insth">Firmware</h2></div>
   <div class="card inst">
   <h3>Install from this page</h3>
-  <p class="forline small">For <b class="forwhat"></b> · <a href="#yours">Change</a></p>
+  <p class="forline"><span class="fortag">Your build</span><b class="forwhat"></b><a href="#yours">Change</a></p>
   <p class="small">Plug the bare ESP32 into this computer by USB: nothing else wired, and <b>never with 12V connected</b>. Needs Chrome or Edge on a computer. No Arduino IDE, no passwords in files.</p>
   <ol class="isteps" id="isteps">
    <li><b>Detect your board.</b> Pick its USB port when asked; Your build switches to the board it finds.<br>
@@ -211,7 +211,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   <div class="wiregrid">
    <a class="sheet" href="wiring/" aria-label="Open the wiring page"><img id="sheet" alt="Numbered wiring diagram for the chosen version" width="1220" height="1100"></a>
    <div>
-    <p class="forline small">For <b class="forwhat"></b> · <a href="#yours">Change</a></p>
+    <p class="forline"><span class="fortag">Your build</span><b class="forwhat"></b><a href="#yours">Change</a></p>
     <div class="label">Power at full heat</div>
     <div class="big" id="amps"></div>
     <div class="small" id="ampsnote"></div>
@@ -257,6 +257,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 
 <section id="setup"><div class="wrap">
  <div class="stephead"><span class="stepno">6</span><h2 id="setuph">Setup and settings</h2></div>
+  <p class="forline"><span class="fortag">Your build</span><b class="forwhat"></b><a href="#yours">Change</a></p>
  <p>Open <code>http://dew-xxxx.local</code> (a new box is named after the end of its MAC address, shown when installing), or its IP address. With no home WiFi set, or none found within 20 seconds of power-up, the box starts its own hotspot <b>Dew-dew-xxxx</b>, password <b>dew-setup</b> until you change it: join it and open <code>http://192.168.4.1</code>. Under <b>Network and passwords</b>, set your WiFi, an update password and your own hotspot password. Under Settings, give the box a name, set <b>Channels in use</b>, name and enable each channel, and save. Restart after changing the network or the number of channels.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>Strap on</th><th>Max power</th><th>Trickle</th><th>Why</th></tr></thead><tbody>
   <tr><td>Refractor objective</td><td>100%</td><td>10% above 50% RH</td><td>Keeps the lens a touch above air temperature all night</td></tr>
