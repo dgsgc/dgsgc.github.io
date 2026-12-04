@@ -85,6 +85,10 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .sheetcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--text-2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
 .card+.card{margin-top:14px}
+.wiregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:10px}.wiregrid .sheet{display:block;cursor:zoom-in}
+@media(max-width:820px){.wiregrid{grid-template-columns:minmax(0,1fr)}}
+.pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:6px}.pfgrid .card{margin:0}.pfgrid h3{margin:0 0 6px}.pfgrid .steps{padding-left:1.3em;margin:10px 0 12px}
+@media(max-width:820px){.pfgrid{grid-template-columns:minmax(0,1fr)}}
 .bom{margin:18px 0 0}.bomhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.bomhead h2{margin:0}
 .bom td:first-child{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.bom tr.opt td{color:var(--muted)}.bom tr.opt td:first-child{color:var(--muted);font-weight:400}
 .ibtn.quiet{background:none;border:1px solid var(--line);color:inherit}
@@ -141,8 +145,8 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 
  <section class="step" id="yours" aria-labelledby="yoursh">
   <div class="stephead"><span class="stepno">1</span><h2 id="yoursh">Your build</h2></div>
+  <p class="mut">Answer these first: the bill of materials, the installer, the wiring sheet and the checklist all follow them, and the installer puts the strap settings on the box. Not sure of the board? The installer's detect step sets it.</p>
   <div class="card yours">
-  <p class="small mut">Answer these first: the bill of materials, the installer, the wiring sheet and the checklist all follow them, and the installer puts the strap settings on the box. Not sure of the board? The installer's detect step sets it.</p>
   <div class="qs">
      <div class="seg"><span class="label">Straps</span><div class="opts" id="q-n">
       <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
@@ -203,48 +207,26 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 
  <section id="wire" class="step" aria-labelledby="wireh">
   <div class="stephead"><span class="stepno">4</span><h2 id="wireh">Wiring</h2></div>
-  <p class="forline small">For <b class="forwhat"></b> · <a href="#yours">Change</a></p>
-  <p class="small mut">Wire with nothing powered and the ESP32 unplugged from the computer. Read the five rules, follow the numbered sheet, tick each wire off in the checklist, then do the pre-flight checks in step 5.</p>
-  <div class="rulescard" id="wiring"><div class="label">Five rules that matter</div>
-  <ol class="rules">
-   <li><b>A strap's negative goes only to its module's LOAD.</b> Wired to − or GND it bypasses the switch and runs flat out. Check, power off, meter on diode test: red on −, black on LOAD reads about 0.5V.</li>
-   <li><b>Module + always to 12V</b>, even for a USB strap.</li>
-   <li><b>Sensor power from 3V3</b>, never 5V. SDA to SDA, SCL to SCL: swapped, the sensor isn't found at all.</li>
-   <li><b>Never plug the ESP32 into USB while 12V is connected.</b> To update it later, unplug the 12V first, or update over WiFi.</li>
-   <li>On the buck, OUT− is joined to IN− on the board: no wire needed.</li>
-  </ol></div>
- <div class="sheetgrid">
-  <div>
-   <div class="sheet"><img id="sheet" alt="Numbered wiring diagram for the chosen version" width="1220" height="1100"></div>
-   <div class="sheetcap"><span id="sheetname"></span><a id="sheetlink" href="#">Open the diagram full size</a></div>
-  </div>
-  <aside>
-   <div class="side">
+  <p class="mut">Wiring has its own page, so the numbered diagram, the wire checklist, the pins and the five rules are all in view at once while you work.</p>
+  <div class="wiregrid">
+   <a class="sheet" href="wiring/" aria-label="Open the wiring page"><img id="sheet" alt="Numbered wiring diagram for the chosen version" width="1220" height="1100"></a>
+   <div>
+    <p class="forline small">For <b class="forwhat"></b> · <a href="#yours">Change</a></p>
     <div class="label">Power at full heat</div>
     <div class="big" id="amps"></div>
     <div class="small" id="ampsnote"></div>
     <p class="note" id="vnote"></p>
+    <p style="margin-top:18px"><a class="ibtn" id="wirego" href="wiring/" style="text-decoration:none;display:inline-flex;align-items:center">Open the wiring page</a></p>
+    <p class="small mut">Wire with nothing powered and the ESP32 unplugged from the computer. Ticks on the checklist are kept in this browser.</p>
    </div>
-   <div class="side">
-    <div class="label">Pins on <span id="pinsfor"></span></div>
-    <div class="scroll"><table class="pins" id="pins"><tbody></tbody></table></div>
-   </div>
-  </aside>
- </div>
-  <div class="sub" id="checklist">
-   <h3>Wire checklist <span class="pill" id="cklabel"></span></h3>
-   <p class="mut">The same numbers as the diagram. Ticks are remembered in this browser for each version.</p>
- <p class="small" id="wagos"></p>
- <ul class="check" id="check"></ul>
- <p><button type="button" class="pill" id="ckclear" style="cursor:pointer;min-height:36px">Clear ticks</button></p>
   </div>
  </section>
 
  <section class="step" id="salt" aria-labelledby="salth">
   <div class="stephead"><span class="stepno">5</span><h2 id="salth">Pre-flight checks</h2></div>
-  <div class="plain">
-  <p class="small mut">Before its first night out: bring the box up in stages, then check the sensor reads true.</p>
-  <div class="sub" id="stages" style="margin-top:12px">
+  <p class="mut">Before its first night out: bring the box up in stages, then check the sensor reads true.</p>
+  <div class="pfgrid">
+  <div class="card" id="stages">
    <h3>Power it up in stages</h3>
    <p class="small mut">Each stage checks the last before anything else is connected.</p>
    <ol class="steps">
@@ -255,7 +237,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
     <li>With a meter at 100%: close to the supply voltage across the strap, and under 0.1V across LOAD and −.</li>
    </ol>
   </div>
-  <div class="sub" id="salttest"><h3>Salt test the sensor</h3>
+  <div class="card" id="salttest"><h3>Salt test the sensor</h3>
   <p class="small mut">With the sensor wired to the ESP32 (stage 2), before it goes into its hood.</p>
   <p>A sensor that reads 10% high heats your straps all night for nothing. Damp table salt (some crystals left undissolved) in a sealed container holds the air at <b>75% RH</b>.</p>
   <ol class="steps">
@@ -263,7 +245,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
    <li>Wait several hours; a big container can take a day.</li>
    <li>A good sensor reads <b>72–78%</b>. A leak can only make it read lower.</li>
   </ol>
-  <p class="mut">On the test rig a BME280 cleaned with IPA read well high and was retired; the SHT31-D read 70% in a leaky bag and was accepted. Never clean these sensors with IPA.</p>
+  <p class="small mut">On the test rig a BME280 cleaned with IPA read well high and was retired; the SHT31-D read 70% in a leaky bag and was accepted. Never clean these sensors with IPA.</p>
   </div>
   </div>
  </section>
@@ -307,11 +289,6 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 </main>
 </div>
 
-<dialog id="zoom" aria-labelledby="ztitle">
- <div class="zbar"><b id="ztitle">Wiring diagram</b>
-  <span class="zctl"><button type="button" id="zout" aria-label="Zoom out">−</button><output id="zpct">100%</output><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zfit">Fit</button><a id="znew" target="_blank" rel="noopener">New tab</a><button type="button" id="zclose" aria-label="Close">×</button></span></div>
- <div class="zview" id="zview"><img id="zimg" alt="" draggable="false"></div>
-</dialog>
 <footer><div class="wrap">Dew Controller · part of Astro imaging tools · Build at your own risk: these straps draw several amps, so use a fused supply and 20 AWG wire for power and strap leads.</div></footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
@@ -347,7 +324,6 @@ try{const q=JSON.parse(store.get('dew-qa')||'null');if(q&&Array.isArray(q.u))qa=
 let st={n:'2',s:'12v',b:'devkit',m:'devkit38'};
 try{const s=JSON.parse(store.get('dew-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
 
-function pinsTable(){const c={devkit:1,c3:2,s3:3}[st.b];$('pinsfor').textContent=BOARDS[st.m][1];$('pins').tBodies[0].innerHTML=PINS.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[c])+'</td></tr>').join('');}
 
 function key(){return 'wiring-'+st.b+'-'+st.n+'ch-'+st.s}
 function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'))}
@@ -386,19 +362,9 @@ function partsList(){
  const a=0.2+n*(usb?1.0:1.35);
  $('amps').textContent=a.toFixed(1)+' A at 12V';
  $('ampsnote').textContent=usb?'About 1A at 12V per 2A USB strap (through the buck), plus about 0.2A for the electronics.':'With typical 16W straps (about 1.35A each), plus about 0.2A for the electronics. Check your straps\' wattage: amps = watts ÷ 12.';
- $('vnote').textContent=usb?'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.m==='c3sm'?'The C3 Super Mini\'s WiFi is weak: keep the box within reach of the router, or use a board with a better antenna.':'Use a supply port that can give at least this, with some to spare.');
+ $('vnote').textContent=usb?(n===2?'Two USB straps is the most one 5A buck can run. ':'')+'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.m==='c3sm'?'The C3 Super Mini\'s WiFi is weak: keep the box within reach of the router, or use a board with a better antenna.':'Use a supply port that can give at least this, with some to spare.');
 }
 
-function checklist(){
- const w=wiring&&wiring[key()];
- $('cklabel').textContent=st.n+' ch · '+(st.s==='usb'?'USB':'12V')+' · '+BOARDS[st.m][1];
- if(!w){$('check').innerHTML='<li>Open the diagram above: its list is printed underneath it.</li>';$('wagos').textContent='';return;}
- const done=new Set((store.get('dew-ck-'+key())||'').split(',').filter(Boolean));
- $('wagos').textContent=Object.entries(w.wagos).map(([g,v])=>g+' Wago: wires '+v.wires.join(', ')).join(' · ');
- $('check').innerHTML=w.wires.map(x=>'<li><input type="checkbox" id="ck'+x.n+'" data-n="'+x.n+'"'+(done.has(String(x.n))?' checked':'')+'><span class="sw" style="background:'+(COL[x.net]||'#888')+'"></span><label for="ck'+x.n+'">'+x.n+'. '+esc(x.text)+'</label></li>').join('');
-}
-$('check').addEventListener('change',()=>{store.set('dew-ck-'+key(),[...document.querySelectorAll('#check input:checked')].map(i=>i.dataset.n).join(','))});
-$('ckclear').addEventListener('click',()=>{store.set('dew-ck-'+key(),'');checklist()});
 
 function questions(){
  setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.m;
@@ -421,10 +387,9 @@ $('q-name').addEventListener('input',()=>{qa.name=$('q-name').value;store.set('d
 function render(){
  questions();
  const src='img/'+key()+'.svg';
- $('sheet').src=src;$('sheetlink').href=src;
+ $('sheet').src=src;
  $('sheet').alt='Numbered wiring diagram: '+st.n+' channel'+(st.n>1?'s':'')+', '+(st.s==='usb'?'USB 5V':'12V')+' straps, '+BOARD[st.b];
- $('sheetname').textContent=(st.s==='usb'&&st.n==='2'?'Two USB straps is the most one 5A buck can run. ':'')+'Pins are drawn by job, not by where they sit on the board.';
- partsList();checklist();pinsTable();
+ partsList();
  store.set('dew-pick',JSON.stringify(st));
 }
 $('q-m').innerHTML=FAMS.map(([f,l])=>'<optgroup label="'+l+'">'+Object.entries(BOARDS).filter(([,b])=>b[0]===f).map(([k,b])=>'<option value="'+k+'">'+esc(b[1])+'</option>').join('')+'</optgroup>').join('')
@@ -530,29 +495,7 @@ $('apply').addEventListener('click',async()=>{
  addEventListener('resize',spy);spy();
 }
 addEventListener('hashchange',()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView()}});
-// ---- the wiring diagram in a pop-up: zoom buttons, Ctrl/pinch-wheel, drag to move
-{
- const d=$('zoom'),v=$('zview'),img=$('zimg'),W=1220;let z=1;
- const fit=()=>Math.min((v.clientWidth-16)/W,(v.clientHeight-16)/(W*1100/1220));
- const set=(nz,cx,cy)=>{const r=v.getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;
-  const px=(v.scrollLeft+cx)/(W*z),py=(v.scrollTop+cy)/img.offsetHeight||0;
-  z=Math.min(4,Math.max(.2,nz));img.style.width=Math.round(W*z)+'px';$('zpct').textContent=Math.round(z*100)+'%';
-  v.scrollLeft=px*W*z-cx;v.scrollTop=py*img.offsetHeight-cy;};
- $('sheetlink').addEventListener('click',e=>{if(typeof d.showModal!=='function')return;e.preventDefault();
-  img.src=$('sheet').src;img.alt=$('sheet').alt;$('znew').href=$('sheet').src;$('ztitle').textContent='Wiring: '+document.querySelector('.forwhat').textContent;
-  d.showModal();requestAnimationFrame(()=>set(fit()));});
- document.querySelector('.sheet').addEventListener('click',()=>$('sheetlink').click());
- $('zin').onclick=()=>set(z*1.25);$('zout').onclick=()=>set(z/1.25);$('zfit').onclick=()=>set(fit());$('zclose').onclick=()=>d.close();
- d.addEventListener('click',e=>{if(e.target===d)d.close()});
- v.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=v.getBoundingClientRect();set(z*(e.deltaY<0?1.12:1/1.12),e.clientX-r.left,e.clientY-r.top)},{passive:false});
- let drag=null;
- v.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop};v.classList.add('drag');v.setPointerCapture(e.pointerId)});
- v.addEventListener('pointermove',e=>{if(!drag)return;v.scrollLeft=drag.l-(e.clientX-drag.x);v.scrollTop=drag.t-(e.clientY-drag.y)});
- v.addEventListener('pointerup',()=>{drag=null;v.classList.remove('drag')});
- v.addEventListener('dblclick',e=>{const r=v.getBoundingClientRect();set(z<1.5?z*2:fit(),e.clientX-r.left,e.clientY-r.top)});
- d.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')set(z*1.25);else if(e.key==='-')set(z/1.25);else if(e.key==='0')set(fit())});
-}
-fetch('img/wiring.json').then(r=>r.ok?r.json():null).then(j=>{wiring=j;partsList();checklist()}).catch(()=>{});
+fetch('img/wiring.json').then(r=>r.ok?r.json():null).then(j=>{wiring=j;partsList()}).catch(()=>{});
 }
 </script>
 </body>
