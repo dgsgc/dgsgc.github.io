@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1119" width="1220" height="1119" font-family="Helvetica, Arial, sans-serif">
-<rect width="1220" height="1119" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 661" width="1220" height="661" font-family="Helvetica, Arial, sans-serif">
+<rect width="1220" height="661" fill="#fff"/>
 <text x="30" y="40" font-size="22" text-anchor="start" font-weight="bold" fill="#222">Automatic Dew Controller: 2 channels, USB 5V straps, original ESP32</text>
 <text x="30" y="64" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Every wire, numbered. A coloured flag means the wire goes into that Wago; all wires with the same flag share one Wago.</text>
 <rect x="40" y="95" width="100" height="100" rx="10" fill="#f4f6f8" stroke="#333" stroke-width="2" stroke-dasharray="8 5"/>
@@ -178,79 +178,4 @@
 <circle cx="1090.0" cy="509.0" r="11" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="1090.0" y="513.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">22</text>
 <circle cx="1025.0" cy="565.0" r="11" fill="#fff" stroke="#333" stroke-width="1.5"/><text x="1025.0" y="569.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#222">23</text>
 <text x="30" y="635" font-size="12" text-anchor="start" font-weight="bold" fill="#333">12V Wago: wires 1, 3, 15, 21 (4 wires: a 221-415)  ·  5V Wago: wires 5, 6, 16, 22 (4 wires: a 221-415)  ·  GND Wago: wires 2, 4, 7, 11, 13, 14, 19, 20 (8 wires: 2× 221-415 linked in a chain)</text>
-<text x="30" y="675" font-size="16" text-anchor="start" font-weight="bold" fill="#222">Wire checklist</text>
-<rect x="30" y="691" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="692" width="16" height="12" rx="2" fill="#d62728"/>
-<text x="76" y="703" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 1.  12V in + → 12V Wago (through an inline fuse if the supply port isn't fused)</text>
-<rect x="30" y="713" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="714" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="76" y="725" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 2.  12V in − → GND Wago</text>
-<rect x="30" y="735" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="736" width="16" height="12" rx="2" fill="#d62728"/>
-<text x="76" y="747" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 3.  Buck IN+ → 12V Wago</text>
-<rect x="30" y="757" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="758" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="76" y="769" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 4.  Buck IN− → GND Wago</text>
-<rect x="30" y="779" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="780" width="16" height="12" rx="2" fill="#f28e2b"/>
-<text x="76" y="791" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 5.  Buck OUT+ → 5V Wago</text>
-<rect x="30" y="801" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="802" width="16" height="12" rx="2" fill="#f28e2b"/>
-<text x="76" y="813" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 6.  ESP32 VIN or 5V → 5V Wago</text>
-<rect x="30" y="823" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="824" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="76" y="835" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 7.  ESP32 GND → GND Wago</text>
-<rect x="30" y="845" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="846" width="16" height="12" rx="2" fill="#d4a000"/>
-<text x="76" y="857" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 8.  ESP32 3V3 → sensor VIN (never 5V)</text>
-<rect x="30" y="867" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="868" width="16" height="12" rx="2" fill="#1f6fd1"/>
-<text x="76" y="879" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222"> 9.  ESP32 GPIO 21 → sensor SDA</text>
-<rect x="30" y="889" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="890" width="16" height="12" rx="2" fill="#2ca02c"/>
-<text x="76" y="901" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">10.  ESP32 GPIO 22 → sensor SCL</text>
-<rect x="30" y="911" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="912" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="76" y="923" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">11.  Sensor GND → GND Wago</text>
-<rect x="30" y="933" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="52" y="934" width="16" height="12" rx="2" fill="#8a3ffc"/>
-<text x="76" y="945" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">12.  ESP32 GPIO 25 → module 1 green PWM (CH1)</text>
-<rect x="630" y="691" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="692" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="676" y="703" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">13.  Module 1 green GND → GND Wago</text>
-<rect x="630" y="713" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="714" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="676" y="725" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">14.  Module 1 blue − → GND Wago</text>
-<rect x="630" y="735" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="736" width="16" height="12" rx="2" fill="#d62728"/>
-<text x="676" y="747" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">15.  Module 1 blue + → 12V Wago (always 12V, even for a USB strap)</text>
-<rect x="630" y="757" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="758" width="16" height="12" rx="2" fill="#f28e2b"/>
-<text x="676" y="769" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">16.  USB socket 1 VBUS (+) → 5V Wago</text>
-<rect x="630" y="779" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="780" width="16" height="12" rx="2" fill="#8c564b"/>
-<text x="676" y="791" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">17.  Module 1 blue LOAD → USB socket 1 GND (−)</text>
-<rect x="630" y="801" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="802" width="16" height="12" rx="2" fill="#8a3ffc"/>
-<text x="676" y="813" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">18.  ESP32 GPIO 26 → module 2 green PWM (CH2)</text>
-<rect x="630" y="823" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="824" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="676" y="835" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">19.  Module 2 green GND → GND Wago</text>
-<rect x="630" y="845" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="846" width="16" height="12" rx="2" fill="#1a1a1a"/>
-<text x="676" y="857" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">20.  Module 2 blue − → GND Wago</text>
-<rect x="630" y="867" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="868" width="16" height="12" rx="2" fill="#d62728"/>
-<text x="676" y="879" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">21.  Module 2 blue + → 12V Wago (always 12V, even for a USB strap)</text>
-<rect x="630" y="889" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="890" width="16" height="12" rx="2" fill="#f28e2b"/>
-<text x="676" y="901" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">22.  USB socket 2 VBUS (+) → 5V Wago</text>
-<rect x="630" y="911" width="14" height="14" fill="#fff" stroke="#333"/>
-<rect x="652" y="912" width="16" height="12" rx="2" fill="#8c564b"/>
-<text x="676" y="923" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">23.  Module 2 blue LOAD → USB socket 2 GND (−)</text>
-<text x="30" y="989" font-size="12" text-anchor="start" font-weight="normal" fill="#444">Check the buck's output reads 5.0–5.2V on its own before connecting the ESP32.</text>
-<text x="30" y="1009" font-size="12" text-anchor="start" font-weight="normal" fill="#444">Strap negatives go ONLY to their module's LOAD terminal, never to − or GND (that runs the strap flat out).</text>
-<text x="30" y="1029" font-size="12" text-anchor="start" font-weight="normal" fill="#444">Every module's + goes to 12V, even with USB straps: the module needs about 10V there to switch fully on.</text>
-<text x="30" y="1049" font-size="12" text-anchor="start" font-weight="normal" fill="#444">Never plug the ESP32 into USB while 12V is connected. ESP32 pins are drawn by function, not by where they sit on the board.</text>
-<text x="30" y="1069" font-size="12" text-anchor="start" font-weight="normal" fill="#444">Use 20 AWG (or thicker) for 12V, GND and strap wires; thinner wire is fine for the sensor and PWM.</text>
 </svg>
