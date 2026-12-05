@@ -32,7 +32,7 @@ dialog#zoom[open]{display:flex}dialog#zoom::backdrop{background:rgba(5,7,9,.8)}
 .zctl{display:flex;align-items:center;gap:6px}.zctl button,.zctl a{font:inherit;font-size:15px;min-width:40px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
 .zctl #zclose{font-size:20px}.zctl output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums;color:var(--text-2)}
 .zview{flex:1;overflow:auto;background:#fff;cursor:grab;touch-action:pan-x pan-y pinch-zoom}.zview.drag{cursor:grabbing}.zview img{display:block;max-width:none;margin:0 auto;user-select:none}
-.pguide{margin:22px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pguide summary{cursor:pointer;padding:14px 0;list-style-position:inside}.pguide .scroll{padding:0 0 14px}.pguide td:first-child{font-weight:600;white-space:nowrap}.pguide td:last-child{color:var(--text-2)}
+.dlg{max-width:980px;width:calc(100% - 32px);max-height:calc(100vh - 48px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 22px}.dlg::backdrop{background:rgba(0,0,0,.6)}.dlghead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 6px}.dlghead h3{margin:0;font-size:20px}.dlghead .ibtn{min-height:36px;padding:4px 14px}.pguide .scroll{padding:0 0 14px}.pguide td:first-child{font-weight:600;white-space:nowrap}.pguide td:last-child{color:var(--text-2)}
 .rulescard{margin:16px 0 22px;border-left:3px solid var(--accent);padding:2px 0 2px 16px}.side+.side{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.rulescard .rules{margin-top:6px}.sub{margin:26px 0 0}.stepcard{margin:22px 0 0}.stepcard h2{margin:0 0 4px}.sub h3{margin:0 0 8px}table.pins{width:100%;border-collapse:collapse;font-size:14.5px}table.pins td{padding:5px 0;border-top:1px solid var(--line)}table.pins td:last-child{text-align:right;font-weight:600;white-space:nowrap}
 .step{margin:56px 0 0;padding:30px 0 0;border-top:1px solid var(--line);border-bottom:0}#yours.step{margin-top:28px;border-top:0;padding:0}
 .stephead{display:flex;align-items:center;gap:12px;margin:0 0 14px}.stephead h2{margin:0}
@@ -87,7 +87,7 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .card+.card{margin-top:14px}
 .wiregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:0}.wiregrid .sheet{display:block;cursor:zoom-in}
 @media(max-width:820px){.wiregrid{grid-template-columns:minmax(0,1fr)}}
-.readout{margin:16px 0 2px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(98,195,230,.08);border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:14.5px}.readout p{margin:0}.readout p+p{margin-top:4px;color:var(--text-2)}#q-sum{color:var(--text);font-weight:600}
+.readout{margin:16px 0 2px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(98,195,230,.08);border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:14.5px}.readout p{margin:0}.readout p+p{margin-top:4px;color:var(--text-2)}#q-sum{margin:0 0 6px}.readouts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin:16px 0 2px}.readouts .readout{margin:0}.rk{font-size:12px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)!important;margin:0 0 6px!important}@media(max-width:760px){.readouts{grid-template-columns:minmax(0,1fr)}}
 #notlisted{max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 22px;font-size:15px;line-height:1.5}#notlisted::backdrop{background:rgba(0,0,0,.6)}#notlisted h3{margin:0 0 10px;font-size:20px}#notlisted p{margin:10px 0}.nl-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}#q-mnote p+p{margin-top:6px}
 .pfh{display:flex;align-items:center;gap:12px}.pfi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(98,195,230,.12);color:var(--accent)}.pfi svg{width:22px;height:22px}
 .rules{counter-reset:r;list-style:none;padding:0;margin:8px 0 0}.rules li{counter-increment:r;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line);font-size:15px}.rules li::before{content:counter(r);position:absolute;left:0;top:9px;width:30px;height:30px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent)}.rules li:first-child{border-top:0}.wiregrid h3{margin:0}
@@ -171,7 +171,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
      <label class="seg" id="q-u1w"><span class="label">Strap 2 is on</span><select id="q-u1"></select></label>
      <label class="seg"><span class="label">Box name (optional)</span><input id="q-name" maxlength="24" placeholder="e.g. adc-rc6" autocapitalize="none" spellcheck="false"></label>
     </div>
-  <div class="readout" aria-live="polite"><p id="q-sum"></p><div id="q-mnote"></div></div>
+  <div class="readouts" aria-live="polite"><div class="readout"><p class="rk">Strap settings</p><ul class="tips" id="q-sum"></ul><p class="small">The installer puts these on the box; change them any time on its page.</p></div><div class="readout"><p class="rk" id="q-mhead"></p><div id="q-mnote"></div></div></div>
   <div class="chk" id="chk">
    <p class="chkrow"><button type="button" class="ibtn quiet" id="chkbtn">Check my board</button><span class="small">Not sure which chip your board has, or whether it will work? Plug the bare board into this computer by USB (Chrome or Edge): the page reads its chip and sets it above, then helps you check its pins.</span></p>
    <div id="chkout" aria-live="polite" hidden></div>
@@ -193,18 +193,19 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   <p class="mut">Everything to buy for your build. Copy the list, or download it as a spreadsheet.</p>
   <div class="bom">
   <div class="bomhead"><h3>Bill of materials</h3>
-   <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button></span></div>
+   <span><button type="button" class="ibtn" id="bomcopy">Copy list</button><button type="button" class="ibtn quiet" id="bomcsv">Download CSV</button><button type="button" class="ibtn quiet" id="partsbtn">Help choosing parts</button></span></div>
   <div class="scroll"><table class="stack bomt"><thead><tr><th>Qty</th><th>Part</th><th>Look for</th></tr></thead><tbody id="bomrows"></tbody></table></div>
-  <p class="small mut" id="bommsg" aria-live="polite">Greyed rows are optional.</p>
+  <p class="small mut" id="bommsg" aria-live="polite"></p>
   <div class="powerbox">
    <div><div class="label">Power at full heat</div><div class="big" id="amps"></div></div>
    <div><div class="small" id="ampsnote"></div><p class="note" id="vnote"></p></div>
   </div>
   </div>
- <details class="pguide" id="parts">
-  <summary><b>Help choosing each part</b> <span class="small mut">what to buy, what also works, what to avoid</span></summary>
+ <dialog class="dlg pguide" id="parts" aria-labelledby="parts-h">
+  <div class="dlghead"><h3 id="parts-h">Help choosing each part</h3><button type="button" class="ibtn quiet" data-close>Close</button></div>
+  <p class="small mut" style="margin:0 0 8px">What to buy, what also works, and what to avoid.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Buy</th><th>Also works</th><th>Avoid</th></tr></thead><tbody>
-   <tr><td>ESP32 board</td><td>One from the list in <a href="#yours">Your build</a>, with the headers already soldered and 4 MB of flash or more.</td><td>A small board (C3 or S3 Super Mini) where space is tight. The C3 Super Mini's antenna is weak (about −80 dBm from the house on the test rig).</td><td>ESP32-S2, C6 and H2 boards, ESP8266 and Arduino boards: the firmware has no pins for them.</td></tr>
+   <tr><td>ESP32 board</td><td>A board with one of the chips in Your build (an original ESP32 DevKit is the best choice), headers already soldered, 4 MB of flash or more.</td><td>A small board (C3 or S3 Super Mini) where space is tight. The C3 Super Mini's antenna is weak (about −80 dBm from the house on the test rig).</td><td>Seeed XIAO boards, ESP32-H2, ESP32-CAM, ESP32-C2, C5 or P4, ESP8266 and Arduino boards (the "My board isn't listed" note in Your build says why).</td></tr>
    <tr><td>Humidity sensor</td><td>SHT31-D breakout, 3.3V I2C. Its built-in heater lets the box dry it after a soaking.</td><td>SHT30 or SHT35 boards (same chip family), or a BME280.</td><td>A BMP280: it looks like a BME280 but has no humidity sensor. Never clean a sensor with IPA. Salt-test it before fitting (step 5).</td></tr>
    <tr><td>MOSFET module</td><td>LR7843 optocoupled module, one per strap. Usually sold in fours.</td><td>Other optocoupled modules with a logic-level MOSFET (AOD4184 or D4184) that accept a 3.3V input.</td><td>IRF520 modules: they need about 10V to switch fully, so a 3.3V pin leaves them half on and hot.</td></tr>
    <tr><td>5V buck</td><td>Fixed-output "12V/24V to 5V 5A" module with screw terminals.</td><td>A Mini-360 set to 5.0V, only for a box with 12V straps (the ESP32 draws about 0.25A).</td><td>Connecting anything before checking it gives 5.0–5.2V.</td></tr>
@@ -212,7 +213,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
    <tr><td>12V supply</td><td>A fused power box port or battery that gives the current in step 4.</td><td>An unfused supply with a 5A inline fuse.</td><td>Thin power leads: use 20 AWG for power and straps.</td></tr>
    <tr><td>Enclosure</td><td>A 3D-printed box in PETG, or a small project box. Sensor outside it, in a hood open at the bottom.</td><td>Any box with room for the Wagos and a gland per strap lead.</td><td>PLA: it softens on a black tube in the sun.</td></tr>
   </tbody></table></div>
- </details>
+ </dialog>
  </section>
  <section class="step" id="install" aria-labelledby="insth">
   <div class="stephead"><span class="stepno">3</span><h2 id="insth">Firmware</h2></div>
@@ -384,9 +385,7 @@ function bomRows(){
  for(const [p,q] of Object.entries(wg).sort())rows.push([q,'Wago lever connector','Wago '+p+' ('+p.slice(-1)+'-way)','For the '+Object.keys(w.wagos).join(', ')+' groups: the wiring sheet shows which wire goes where']);
  if(!w)rows.push(['2–5','Wago lever connector','Wago 221-413 / 221-415','One group each for 12V and GND'+(usb?', and 5V':'')]);
  rows.push(['','Hook-up wire','20 AWG red and black; 22–26 AWG or Dupont jumpers','20 AWG for power and straps, thin wire for the sensor and PWM'],
-  [1,'Enclosure','3D-printed in PETG, or a small project box','Sensor outside the box, under a hood open at the bottom'],
-  [1,'Inline fuse','5A blade fuse and holder','Only if the 12V port isn\'t already fused (most power boxes are)',true],
-    [1,'Capacitor','470µF 25V electrolytic','Across 12V and GND, only if the ESP32 resets when straps switch',true]);
+  [1,'Enclosure','3D-printed in PETG, or a small project box','Sensor outside the box, under a hood open at the bottom']);
  return rows;
 }
 function partsList(){
@@ -407,9 +406,10 @@ function partsList(){
 function questions(){
  setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.b;
  const cm=CHIPS[st.b];
- $('q-mnote').innerHTML='<p>'+esc(cm[3])+'. Any '+esc(cm[1])+' with 4 MB of flash and the pins on the wiring sheet will do. Common ones:</p><ul class="tips">'+cm[4].map(([n,t])=>'<li><b>'+esc(n)+'</b>: '+esc(t)+'</li>').join('')+'</ul><p><a href="#" class="nl-open">My board isn\'t listed</a></p>';
+ $('q-mhead').textContent=cm[0].replace(' (recommended)','');
+ $('q-mnote').innerHTML='<p>'+esc(cm[3])+'. Any board with this chip works if it has 4 MB of flash and the pins on the wiring sheet. Boards known to fit:</p><ul class="tips">'+cm[4].map(([n,t])=>'<li><b>'+esc(n)+'</b>: '+esc(t)+'</li>').join('')+'</ul><p><a href="#" class="nl-open">My board isn\'t listed</a></p>';
  $('q-u1w').hidden=st.n!=='2';
- $('q-sum').textContent=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return 'Strap '+(i+1)+' "'+u[1]+'": max '+u[2]+'%, '+(u[3]?'trickle '+u[3]+'% above 50% RH':'no trickle')}).join(' · ');
+ $('q-sum').innerHTML=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return '<li><b>Strap '+(i+1)+', '+esc(u[1])+'</b>: up to '+u[2]+'%, '+(u[3]?'and a '+u[3]+'% trickle when the air is above 50% RH':'no trickle')+'</li>'}).join('');
  store.set('adc-qa',JSON.stringify(qa));
  if(typeof partsList==='function')partsList();
 }
@@ -436,6 +436,8 @@ $('nl-yes').innerHTML=Object.values(CHIPS).map(c=>'<li>'+esc(c[0].replace(' (rec
 $('nl-no').innerHTML=NOTSUP.map(([n,why])=>'<li><b>'+esc(n)+'</b>: '+esc(why)+'</li>').join('');
 document.addEventListener('click',e=>{if(e.target.closest('.nl-open')){e.preventDefault();$('notlisted').showModal();}});
 $('nl-close').addEventListener('click',()=>$('notlisted').close());
+$('partsbtn').addEventListener('click',()=>$('parts').showModal());
+$('parts').addEventListener('click',e=>{if(e.target===$('parts')||e.target.closest('[data-close]'))$('parts').close();});
 $('notlisted').addEventListener('click',e=>{if(e.target===$('notlisted'))$('notlisted').close();});
 $('nl-check').addEventListener('click',()=>{$('notlisted').close();$('chk').scrollIntoView({block:'center'});$('chkbtn').click();});
 $('q-m').addEventListener('change',e=>{st.b=e.target.value;render()});
