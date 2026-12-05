@@ -6,7 +6,7 @@ work without the internet), so change it here first and then copy it on.
 
 - **Dark** everywhere; the planner also has the light version when the computer is in light mode.
   The monitor's screens stay dark, with their red Night mode.
-- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (the blue its own phone page already uses), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`; its own app icon keeps the monitor green), and Solar Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). It's used for
+- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (the blue its own phone page already uses), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), and Solar Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). It's used for
   the tool's icon, its title, its main buttons and focus rings. Everything else is neutral.
 - **Guiding levels** (OK, warn, alert, RA, Dec) are the same on the web page, the morning report
   and the ESP32 display.
@@ -42,10 +42,10 @@ Automatic Dew Controller, a water drop in a circle:
 <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 8c3 4.2 5 7 5 9.6a5 5 0 0 1-10 0C11 15 13 12.2 16 8z" fill="currentColor"/></svg>
 ```
 
-Astro Session Downloader, a planet over a down arrow (from its app icon):
+Astro Session Downloader, a down arrow into a tray, with a star:
 
 ```html
-<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="17.8" cy="7.6" r="2" fill="currentColor"/><path d="M16 18v11M10 23.5l6 5.5 6-5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 4v15M10 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 2.2l1.06 2.74 2.74 1.06-2.74 1.06-1.06 2.74-1.06-2.74-2.74-1.06 2.74-1.06z" fill="currentColor"/></svg>
 ```
 
 Solar Finder & Tracker, the Sun in a finder's corner brackets:
