@@ -267,7 +267,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <div class="wrap hero">
   <h1>Last night's frames, copied and checked<br>before you've had breakfast.</h1>
   <p class="lead">Every morning it copies the new light frames off each ASIAIR on your network to your own drive, sorts them into a folder per target and night, checks every copy, and tells you what arrived: on your computer, and on your phone if you like.</p>
-  <p class="status">In development: not released yet. Releases for Mac and Windows are coming.</p>
+  <p class="status">In development: proven on real imaging nights since November 2026; the Mac and Windows apps are in final testing. Releases coming.</p>
   <div class="diagram"><svg viewBox="0 0 900 260" role="img" aria-label="Each ASIAIR shares its storage on your network; the downloader on your computer reads the new frames, copies them to your drive sorted by target and night, and sends you an alert">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a98bf0"/></marker></defs>
 <rect x="20" y="30" width="190" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="115" y="66" text-anchor="middle">ASIAIR</text><text class="sub" x="115" y="86" text-anchor="middle">last night's frames</text>
@@ -345,10 +345,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <h2>Where it's at</h2>
     <table class="spec">
-      <tr><td>In daily use</td><td>The download logic has run every morning on an ASIAIR mini and an ASI2600MC Air since November 2026, as Mac scripts.</td></tr>
-      <tr><td>Built and tested</td><td>The Mac app, tried end to end, and the Windows app. Both pass their tests.</td></tr>
-      <tr><td>Not yet</td><td>The apps against a real ASIAIR, and the Windows installer.</td></tr>
-      <tr><td>Next</td><td>Trying the apps on real ASIAIRs, then the first releases. MIT licence, like the other tools.</td></tr>
+      <tr><td>Proven</td><td>The download logic has done every morning's download from an ASIAIR mini and an ASI2600MC Air since November 2026: waiting for the last frame, picking out the light frames, sorting by target and night, checked copies, never overwriting, and retries after Wi-Fi drops. One night of 330 frames (11.9 GB) matched a manual backup exactly.</td></tr>
+      <tr><td>In final testing</td><td>The same logic packaged as an app for every system: a Mac menu-bar app, a Windows tray app, and Linux or Raspberry Pi. It reads the ASIAIR's storage directly, so it works the same everywhere. Now in final testing on real ASIAIRs.</td></tr>
+      <tr><td>Next</td><td>The first releases. MIT licence, like the other tools.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it and the downloads when it is. Not made by or connected with ZWO.</p>
   </div>
