@@ -111,6 +111,7 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .bom td:first-child{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.bom tr.opt td{color:var(--muted)}.bom tr.opt td:first-child{color:var(--muted);font-weight:400}
 .ibtn.quiet{background:none;border:1px solid var(--line);color:inherit}
 .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phonenext{border:2px solid var(--accent);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:16px}.phonenext p{margin:4px 0}
 .note{border-left:3px solid var(--warn);padding:2px 0 2px 12px;color:var(--text-2);font-size:15px;margin:10px 0 0}
 /* checklist */
 .check{columns:2 340px;column-gap:28px;margin:10px 0 0;padding:0;list-style:none}
@@ -233,14 +234,16 @@ main h1:first-of-type,.wrap>h1:first-child{margin-top:22px}
   <ol class="isteps" id="isteps">
    <li><b>Detect your board.</b> Pick its USB port when asked; Your build switches to the board it finds.<br>
     <button type="button" class="ibtn" id="detect">Connect and detect</button><span class="ires small" id="detres" aria-live="polite"></span></li>
-   <li><b>Install and join your WiFi.</b> Pick the same port. On a new board, choose to erase it. When asked, enter your home WiFi: the box joins it and shows its address.<br>
+   <li><b>Install the firmware.</b> Pick the same port. On a new board, choose to erase it.<br>
     <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install ADC firmware <span id="fwver"></span></button>
      <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
      <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button></li>
    <li><b>Put your answers on the box.</b> Close the install window first, then pick the same port. The box takes the strap names, power limits and box name from <a href="#yours">Your build</a> and restarts.<br>
     <button type="button" class="ibtn" id="apply">Send settings to the box</button><span class="ires small" id="applyres" aria-live="polite"></span></li>
-   <li><b>Open the box's page</b> at <code>http://&lt;box name&gt;.local</code>, using the name you gave it, or the IP address the install screen showed. Under <b>Network and passwords</b>, set an update password and your own hotspot password. Then wire it up with the sheet below.</li>
+   <li><b>Finish on your phone.</b> Join the WiFi named after the box (e.g. <b>adc-rc6</b>), password <code>adc-setup</code>: its setup page opens by itself. Pick your home WiFi, set your own passwords and check the straps. The box then joins your WiFi, at <code>http://&lt;box name&gt;.local</code>. Then wire it up with the sheet below.<br>
+    <span class="small mut">If the setup page doesn't open, go to <code>http://192.168.4.1</code> while joined to the box's WiFi.</span></li>
   </ol>
+  <div class="phonenext" id="phonenext" aria-live="polite" hidden></div>
   <p class="small mut" id="firmware"><b>Updating later:</b> unplug the 12V, connect the box by USB and run the installer again. Choose not to erase: its WiFi, passwords and settings are kept. One firmware suits every build, as the straps and their settings are saved on the box.</p>
   <p class="note" id="instno" hidden>Installing from the browser works in Chrome or Edge on a computer, with this guide opened from its own web address (not inside another page).</p>
   </div>
@@ -302,8 +305,9 @@ main h1:first-of-type,.wrap>h1:first-child{margin-top:22px}
 <section id="setup" class="step"><div class="wrap">
  <div class="stephead"><span class="stepno">6</span><h2 id="setuph">Setup and settings</h2></div>
   <p class="forline"><span class="fortag">Your build</span><b class="forwhat"></b><a href="#yours">Change</a></p>
-  <p class="mut">Join the box to your WiFi, then name it and set each strap from its own web page. The starting points for your straps are highlighted below.</p>
- <p>Open <code>http://&lt;box name&gt;.local</code> (e.g. <code>http://adc-rc6.local</code>), or its IP address. With no home WiFi set, or none found within 20 seconds of power-up, the box starts its own hotspot, named after the box (e.g. <b>adc-rc6</b>), password <b>adc-setup</b> until you change it: join it and open <code>http://192.168.4.1</code>. Under <b>Network and passwords</b>, set your WiFi, an update password and your own hotspot password. Under Settings, give the box a name, set <b>Channels in use</b>, name and enable each channel, and save. Restart after changing the network or the number of channels.</p>
+  <p class="mut">A new box sets itself up from your phone, then you fine-tune each strap from its own web page. The starting points for your straps are highlighted below.</p>
+ <p><b>First time:</b> a new box runs its own hotspot, named after the box (e.g. <b>adc-rc6</b>), password <b>adc-setup</b>. Join it on your phone and the setup page opens by itself (or go to <code>http://192.168.4.1</code>). It asks for the box name, your home WiFi, your own hotspot and update passwords, and what each strap is on, then restarts and joins your WiFi.</p>
+ <p><b>After that:</b> open <code>http://&lt;box name&gt;.local</code> (e.g. <code>http://adc-rc6.local</code>), or its IP address. Without your WiFi (none found within 20 seconds of power-up) the box starts its hotspot again, with your hotspot password: join it and open <code>http://192.168.4.1</code>. Under Settings, fine-tune each strap and save. <b>Run setup again</b>, under Network and passwords, brings the setup page back.</p>
  <div class="scroll"><table class="stack"><thead><tr><th>Strap on</th><th>Max power</th><th>Trickle</th><th>Why</th></tr></thead><tbody>
   <tr><td>Refractor objective</td><td>100%</td><td>10% above 50% RH</td><td>Keeps the lens a touch above air temperature all night</td></tr>
   <tr><td>RC or SCT secondary</td><td>100%</td><td>10% above 50% RH</td><td>Small, exposed, dews first</td></tr>
@@ -326,7 +330,7 @@ main h1:first-of-type,.wrap>h1:first-child{margin-top:22px}
   <tr><td>Strap only gently warm at 100%</td><td>Module + not on 12V, or a USB strap on a weak port. Over 0.1V across LOAD and − means the module isn't fully on.</td></tr>
   <tr><td>Strap hot even on Off</td><td>Strap negative on − or GND instead of LOAD.</td></tr>
   <tr><td>Module LED faintly lit when off</td><td>Normal on these modules.</td></tr>
-  <tr><td>Hotspot instead of home WiFi</td><td>WiFi details wrong (fix them on the hotspot page under Network and passwords), or out of range (likely on a C3). Power-cycle near the router.</td></tr>
+  <tr><td>Hotspot instead of home WiFi</td><td>Out of range (likely on a C3): power-cycle near the router. If the box couldn't join the WiFi from its setup page, the setup page comes back on its hotspot, so you can fix the details.</td></tr>
   <tr><td>Restarts when a strap switches</td><td>Add 470µF across the supply (neither test box needed it).</td></tr>
   <tr><td><code>.local</code> address won't open</td><td>Some routers and Android phones don't support it: use the IP address.</td></tr>
  </tbody></table></div>
@@ -340,7 +344,7 @@ main h1:first-of-type,.wrap>h1:first-child{margin-top:22px}
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <script>
 {
-const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8','GPIO 8','GPIO 22'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9','GPIO 9','GPIO 23'],['Sensor power','3V3','3V3','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4','GPIO 4','GPIO 18'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5','GPIO 5','GPIO 19'],['5V in from the buck','VIN','5V','5V','5V (VBUS on the S2 Mini)','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2','GPIO 1 / 2','GPIO 0 / 1']];
+const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8','GPIO 8'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9','GPIO 9'],['Sensor power','3V3','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4','GPIO 4'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5','GPIO 5'],['5V in from the buck','VIN','5V','5V','5V (VBUS on the S2 Mini)'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2','GPIO 1 / 2']];
 const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
 // The chips the firmware runs on: [dropdown name, parts-list name, look for, note, common boards: [name, tip]]
 // Any board with one of these chips, 4 MB of flash and the pins brought out works; the pins are by GPIO number.
@@ -353,11 +357,9 @@ const CHIPS={
   [['Espressif ESP32-S3-DevKitC-1','either USB-C port works'],['ESP32-S3 Super Mini, Waveshare ESP32-S3-Zero','small; the S3-Zero\'s 5V pad takes power in']]],
  s2:['ESP32-S2','ESP32-S2 board','"LOLIN S2 Mini" or "ESP32-S2-Saola-1", 4 MB, headers soldered','Not yet tried on hardware',
   [['LOLIN S2 Mini','small; its 5V pin is labelled VBUS'],['Espressif ESP32-S2-Saola-1','Espressif\'s own S2 board']]],
- c6:['ESP32-C6','ESP32-C6 board','"ESP32-C6-DevKitC-1", 4 MB, headers soldered','Not yet tried on hardware',
-  [['Espressif ESP32-C6-DevKitC-1','either USB-C port works']]],
 };
-const NOTSUP=[['Seeed XIAO boards','their 5V pin is the USB supply'],['ESP32-H2','no WiFi'],['ESP32-CAM','the camera uses the pins'],['ESP32-C2, C5 or P4','no firmware for these chips yet'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
-const BOARD={devkit:'original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
+const NOTSUP=[['Seeed XIAO boards','their 5V pin is the USB supply'],['ESP32-H2','no WiFi'],['ESP32-CAM','the camera uses the pins'],['ESP32-C6','dropped: no gain for a dew box, and its firmware is nearest the space limit'],['ESP32-C2, C5 or P4','no firmware for these chips yet'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
+const BOARD={devkit:'original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -470,14 +472,14 @@ $('bomcsv').addEventListener('click',()=>{
 
 render();
 
-// ---- install: detect the chip with esptool-js; ESP Web Tools does the flashing and WiFi (Improv)
-const CHIP={'ESP32':'devkit','ESP32-C3':'c3','ESP32-S3':'s3','ESP32-S2':'s2','ESP32-C6':'c6'};
+// ---- install: detect the chip with esptool-js; ESP Web Tools does the flashing (the box's own setup page asks for WiFi)
+const CHIP={'ESP32':'devkit','ESP32-C3':'c3','ESP32-S3':'s3','ESP32-S2':'s2'};
 const canSerial='serial' in navigator&&!(document.featurePolicy&&!document.featurePolicy.allowsFeature('serial'));
 if(!canSerial){$('isteps').hidden=true;$('instno').hidden=false;}
 fetch('firmware/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m)$('fwver').textContent=m.version}).catch(()=>{});
 // ---- reading the board over USB (Check my board, and Detect in step 3)
 const USBKIND={0x303A:'the chip\'s own USB',0x10C4:'a CP210x USB-serial chip',0x1A86:'a CH340 or CH9102 USB-serial chip',0x0403:'an FTDI USB-serial chip'};
-function noGo(chip){return chip==='ESP32-H2'?'it has no WiFi':chip==='ESP8266'?'it\'s an older chip the firmware doesn\'t run on':'there\'s no firmware for this chip yet';}
+function noGo(chip){return chip==='ESP32-H2'?'it has no WiFi':chip==='ESP32-C6'?'the C6 isn\'t supported (no gain for a dew box, and its firmware is nearest the space limit)':chip==='ESP8266'?'it\'s an older chip the firmware doesn\'t run on':'there\'s no firmware for this chip yet';}
 async function readBoard(port){
  const {ESPLoader,Transport}=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');
  const transport=new Transport(port,false);
@@ -494,7 +496,7 @@ async function readBoard(port){
  }finally{try{await transport.disconnect();}catch(e){}}
 }
 // pins to look for on a board of this family: [what, label, need: 'all' | 'two' (second strap) | 'opt']
-function pinNeeds(f){const c={devkit:1,c3:2,s3:3,s2:4,c6:5}[f];
+function pinNeeds(f){const c={devkit:1,c3:2,s3:3,s2:4}[f];
  return [['Sensor power','3V3','all'],['Ground','GND or G','all'],['5V in from the buck',PINS[5][c].replace(' (VBUS on the S2 Mini)',' or VBUS').replace('VIN','VIN or 5V'),'all'],
   ['Sensor SDA',PINS[0][c],'all'],['Sensor SCL',PINS[1][c],'all'],['Strap 1 switch',PINS[3][c],'all'],['Strap 2 switch',PINS[4][c],'two'],['Strap probes',PINS[6][c],'opt']];}
 let chk=null;   // the last board read: {info, fam}
@@ -585,6 +587,12 @@ $('apply').addEventListener('click',async()=>{
  let j=null;try{j=JSON.parse(ok);}catch(e){}
  out.className='ires small ok';
  out.textContent='Saved on '+(j&&j.name?j.name:'the box')+': '+[0,1].slice(0,+st.n).map(i=>USES[qa.u[i]][1]+' max '+USES[qa.u[i]][2]+'%').join(', ')+'. It restarts with these settings.';
+ // What to do next, in big type: a new box finishes setting up on a phone, on its own hotspot
+ const nx=$('phonenext'),nm=esc(j&&j.name?j.name:cleanName(qa.name));
+ nx.innerHTML=j&&j.setup===false?
+  '<p><b>Now on your phone:</b> join the WiFi <b>'+nm+'</b>, password <code>'+(j.apdefault===false?'your hotspot password':'adc-setup')+'</code>.</p><p>The setup page opens by itself (or go to <code>http://192.168.4.1</code>). Leave the box on its USB cable while you do this.</p>':
+  '<p><b>Done.</b> Open the box\'s page at <code>http://'+nm+'.local</code> once it has restarted.</p>';
+ nx.hidden=false;nx.scrollIntoView({block:'center',behavior:'smooth'});
 });
 
 // ---- sections: sticky menu (phones) or sidebar (wide screens), showing where you are

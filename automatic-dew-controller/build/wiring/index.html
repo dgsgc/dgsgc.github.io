@@ -192,16 +192,15 @@ main h1:first-of-type,.wrap>h1:first-child{margin-top:22px}
 <footer><div class="wrap">Automatic Dew Controller (ADC) · part of Astro imaging tools · Build at your own risk: these straps draw several amps, so use a fused supply and 20 AWG wire for power and strap leads.</div></footer>
 <script>
 {
-const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8','GPIO 8','GPIO 22'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9','GPIO 9','GPIO 23'],['Sensor power','3V3','3V3','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4','GPIO 4','GPIO 18'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5','GPIO 5','GPIO 19'],['5V in from the buck','VIN','5V','5V','5V (VBUS on the S2 Mini)','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2','GPIO 1 / 2','GPIO 0 / 1']];
+const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8','GPIO 8'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9','GPIO 9'],['Sensor power','3V3','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4','GPIO 4'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5','GPIO 5'],['5V in from the buck','VIN','5V','5V','5V (VBUS on the S2 Mini)'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2','GPIO 1 / 2']];
 const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
-const CHIPN={devkit:'Original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
+const CHIPN={devkit:'Original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2'};
 // how the pins may be labelled on common boards
 const LABELS={devkit:'NodeMCU-32S boards print them as P21 and so on, and some boards call the 5V pin VIN.',
  c3:'',
  s3:'',
- s2:'On a LOLIN S2 Mini the 5V pin is labelled VBUS.',
- c6:''};
-const BOARD={devkit:'original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
+ s2:'On a LOLIN S2 Mini the 5V pin is labelled VBUS.'};
+const BOARD={devkit:'original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2'};
 const USES={obj:'Objective',sec:'Secondary',pri:'Primary',guide:'Guide scope',lens:'Lens'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -232,7 +231,7 @@ function render(){
  if(!$('zimg').src.endsWith(key()+'.svg')){$('zimg').src=src;$('znew').href=src;}
  $('zimg').alt='Numbered wiring diagram: '+what();
  $('ztitle').textContent=what();document.querySelectorAll('.forwhat').forEach(e=>e.textContent=what());
- const c={devkit:1,c3:2,s3:3,s2:4,c6:5}[st.b];
+ const c={devkit:1,c3:2,s3:3,s2:4}[st.b];
  $('pinsfor').textContent=CHIPN[st.b];$('pinsnote').textContent='A number may be printed as 21, IO21, G21 or GPIO21. '+LABELS[st.b];
  $('pins').tBodies[0].innerHTML=PINS.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[c])+'</td></tr>').join('');
     checklist();
