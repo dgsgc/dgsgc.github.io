@@ -88,6 +88,13 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .wiregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:0}.wiregrid .sheet{display:block;cursor:zoom-in}
 @media(max-width:820px){.wiregrid{grid-template-columns:minmax(0,1fr)}}
 .readout{margin:16px 0 2px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(98,195,230,.08);border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:14.5px}.readout p{margin:0}.readout p+p{margin-top:4px;color:var(--text-2)}#q-sum{color:var(--text);font-weight:600}
+.chk{margin-top:14px}.chkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0}.chkrow .ibtn{margin:0}
+.verdict{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--line);border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:15px}.verdict b{display:block;font-size:16px;margin-bottom:2px}
+.v-ok{border-color:var(--ok);background:rgba(79,176,109,.10)}.v-warn{border-color:var(--warn);background:rgba(240,165,48,.10)}.v-bad{border-color:var(--alert);background:rgba(229,83,75,.10)}
+.chkq{margin:14px 0 4px;font-weight:600}.chkopts{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.chkopts label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-ctl);cursor:pointer;font-size:15px}
+.chkopts label:has(input:checked){border-color:var(--accent);background:rgba(98,195,230,.08)}.chkopts input{margin:3px 0 0;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.chkopts .small{display:block}
 .pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:0}.pfgrid .card{margin:0}.pfgrid h3{margin:0 0 6px}.pfgrid .steps{padding-left:1.3em;margin:10px 0 12px}
 @media(max-width:820px){.pfgrid{grid-template-columns:minmax(0,1fr)}}
 .bom{margin:0}.bomhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.bomhead h2{margin:0}
@@ -159,6 +166,10 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
      <label class="seg"><span class="label">Box name (optional)</span><input id="q-name" maxlength="24" placeholder="e.g. adc-rc6" autocapitalize="none" spellcheck="false"></label>
     </div>
   <div class="readout" aria-live="polite"><p id="q-sum"></p><p id="q-mnote"></p></div>
+  <div class="chk" id="chk">
+   <p class="chkrow"><button type="button" class="ibtn quiet" id="chkbtn">Check my board</button><span class="small">Not sure your board will work? Plug the bare board into this computer by USB (Chrome or Edge): the page reads its chip, then helps you check its pins.</span></p>
+   <div id="chkout" aria-live="polite" hidden></div>
+  </div>
   </div>
  </section>
  <section class="step" id="bom" aria-labelledby="bomh">
@@ -295,24 +306,36 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 <script>
 {
-const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9'],['Sensor power','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5'],['5V in from the buck','VIN','5V','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2']];
+const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8','GPIO 8','GPIO 22'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9','GPIO 9','GPIO 23'],['Sensor power','3V3','3V3','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4','GPIO 4','GPIO 18'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5','GPIO 5','GPIO 19'],['5V in from the buck','VIN','5V','5V','5V (VBUS on the S2 Mini)','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2','GPIO 1 / 2','GPIO 0 / 1']];
 const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
 // Boards the firmware runs on: the original ESP32 (pins for a DevKit) and the ESP32-C3 (pins for a Super Mini).
 // [family, name, look for, note]
 const BOARDS={
  devkit38:['devkit','ESP32 DevKit V1, 38-pin','"ESP32 DevKit V1" 38-pin, ESP32-WROOM-32, 4 MB, headers soldered','Good antenna, big labelled pins'],
  devkit30:['devkit','ESP32 DevKit V1, 30-pin','"ESP32 DevKit V1" 30-pin, ESP32-WROOM-32, 4 MB, headers soldered','Same GPIO numbers as the 38-pin; a few unused pins are left off'],
- devkitc:['devkit','Espressif ESP32-DevKitC','"ESP32-DevKitC" with an ESP32-WROOM-32 (or -32E) module, 4 MB','Espressif\'s own board, same GPIO numbers. Its 5V pin is VIN on the wiring sheet'],
+ devkitc:['devkit','Espressif ESP32-DevKitC','"ESP32-DevKitC" with an ESP32-WROOM-32, -32E or WROVER module, 4 MB','Espressif\'s own board, same GPIO numbers. Its 5V pin is VIN on the wiring sheet'],
+ devkitu:['devkit','ESP32 DevKit with an external antenna (WROOM-32U or -32UE)','"ESP32-DevKitC-32UE" or a DevKit with a WROOM-32U module, plus a 2.4 GHz antenna','The best WiFi range: the antenna sits outside the box. Same GPIO numbers as the DevKit'],
  nodemcu32s:['devkit','NodeMCU-32S','"NodeMCU-32S" (ESP32), 4 MB','Same GPIO numbers (pins may be labelled P21 and so on). Its 5V pin is VIN on the wiring sheet'],
+ devkitoth:['devkit','Another original-ESP32 board','Any board with an ESP32 (not S2, S3, C3 or C6) and 4 MB of flash','Check it has pins 21, 22, 25 and 26 (and 32/33 for probes), 3V3, GND and 5V or VIN: Check my board walks you through it'],
  c3sm:['c3','ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Small, but a weak antenna: keep the box near the router'],
  c3dev:['c3','ESP32-C3 full size (Espressif DevKitM-1 or DevKitC-02)','"ESP32-C3-DevKitM-1" or "ESP32-C3-DevKitC-02"','Better antenna than the Super Mini. Its RGB LED shares GPIO 8 (sensor SDA) and may flicker'],
- s3devkitc:['s3','Espressif ESP32-S3-DevKitC-1','"ESP32-S3-DevKitC-1", any flash size','Install and connect through the USB-C port marked USB, not UART'],
+ c3oth:['c3','Another ESP32-C3 board','Any ESP32-C3 board with 4 MB of flash','Check it has pins 0, 1, 8 and 9 (and 3/4 for probes), 3V3, GND and 5V: Check my board walks you through it'],
+ s3devkitc:['s3','Espressif ESP32-S3-DevKitC-1','"ESP32-S3-DevKitC-1", any flash size','Either USB-C port works; the one marked USB is the chip\'s own'],
  s3sm:['s3','ESP32-S3 Super Mini','"ESP32-S3 Super Mini", headers soldered','Small, one USB-C port'],
+ s3zero:['s3','Waveshare ESP32-S3-Zero','"Waveshare ESP32-S3-Zero", headers soldered','Tiny; its 5V pad takes power in. Its RGB LED (GPIO 21) isn\'t used'],
+ xiaos3:['s3','Seeed XIAO ESP32-S3','"Seeed Studio XIAO ESP32S3" (not the Sense)','Tiny. Its 5V pin is its USB supply, so fit a Schottky diode in the 5V lead (in the parts list). Pins are labelled D0-D10: GPIO 4, 5, 8, 9 are D3, D4, D9, D10 (probes GPIO 1, 2 are D0, D1)'],
+ s3oth:['s3','Another ESP32-S3 board','Any ESP32-S3 board','Check it has pins 4, 5, 8 and 9 (and 1/2 for probes), 3V3, GND and 5V: Check my board walks you through it'],
+ s2mini:['s2','LOLIN S2 Mini','"LOLIN S2 Mini" (Wemos), headers soldered','Small, one USB-C port. Its 5V pin is labelled VBUS'],
+ s2saola:['s2','Espressif ESP32-S2-Saola-1','"ESP32-S2-Saola-1"','Espressif\'s own S2 board'],
+ s2oth:['s2','Another ESP32-S2 board','Any ESP32-S2 board with 4 MB of flash','Check it has pins 4, 5, 8 and 9 (and 1/2 for probes), 3V3, GND and 5V: Check my board walks you through it'],
+ c6devkitc:['c6','Espressif ESP32-C6-DevKitC-1','"ESP32-C6-DevKitC-1"','Either USB-C port works. Its RGB LED (GPIO 8) isn\'t used'],
+ xiaoc6:['c6','Seeed XIAO ESP32-C6','"Seeed Studio XIAO ESP32C6"','Tiny. Its 5V pin is its USB supply, so fit a Schottky diode in the 5V lead (in the parts list). Pins are labelled D0-D10: GPIO 18, 19, 22, 23 are D10, D8, D4, D5 (probes GPIO 0, 1 are D0, D1)'],
+ c6oth:['c6','Another ESP32-C6 board','Any ESP32-C6 board with 4 MB of flash','Check it has pins 18, 19, 22 and 23 (and 0/1 for probes), 3V3, GND and 5V: Check my board walks you through it'],
 };
-const NOTSUP=[['ESP32-C3 XIAO (Seeed)','GPIO 0 and 1 are not on its pins'],['ESP32-S2, C6 or H2 boards','different chips: the firmware has no pins for them'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
-const DEFAULT_M={devkit:'devkit38',c3:'c3sm',s3:'s3devkitc'};
-const BOARD={devkit:'original ESP32 (DevKit pins)',c3:'ESP32-C3',s3:'ESP32-S3'};
-const FAMS=[['devkit','Original ESP32'],['c3','ESP32-C3'],['s3','ESP32-S3']];
+const NOTSUP=[['Seeed XIAO ESP32-C3','GPIO 0 and 1 are not on its pins'],['ESP32-H2 boards','no WiFi'],['ESP32-CAM','the camera uses the pins'],['ESP32-C2, C5 or P4 boards','no firmware for these chips yet'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
+const DEFAULT_M={devkit:'devkit38',c3:'c3sm',s3:'s3devkitc',s2:'s2mini',c6:'c6devkitc'};
+const BOARD={devkit:'original ESP32 (DevKit pins)',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
+const FAMS=[['devkit','Original ESP32'],['c3','ESP32-C3'],['s3','ESP32-S3'],['s2','ESP32-S2'],['c6','ESP32-C6']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -349,6 +372,7 @@ function bomRows(){
  rows.push(['','Hook-up wire','20 AWG red and black; 22–26 AWG or Dupont jumpers','20 AWG for power and straps, thin wire for the sensor and PWM'],
   [1,'Enclosure','3D-printed in PETG, or a small project box','Sensor outside the box, under a hood open at the bottom'],
   [1,'Inline fuse','5A blade fuse and holder','Only if the 12V port isn\'t already fused (most power boxes are)',true],
+  ...(BOARDS[st.m][1].includes('XIAO')?[[1,'Schottky diode','1N5817 (or 1N5819)','In the 5V lead from the buck to the XIAO\'s 5V pin, stripe towards the XIAO: its 5V pin is its USB supply']]:[]),
   [1,'Capacitor','470µF 25V electrolytic','Across 12V and GND, only if the ESP32 resets when straps switch',true]);
  return rows;
 }
@@ -410,33 +434,97 @@ $('bomcsv').addEventListener('click',()=>{
 render();
 
 // ---- install: detect the chip with esptool-js; ESP Web Tools does the flashing and WiFi (Improv)
-const CHIP={'ESP32':'devkit','ESP32-C3':'c3','ESP32-S3':'s3'};
+const CHIP={'ESP32':'devkit','ESP32-C3':'c3','ESP32-S3':'s3','ESP32-S2':'s2','ESP32-C6':'c6'};
 const canSerial='serial' in navigator&&!(document.featurePolicy&&!document.featurePolicy.allowsFeature('serial'));
 if(!canSerial){$('isteps').hidden=true;$('instno').hidden=false;}
 fetch('firmware/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(m)$('fwver').textContent=m.version}).catch(()=>{});
+// ---- reading the board over USB (Check my board, and Detect in step 3)
+const USBKIND={0x303A:'the chip\'s own USB',0x10C4:'a CP210x USB-serial chip',0x1A86:'a CH340 or CH9102 USB-serial chip',0x0403:'an FTDI USB-serial chip'};
+function noGo(chip){return chip==='ESP32-H2'?'it has no WiFi':chip==='ESP8266'?'it\'s an older chip the firmware doesn\'t run on':'there\'s no firmware for this chip yet';}
+async function readBoard(port){
+ const {ESPLoader,Transport}=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');
+ const transport=new Transport(port,false);
+ try{
+  const loader=new ESPLoader({transport,baudrate:115200,terminal:{clean(){},writeLine(){},write(){}}});
+  const desc=await loader.main();
+  const chip=loader.chip.CHIP_NAME;
+  let flash='',feats=[];
+  try{flash=await loader.detectFlashSize()||'';}catch(e){}
+  try{feats=await loader.chip.getChipFeatures(loader)||[];}catch(e){}
+  try{await loader.after('hard_reset');}catch(e){}
+  const i=port.getInfo?port.getInfo():{};
+  return {chip,desc,flash,mb:parseInt(flash,10)||0,feats,vid:i.usbVendorId,pid:i.usbProductId};
+ }finally{try{await transport.disconnect();}catch(e){}}
+}
+// pins to look for on a board of this family: [what, label, need: 'all' | 'two' (second strap) | 'opt']
+function pinNeeds(f){const c={devkit:1,c3:2,s3:3,s2:4,c6:5}[f];
+ return [['Sensor power','3V3','all'],['Ground','GND or G','all'],['5V in from the buck',PINS[5][c].replace(' (VBUS on the S2 Mini)',' or VBUS').replace('VIN','VIN or 5V'),'all'],
+  ['Sensor SDA',PINS[0][c],'all'],['Sensor SCL',PINS[1][c],'all'],['Strap 1 switch',PINS[3][c],'all'],['Strap 2 switch',PINS[4][c],'two'],['Strap probes',PINS[6][c],'opt']];}
+let chk=null;   // the last board read: {info, fam}
+function chkRender(){
+ const o=$('chkout');o.hidden=false;
+ if(!chk){return;}
+ const {info,fam}=chk,usb=USBKIND[info.vid]||'';
+ const found='Found '+info.desc+(info.flash?', '+info.flash+' flash':'')+(usb?', connected through '+usb:'')+'.';
+ if(!fam){o.innerHTML='<div class="verdict v-bad"><b>Won\'t work</b>'+esc(found)+' The ADC firmware can\'t run on it: '+esc(noGo(info.chip))+'. Pick a board from the list above instead.</div>';return;}
+ if(info.mb&&info.mb<4){o.innerHTML='<div class="verdict v-bad"><b>Won\'t work</b>'+esc(found)+' The firmware needs 4 MB of flash and this board has '+esc(info.flash)+'.</div>';return;}
+ const ms=Object.entries(BOARDS).filter(([,b])=>b[0]===fam);
+ let h='<div class="verdict v-ok"><b>The chip will work</b>'+esc(found)+' It takes the '+esc(BOARD[fam])+' firmware.</div>'+
+  '<p class="chkq">Which board is it?</p><div class="chkopts">'+ms.map(([k,b])=>'<label><input type="radio" name="chkm" value="'+k+'"'+(st.m===k?' checked':'')+'><span>'+esc(b[1])+'<span class="small">'+esc(b[2])+'</span></span></label>').join('')+'</div>';
+ const bm=BOARDS[st.m];
+ if(bm[0]===fam){
+  if(st.m.endsWith('oth')){
+   const ticks=chk.ticks||(chk.ticks={});
+   const needs=pinNeeds(fam);
+   h+='<p class="chkq">Find these pins on your board</p><p class="small" style="margin:0 0 6px">A number may be printed as 21, IO21, G21, D21 or GPIO21. Tick each one you can find.</p><div class="chkopts">'+
+    needs.map(([w,l,n],i)=>(n==='two'&&st.n!=='2')?'':'<label><input type="checkbox" data-i="'+i+'"'+(ticks[i]?' checked':'')+'><span>'+esc(l)+'<span class="small">'+esc(w)+(n==='opt'?' (optional)':'')+'</span></span></label>').join('')+'</div>';
+   const miss=needs.filter(([,, n],i)=>n==='all'&&!ticks[i]).map(([w,l])=>w+' ('+l+')');
+   const two=st.n==='2'&&!ticks[needs.findIndex(x=>x[2]==='two')];
+   const noProbe=!ticks[needs.findIndex(x=>x[2]==='opt')];
+   if(miss.length)h+='<div class="verdict v-bad"><b>'+(Object.keys(ticks).some(k=>ticks[k])?'Won\'t work yet':'Tick the pins you can find')+'</b>Still missing: '+esc(miss.join(', '))+'. If your board doesn\'t have '+(miss.length>1?'them':'it')+', it won\'t work: pick a board from the list.</div>';
+   else if(two)h+='<div class="verdict v-warn"><b>Will work for one strap</b>It has no '+esc(needs[6][1])+' for strap 2. Set Straps to 1 above, or use another board for two.</div>';
+   else h+='<div class="verdict v-ok"><b>Will work</b>Every pin it needs is there'+(noProbe?' (no strap probes, which are optional)':'')+'. The wiring sheet shows them by GPIO number.</div>';
+  }else h+='<div class="verdict v-ok"><b>Will work</b>'+esc(bm[3])+'.</div>';
+ }
+ o.innerHTML=h;
+ o.querySelectorAll('input[name=chkm]').forEach(r=>r.onchange=()=>{st.m=r.value;st.b=fam;render();chkRender();});
+ o.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{chk.ticks[c.dataset.i]=c.checked;chkRender();});
+}
+function guessBoard(fam,vid){const nat=vid===0x303A;
+ if(BOARDS[st.m][0]===fam)return st.m;
+ return fam==='c3'?(nat?'c3sm':'c3dev'):fam==='s2'?(nat?'s2mini':'s2saola'):DEFAULT_M[fam];}
+$('chkbtn').addEventListener('click',async()=>{
+ const o=$('chkout');o.hidden=false;
+ if(!canSerial){o.innerHTML='<div class="verdict v-warn"><b>Can\'t reach USB here</b>Checking a board needs Chrome or Edge on a computer, with this page opened from its own web address.</div>';return;}
+ let port;try{port=await navigator.serial.requestPort();}catch(e){o.innerHTML='<p class="small">No port chosen.</p>';return;}
+ o.innerHTML='<p class="small">Talking to the board…</p>';
+ try{
+  const info=await readBoard(port),fam=CHIP[info.chip];
+  chk={info,fam};
+  if(fam&&!(info.mb&&info.mb<4)){st.m=guessBoard(fam,info.vid);st.b=fam;render();}
+  chkRender();
+ }catch(e){
+  try{await port.close();}catch(_){}
+  o.innerHTML='<div class="verdict v-warn"><b>The board didn\'t answer</b>'+esc(String(e&&e.message||e))+'. Hold BOOT, tap RESET (EN or RST), let go of BOOT, then try again. Close the Arduino IDE\'s Serial Monitor if it\'s open.</div>';
+ }
+});
 $('detect').addEventListener('click',async()=>{
  const out=$('detres');out.className='ires small';
  let port;
  try{port=await navigator.serial.requestPort();}catch(e){out.textContent='No port chosen.';return;}
  out.textContent='Talking to the board…';
- let transport;
  try{
-  const {ESPLoader,Transport}=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');
-  transport=new Transport(port,false);
-  const loader=new ESPLoader({transport,baudrate:115200,terminal:{clean(){},writeLine(){},write(){}}});
-  const desc=await loader.main();
-  const chip=loader.chip.CHIP_NAME;
-  let flash='';try{flash=await loader.detectFlashSize()||'';}catch(e){}
-  try{await loader.after('hard_reset');}catch(e){}
-  await transport.disconnect();
-  const b=CHIP[chip],mb=parseInt(flash,10);
-  if(!b){out.textContent='Found '+desc+'. This firmware runs on the original ESP32, the ESP32-C3 and the ESP32-S3 only, so it can\'t be installed on this board.';return;}
-  if(BOARDS[st.m][0]!==b)st.m=DEFAULT_M[b];
-  st.b=b;render();
+  const info=await readBoard(port),b=CHIP[info.chip];
+  const found='Found '+info.desc+(info.flash?', '+info.flash+' flash':'');
+  if(!b){out.textContent=found+'. The ADC firmware can\'t be installed on it: '+noGo(info.chip)+'.';return;}
+  if(info.mb&&info.mb<4){out.textContent=found+'. The firmware needs 4 MB of flash, so it can\'t be installed on this board.';return;}
+  const kept=BOARDS[st.m][0]===b;
+  st.m=guessBoard(b,info.vid);st.b=b;render();
+  chk={info,fam:b};if(!$('chkout').hidden)chkRender();
   out.className='ires small ok';
-  out.textContent='Found '+desc+(flash?', '+flash+' flash':'')+': the '+BOARD[b]+' firmware'+(st.m===DEFAULT_M[b]?'':' ('+BOARDS[st.m][1]+' kept as your board)')+'. Your build, the parts and the wiring sheet now use it.'+(mb&&mb<4?' This board has under 4 MB of flash, too little for updates over WiFi.':'');
+  out.textContent=found+': the '+BOARD[b]+' firmware'+(kept?' ('+BOARDS[st.m][1]+' kept as your board)':', and '+BOARDS[st.m][1]+' picked as your board (change it in Your build if that\'s wrong)')+'. Your build, the parts and the wiring sheet now use it.';
  }catch(e){
-  try{if(transport)await transport.disconnect();else await port.close();}catch(_){}
+  try{await port.close();}catch(_){}
   out.textContent='The board didn\'t answer ('+(e&&e.message||e)+'). Hold BOOT, tap RESET (EN or RST), let go of BOOT, then try again. Close the Arduino IDE\'s Serial Monitor if it\'s open.';
  }
 });
