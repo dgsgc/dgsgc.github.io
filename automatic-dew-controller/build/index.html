@@ -317,7 +317,7 @@ main h1:first-of-type,.wrap>h1:first-child{margin-top:22px}
  </tbody></table></div>
  <p class="small">Defaults for every channel: off at 7 °C spread, full at 2 °C, 50% fallback if the sensor fails. Still dewing? Start earlier (off at 9 °C) or raise the trickle. Stars softening? Lower that channel's max.</p>
  <h3>NINA and ASCOM</h3>
- <p class="mut">Firmware 2.7.0 and later speak ASCOM Alpaca: NINA finds the box on the network with no driver. Under <b>Switch</b>, each channel's power (0–100%) and auto; under <b>Weather</b>, temperature, humidity and dew point. Not saved: a restart returns to auto. The ASIAIR doesn't use ASCOM.</p>
+ <p class="mut">The box speaks ASCOM Alpaca: NINA finds the box on the network with no driver. Under <b>Switch</b>, each channel's power (0–100%) and auto; under <b>Weather</b>, temperature, humidity and dew point. Not saved: a restart returns to auto. The ASIAIR doesn't use ASCOM.</p>
  <h3>Mounting</h3>
  <p class="mut">Sensor outside the box, away from the straps and the ESP32's warmth, under a hood open at the bottom. Near the ESP32 it reads 2–5 °C high: the dew point stays right, but set <b>Air temp correction</b> (minus, towards the safe side) against a shaded thermometer outdoors. Box on the tube or top rail near the straps. Holes on the side facing down while imaging. Print in PETG, not PLA. Conformal-coat the boards if you can.</p>
 </div></section>
@@ -583,7 +583,7 @@ $('apply').addEventListener('click',async()=>{
  try{await reader.cancel();}catch(e){}
  await reading;
  try{reader.releaseLock();writer.releaseLock();await port.close();}catch(e){}
- if(!ok){out.textContent='The box didn\'t answer. Check it has firmware 2.9.0 or later (step 3), tap its reset button, and try again.';return;}
+ if(!ok){out.textContent='The box didn\'t answer. Check the firmware is installed (step 2), tap its reset button, and try again.';return;}
  let j=null;try{j=JSON.parse(ok);}catch(e){}
  out.className='ires small ok';
  out.textContent='Saved on '+(j&&j.name?j.name:'the box')+': '+[0,1].slice(0,+st.n).map(i=>USES[qa.u[i]][1]+' max '+USES[qa.u[i]][2]+'%').join(', ')+'. It restarts with these settings.';
