@@ -272,7 +272,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a98bf0"/></marker></defs>
 <rect x="20" y="30" width="190" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="115" y="66" text-anchor="middle">ASIAIR</text><text class="sub" x="115" y="86" text-anchor="middle">last night's frames</text>
 <rect x="20" y="150" width="190" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="115" y="186" text-anchor="middle">ASIAIR</text><text class="sub" x="115" y="206" text-anchor="middle">another rig</text>
-<rect x="350" y="80" width="200" height="100" rx="14" fill="#171b21" stroke="#a98bf0" stroke-width="1.6"/><text x="450" y="118" text-anchor="middle">Your computer</text><text class="sub" x="450" y="138" text-anchor="middle">the downloader, at 08:00</text><text class="sub" x="450" y="158" text-anchor="middle">Mac, Windows, Linux, Pi</text>
+<rect x="350" y="80" width="200" height="100" rx="14" fill="#171b21" stroke="#a98bf0" stroke-width="1.6"/><text x="450" y="118" text-anchor="middle">Your computer</text><text class="sub" x="450" y="138" text-anchor="middle">the downloader, each morning</text><text class="sub" x="450" y="158" text-anchor="middle">Mac, Windows, Linux, Pi</text>
 <rect x="690" y="30" width="190" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="785" y="66" text-anchor="middle">Your drive</text><text class="sub" x="785" y="86" text-anchor="middle">per target and night</text>
 <rect x="690" y="150" width="190" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="785" y="186" text-anchor="middle">Alert</text><text class="sub" x="785" y="206" text-anchor="middle">desktop, ntfy or Discord</text>
 <path d="M210 70L348 112" stroke="#a98bf0" stroke-width="2" fill="none" marker-end="url(#ah)"/><path d="M210 190L348 148" stroke="#a98bf0" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="268" y="134" text-anchor="middle">read only</text>
@@ -290,6 +290,8 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <div class="point"><h3>Every copy checked</h3><p>Each frame is checked by SHA-256 after copying, and read back from your drive before it's put in place. A Wi-Fi blip gets a retry, not a broken file.</p></div>
       <div class="point"><h3>Waits for the last frame</h3><p>It starts once the frames have stopped changing, so a frame the ASIAIR is still saving is never copied half-finished.</p></div>
       <div class="point"><h3>Tidy folders</h3><p>A folder per target and night, with frames taken after midnight kept with the evening they belong to. Or choose your own layout, down to mosaic panel and filter.</p></div>
+      <div class="point"><h3>Starts when imaging ends</h3><p>Rather than waiting for 08:00, it can start as soon as every rig's plan has ended and its frames have gone quiet: it listens to each ASIAIR and never sends it anything. Or give it your location and it starts at dawn. New, not yet tried on a real ASIAIR.</p></div>
+      <div class="point"><h3>Flats too, if you like</h3><p>Light frames by default. Turn on flats and dark flats and it copies those as well, checked the same way. New, not yet tried on a real ASIAIR.</p></div>
       <div class="point"><h3>Nights off are normal</h3><p>Rigs switched off give a calm "nothing to download", not an error. If the computer is asleep at 08:00, it catches up when it wakes.</p></div>
       <div class="point"><h3>Tells you what arrived</h3><p>One alert each morning, with a count per rig and target: on your computer, and on your phone through the free ntfy app, or Discord.</p></div>
     </div>
@@ -331,7 +333,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <ol class="steps">
       <li><h3>Where the frames go</h3><p>Pick your download folder. On an external drive, it waits until the drive is plugged in.</p></li>
       <li><h3>Your ASIAIRs</h3><p>Add each one with a short telescope name for the folders. <b>Find shares</b> finds the storage holding your images.</p></li>
-      <li><h3>When and how to tell you</h3><p>08:00 by default. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p></li>
+      <li><h3>When and how to tell you</h3><p>08:00 by default, or as soon as imaging ends. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p></li>
       <li><h3>Check, then download</h3><p><b>Check</b> shows where every frame will go before anything is copied. Then <b>Download now</b> for the first run.</p></li>
     </ol>
     <div class="install" style="margin-top:34px">
@@ -349,6 +351,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <table class="spec">
       <tr><td>Proven</td><td>The download logic has done every morning's download from an ASIAIR mini and an ASI2600MC Air since November 2026: waiting for the last frame, picking out the light frames, sorting by target and night, checked copies, never overwriting, and retries after Wi-Fi drops. One night of 330 frames (11.9 GB) matched a manual backup exactly.</td></tr>
       <tr><td>In final testing</td><td>The same logic packaged as an app for every system: a Mac menu-bar app, a Windows tray app, and Linux or Raspberry Pi. It reads the ASIAIR's storage directly, so it works the same everywhere. Now in final testing on real ASIAIRs.</td></tr>
+      <tr><td>New, not yet tried</td><td>Copying flats and dark flats, and starting as soon as imaging ends (or at dawn) instead of at 08:00. Both are built, but not yet tried on a real ASIAIR.</td></tr>
       <tr><td>Next</td><td>The first releases. MIT licence, like the other tools.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it and the downloads when it is. Not made by or connected with ZWO.</p>
