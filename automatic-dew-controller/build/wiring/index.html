@@ -153,7 +153,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
  <div class="qs wtop">
   <div class="seg"><span class="label">Straps</span><div class="opts" id="q-n"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
   <div class="seg"><span class="label">Strap power</span><div class="opts" id="q-s"><button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-  <label class="seg"><span class="label">ESP32 board</span><select id="q-m"></select></label>
+  <label class="seg"><span class="label">ESP32 chip</span><select id="q-m"></select></label>
  </div>
  
 </div>
@@ -185,7 +185,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
   </section>
   <section>
    <h2>Pins <span class="small" id="pinsfor"></span></h2>
-   <p class="small">The diagram draws pins by job, not by where they sit on the board.</p>
+   <p class="small">The diagram draws pins by job, not by where they sit on the board. <span id="pinsnote"></span></p>
    <div class="scroll"><table class="pins" id="pins"><tbody></tbody></table></div>
   </section>
   <section>
@@ -207,42 +207,25 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 {
 const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8','GPIO 8','GPIO 22'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9','GPIO 9','GPIO 23'],['Sensor power','3V3','3V3','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4','GPIO 4','GPIO 18'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5','GPIO 5','GPIO 19'],['5V in from the buck','VIN','5V','5V','5V (VBUS on the S2 Mini)','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2','GPIO 1 / 2','GPIO 0 / 1']];
 const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
-const BOARDS={
- devkit38:['devkit','ESP32 DevKit V1, 38-pin','"ESP32 DevKit V1" 38-pin, ESP32-WROOM-32, 4 MB, headers soldered','Good antenna, big labelled pins'],
- devkit30:['devkit','ESP32 DevKit V1, 30-pin','"ESP32 DevKit V1" 30-pin, ESP32-WROOM-32, 4 MB, headers soldered','Same GPIO numbers as the 38-pin; a few unused pins are left off'],
- devkitc:['devkit','Espressif ESP32-DevKitC','"ESP32-DevKitC" with an ESP32-WROOM-32, -32E or WROVER module, 4 MB','Espressif\'s own board, same GPIO numbers. Its 5V pin is VIN on the wiring sheet'],
- devkitu:['devkit','ESP32 DevKit with an external antenna (WROOM-32U or -32UE)','"ESP32-DevKitC-32UE" or a DevKit with a WROOM-32U module, plus a 2.4 GHz antenna','The best WiFi range: the antenna sits outside the box. Same GPIO numbers as the DevKit'],
- nodemcu32s:['devkit','NodeMCU-32S','"NodeMCU-32S" (ESP32), 4 MB','Same GPIO numbers (pins may be labelled P21 and so on). Its 5V pin is VIN on the wiring sheet'],
- devkitoth:['devkit','Another original-ESP32 board','Any board with an ESP32 (not S2, S3, C3 or C6) and 4 MB of flash','Check it has pins 21, 22, 25 and 26 (and 32/33 for probes), 3V3, GND and 5V or VIN: Check my board walks you through it'],
- c3sm:['c3','ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Small, but a weak antenna: keep the box near the router'],
- c3dev:['c3','ESP32-C3 full size (Espressif DevKitM-1 or DevKitC-02)','"ESP32-C3-DevKitM-1" or "ESP32-C3-DevKitC-02"','Better antenna than the Super Mini. Its RGB LED shares GPIO 8 (sensor SDA) and may flicker'],
- c3oth:['c3','Another ESP32-C3 board','Any ESP32-C3 board with 4 MB of flash','Check it has pins 0, 1, 8 and 9 (and 3/4 for probes), 3V3, GND and 5V: Check my board walks you through it'],
- s3devkitc:['s3','Espressif ESP32-S3-DevKitC-1','"ESP32-S3-DevKitC-1", any flash size','Either USB-C port works; the one marked USB is the chip\'s own'],
- s3sm:['s3','ESP32-S3 Super Mini','"ESP32-S3 Super Mini", headers soldered','Small, one USB-C port'],
- s3zero:['s3','Waveshare ESP32-S3-Zero','"Waveshare ESP32-S3-Zero", headers soldered','Tiny; its 5V pad takes power in. Its RGB LED (GPIO 21) isn\'t used'],
- xiaos3:['s3','Seeed XIAO ESP32-S3','"Seeed Studio XIAO ESP32S3" (not the Sense)','Tiny. Its 5V pin is its USB supply, so fit a Schottky diode in the 5V lead (in the parts list). Pins are labelled D0-D10: GPIO 4, 5, 8, 9 are D3, D4, D9, D10 (probes GPIO 1, 2 are D0, D1)'],
- s3oth:['s3','Another ESP32-S3 board','Any ESP32-S3 board','Check it has pins 4, 5, 8 and 9 (and 1/2 for probes), 3V3, GND and 5V: Check my board walks you through it'],
- s2mini:['s2','LOLIN S2 Mini','"LOLIN S2 Mini" (Wemos), headers soldered','Small, one USB-C port. Its 5V pin is labelled VBUS'],
- s2saola:['s2','Espressif ESP32-S2-Saola-1','"ESP32-S2-Saola-1"','Espressif\'s own S2 board'],
- s2oth:['s2','Another ESP32-S2 board','Any ESP32-S2 board with 4 MB of flash','Check it has pins 4, 5, 8 and 9 (and 1/2 for probes), 3V3, GND and 5V: Check my board walks you through it'],
- c6devkitc:['c6','Espressif ESP32-C6-DevKitC-1','"ESP32-C6-DevKitC-1"','Either USB-C port works. Its RGB LED (GPIO 8) isn\'t used'],
- xiaoc6:['c6','Seeed XIAO ESP32-C6','"Seeed Studio XIAO ESP32C6"','Tiny. Its 5V pin is its USB supply, so fit a Schottky diode in the 5V lead (in the parts list). Pins are labelled D0-D10: GPIO 18, 19, 22, 23 are D10, D8, D4, D5 (probes GPIO 0, 1 are D0, D1)'],
- c6oth:['c6','Another ESP32-C6 board','Any ESP32-C6 board with 4 MB of flash','Check it has pins 18, 19, 22 and 23 (and 0/1 for probes), 3V3, GND and 5V: Check my board walks you through it'],
-};
-const DEFAULT_M={devkit:'devkit38',c3:'c3sm',s3:'s3devkitc',s2:'s2mini',c6:'c6devkitc'};
-const BOARD={devkit:'original ESP32 (DevKit pins)',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
-const FAMS=[['devkit','Original ESP32'],['c3','ESP32-C3'],['s3','ESP32-S3'],['s2','ESP32-S2'],['c6','ESP32-C6']];
+const CHIPN={devkit:'Original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
+// how the pins may be labelled on common boards
+const LABELS={devkit:'NodeMCU-32S boards print them as P21 and so on, and some boards call the 5V pin VIN.',
+ c3:'Not the Seeed XIAO ESP32-C3: GPIO 0 and 1 aren\'t on its pins.',
+ s3:'On a Seeed XIAO ESP32-S3, GPIO 4, 5, 8, 9 are D3, D4, D9, D10 and probes GPIO 1, 2 are D0, D1.',
+ s2:'On a LOLIN S2 Mini the 5V pin is labelled VBUS.',
+ c6:'On a Seeed XIAO ESP32-C6, GPIO 18, 19, 22, 23 are D10, D8, D4, D5 and probes GPIO 0, 1 are D0, D1.'};
+const BOARD={devkit:'original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
 const USES={obj:'Objective',sec:'Secondary',pri:'Primary',guide:'Guide scope',lens:'Lens'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let wiring=null,u=['obj','pri'];
 try{const q=JSON.parse(store.get('adc-qa')||'null');if(q&&Array.isArray(q.u))u=[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'];}catch(e){}
-let st={n:'2',s:'12v',b:'devkit',m:'devkit38'};
-try{const s=JSON.parse(store.get('adc-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
+let st={n:'2',s:'12v',b:'devkit'};
+try{const s=JSON.parse(store.get('adc-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={n:s.n,s:s.s,b:CHIPN[s.b]?s.b:'devkit'};}}catch(e){}
 const key=()=>'wiring-'+st.b+'-'+st.n+'ch-'+st.s;
 const setSeg=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
-const what=()=>st.n+' strap'+(st.n>1?'s':'')+' ('+[0,1].slice(0,+st.n).map(i=>USES[u[i]]).join(', ')+') · '+(st.s==='usb'?'USB 5V':'12V')+' · '+BOARDS[st.m][1];
+const what=()=>st.n+' strap'+(st.n>1?'s':'')+' ('+[0,1].slice(0,+st.n).map(i=>USES[u[i]]).join(', ')+') · '+(st.s==='usb'?'USB 5V':'12V')+' · '+CHIPN[st.b];
 
 function progress(){const all=document.querySelectorAll('#check input'),d=document.querySelectorAll('#check input:checked').length;
  $('ckcount').textContent=all.length?d+' of '+all.length+' done':'';$('ckbar').style.width=all.length?(100*d/all.length)+'%':'0';}
@@ -258,13 +241,13 @@ $('check').addEventListener('change',()=>{store.set('adc-ck-'+key(),[...document
 $('ckclear').addEventListener('click',()=>{store.set('adc-ck-'+key(),'');checklist()});
 
 function render(){
- setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.m;
+ setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.b;
  const src='../img/'+key()+'.svg';
  if(!$('zimg').src.endsWith(key()+'.svg')){$('zimg').src=src;$('znew').href=src;}
  $('zimg').alt='Numbered wiring diagram: '+what();
  $('ztitle').textContent=what();document.querySelectorAll('.forwhat').forEach(e=>e.textContent=what());
  const c={devkit:1,c3:2,s3:3,s2:4,c6:5}[st.b];
- $('pinsfor').textContent=BOARDS[st.m][1];
+ $('pinsfor').textContent=CHIPN[st.b];$('pinsnote').textContent='A number may be printed as 21, IO21, G21 or GPIO21. '+LABELS[st.b];
  $('pins').tBodies[0].innerHTML=PINS.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[c])+'</td></tr>').join('');
  const n=+st.n,usb=st.s==='usb',a=0.2+n*(usb?1.0:1.35);
  $('amps').textContent=a.toFixed(1)+' A at 12V';
@@ -273,8 +256,8 @@ function render(){
  checklist();
  store.set('adc-pick',JSON.stringify(st));
 }
-$('q-m').innerHTML=FAMS.map(([f,l])=>'<optgroup label="'+l+'">'+Object.entries(BOARDS).filter(([,b])=>b[0]===f).map(([k,b])=>'<option value="'+k+'">'+esc(b[1])+'</option>').join('')+'</optgroup>').join('');
-$('q-m').addEventListener('change',e=>{st.m=e.target.value;st.b=BOARDS[st.m][0];render()});
+$('q-m').innerHTML=Object.entries(CHIPN).map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');
+$('q-m').addEventListener('change',e=>{st.b=e.target.value;render()});
 for(const [id,k] of [['q-n','n'],['q-s','s']])
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;render()});
 

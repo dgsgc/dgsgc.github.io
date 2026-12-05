@@ -88,7 +88,7 @@ section{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .wiregrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:0}.wiregrid .sheet{display:block;cursor:zoom-in}
 @media(max-width:820px){.wiregrid{grid-template-columns:minmax(0,1fr)}}
 .readout{margin:16px 0 2px;padding:10px 14px;border-left:3px solid var(--accent);background:rgba(98,195,230,.08);border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:14.5px}.readout p{margin:0}.readout p+p{margin-top:4px;color:var(--text-2)}#q-sum{color:var(--text);font-weight:600}
-.chk{margin-top:14px}.chkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0}.chkrow .ibtn{margin:0}
+.chk{margin-top:14px}#q-mnote p{margin:0}.tips{margin:4px 0 0;padding-left:20px}.tips li{margin:2px 0}.pinchk{margin-top:12px}.pinchk summary{cursor:pointer;font-weight:600}.chkrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0}.chkrow .ibtn{margin:0}
 .verdict{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--line);border-radius:0 var(--r-ctl) var(--r-ctl) 0;font-size:15px}.verdict b{display:block;font-size:16px;margin-bottom:2px}
 .v-ok{border-color:var(--ok);background:rgba(79,176,109,.10)}.v-warn{border-color:var(--warn);background:rgba(240,165,48,.10)}.v-bad{border-color:var(--alert);background:rgba(229,83,75,.10)}
 .chkq{margin:14px 0 4px;font-weight:600}.chkopts{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
@@ -153,21 +153,21 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 
  <section class="step" id="yours" aria-labelledby="yoursh">
   <div class="stephead"><span class="stepno">1</span><h2 id="yoursh">Your build</h2></div>
-  <p class="mut">Answer these first: the bill of materials, the installer, the wiring sheet and the checklist all follow them, and the installer puts the strap settings on the box. Not sure of the board? The installer's detect step sets it.</p>
+  <p class="mut">Answer these first: the bill of materials, the installer, the wiring sheet and the checklist all follow them, and the installer puts the strap settings on the box. Not sure which chip your board has? Check my board, below, reads it.</p>
   <div class="card yours">
   <div class="qs">
      <div class="seg"><span class="label">Straps</span><div class="opts" id="q-n">
       <button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
      <div class="seg"><span class="label">Strap power</span><div class="opts" id="q-s">
       <button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-     <label class="seg"><span class="label">ESP32 board</span><select id="q-m"></select></label>
+     <label class="seg"><span class="label">ESP32 chip</span><select id="q-m"></select></label>
      <label class="seg"><span class="label">Strap 1 is on</span><select id="q-u0"></select></label>
      <label class="seg" id="q-u1w"><span class="label">Strap 2 is on</span><select id="q-u1"></select></label>
      <label class="seg"><span class="label">Box name (optional)</span><input id="q-name" maxlength="24" placeholder="e.g. adc-rc6" autocapitalize="none" spellcheck="false"></label>
     </div>
-  <div class="readout" aria-live="polite"><p id="q-sum"></p><p id="q-mnote"></p></div>
+  <div class="readout" aria-live="polite"><p id="q-sum"></p><div id="q-mnote"></div></div>
   <div class="chk" id="chk">
-   <p class="chkrow"><button type="button" class="ibtn quiet" id="chkbtn">Check my board</button><span class="small">Not sure your board will work? Plug the bare board into this computer by USB (Chrome or Edge): the page reads its chip, then helps you check its pins.</span></p>
+   <p class="chkrow"><button type="button" class="ibtn quiet" id="chkbtn">Check my board</button><span class="small">Not sure which chip your board has, or whether it will work? Plug the bare board into this computer by USB (Chrome or Edge): the page reads its chip and sets it above, then helps you check its pins.</span></p>
    <div id="chkout" aria-live="polite" hidden></div>
   </div>
   </div>
@@ -308,34 +308,22 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 {
 const PINS=[['Sensor SDA','GPIO 21','GPIO 8','GPIO 8','GPIO 8','GPIO 22'],['Sensor SCL','GPIO 22','GPIO 9','GPIO 9','GPIO 9','GPIO 23'],['Sensor power','3V3','3V3','3V3','3V3','3V3'],['CH1 PWM','GPIO 25','GPIO 0','GPIO 4','GPIO 4','GPIO 18'],['CH2 PWM','GPIO 26','GPIO 1','GPIO 5','GPIO 5','GPIO 19'],['5V in from the buck','VIN','5V','5V','5V (VBUS on the S2 Mini)','5V'],['Strap probes (optional)','GPIO 32 / 33','GPIO 3 / 4','GPIO 1 / 2','GPIO 1 / 2','GPIO 0 / 1']];
 const COL={'12V':'#d62728','GND':'#7d8590','5V':'#f28e2b','3V3':'#d4a000','SDA':'#1f6fd1','SCL':'#2ca02c','PWM':'#8a3ffc','LOAD':'#8c564b'};
-// Boards the firmware runs on: the original ESP32 (pins for a DevKit) and the ESP32-C3 (pins for a Super Mini).
-// [family, name, look for, note]
-const BOARDS={
- devkit38:['devkit','ESP32 DevKit V1, 38-pin','"ESP32 DevKit V1" 38-pin, ESP32-WROOM-32, 4 MB, headers soldered','Good antenna, big labelled pins'],
- devkit30:['devkit','ESP32 DevKit V1, 30-pin','"ESP32 DevKit V1" 30-pin, ESP32-WROOM-32, 4 MB, headers soldered','Same GPIO numbers as the 38-pin; a few unused pins are left off'],
- devkitc:['devkit','Espressif ESP32-DevKitC','"ESP32-DevKitC" with an ESP32-WROOM-32, -32E or WROVER module, 4 MB','Espressif\'s own board, same GPIO numbers. Its 5V pin is VIN on the wiring sheet'],
- devkitu:['devkit','ESP32 DevKit with an external antenna (WROOM-32U or -32UE)','"ESP32-DevKitC-32UE" or a DevKit with a WROOM-32U module, plus a 2.4 GHz antenna','The best WiFi range: the antenna sits outside the box. Same GPIO numbers as the DevKit'],
- nodemcu32s:['devkit','NodeMCU-32S','"NodeMCU-32S" (ESP32), 4 MB','Same GPIO numbers (pins may be labelled P21 and so on). Its 5V pin is VIN on the wiring sheet'],
- devkitoth:['devkit','Another original-ESP32 board','Any board with an ESP32 (not S2, S3, C3 or C6) and 4 MB of flash','Check it has pins 21, 22, 25 and 26 (and 32/33 for probes), 3V3, GND and 5V or VIN: Check my board walks you through it'],
- c3sm:['c3','ESP32-C3 Super Mini','"ESP32-C3 Super Mini", headers soldered','Small, but a weak antenna: keep the box near the router'],
- c3dev:['c3','ESP32-C3 full size (Espressif DevKitM-1 or DevKitC-02)','"ESP32-C3-DevKitM-1" or "ESP32-C3-DevKitC-02"','Better antenna than the Super Mini. Its RGB LED shares GPIO 8 (sensor SDA) and may flicker'],
- c3oth:['c3','Another ESP32-C3 board','Any ESP32-C3 board with 4 MB of flash','Check it has pins 0, 1, 8 and 9 (and 3/4 for probes), 3V3, GND and 5V: Check my board walks you through it'],
- s3devkitc:['s3','Espressif ESP32-S3-DevKitC-1','"ESP32-S3-DevKitC-1", any flash size','Either USB-C port works; the one marked USB is the chip\'s own'],
- s3sm:['s3','ESP32-S3 Super Mini','"ESP32-S3 Super Mini", headers soldered','Small, one USB-C port'],
- s3zero:['s3','Waveshare ESP32-S3-Zero','"Waveshare ESP32-S3-Zero", headers soldered','Tiny; its 5V pad takes power in. Its RGB LED (GPIO 21) isn\'t used'],
- xiaos3:['s3','Seeed XIAO ESP32-S3','"Seeed Studio XIAO ESP32S3" (not the Sense)','Tiny. Its 5V pin is its USB supply, so fit a Schottky diode in the 5V lead (in the parts list). Pins are labelled D0-D10: GPIO 4, 5, 8, 9 are D3, D4, D9, D10 (probes GPIO 1, 2 are D0, D1)'],
- s3oth:['s3','Another ESP32-S3 board','Any ESP32-S3 board','Check it has pins 4, 5, 8 and 9 (and 1/2 for probes), 3V3, GND and 5V: Check my board walks you through it'],
- s2mini:['s2','LOLIN S2 Mini','"LOLIN S2 Mini" (Wemos), headers soldered','Small, one USB-C port. Its 5V pin is labelled VBUS'],
- s2saola:['s2','Espressif ESP32-S2-Saola-1','"ESP32-S2-Saola-1"','Espressif\'s own S2 board'],
- s2oth:['s2','Another ESP32-S2 board','Any ESP32-S2 board with 4 MB of flash','Check it has pins 4, 5, 8 and 9 (and 1/2 for probes), 3V3, GND and 5V: Check my board walks you through it'],
- c6devkitc:['c6','Espressif ESP32-C6-DevKitC-1','"ESP32-C6-DevKitC-1"','Either USB-C port works. Its RGB LED (GPIO 8) isn\'t used'],
- xiaoc6:['c6','Seeed XIAO ESP32-C6','"Seeed Studio XIAO ESP32C6"','Tiny. Its 5V pin is its USB supply, so fit a Schottky diode in the 5V lead (in the parts list). Pins are labelled D0-D10: GPIO 18, 19, 22, 23 are D10, D8, D4, D5 (probes GPIO 0, 1 are D0, D1)'],
- c6oth:['c6','Another ESP32-C6 board','Any ESP32-C6 board with 4 MB of flash','Check it has pins 18, 19, 22 and 23 (and 0/1 for probes), 3V3, GND and 5V: Check my board walks you through it'],
+// The chips the firmware runs on: [dropdown name, parts-list name, look for, note, common boards: [name, tip]]
+// Any board with one of these chips, 4 MB of flash and the pins brought out works; the pins are by GPIO number.
+const CHIPS={
+ devkit:['Original ESP32 (recommended)','ESP32 board','"ESP32 DevKit V1" (38 or 30-pin) or "ESP32-DevKitC", ESP32-WROOM-32 module, 4 MB, headers soldered','The best choice: good antennas, big labelled pins, lots of boards to pick from',
+  [['ESP32 DevKit V1, 38 or 30-pin','the tested board; both have the same GPIO numbers'],['Espressif ESP32-DevKitC, NodeMCU-32S','same GPIO numbers; the 5V pin may be labelled 5V or VIN, and NodeMCU pins P21 and so on'],['A DevKit with a WROOM-32U or -32UE module','the best WiFi range: add a 2.4 GHz antenna outside the box']]],
+ c3:['ESP32-C3','ESP32-C3 board','"ESP32-C3 Super Mini" or "ESP32-C3-DevKitM-1", 4 MB, headers soldered','Small and cheap',
+  [['ESP32-C3 Super Mini','tested; small, but a weak antenna: keep the box near the router'],['Espressif ESP32-C3-DevKitM-1 or DevKitC-02','better antenna; its RGB LED shares GPIO 8 and may flicker'],['Not the Seeed XIAO ESP32-C3','GPIO 0 and 1 aren\'t on its pins']]],
+ s3:['ESP32-S3','ESP32-S3 board','"ESP32-S3-DevKitC-1" or "ESP32-S3 Super Mini", headers soldered','Not yet tried on hardware',
+  [['Espressif ESP32-S3-DevKitC-1','either USB-C port works'],['ESP32-S3 Super Mini, Waveshare ESP32-S3-Zero','small; the S3-Zero\'s 5V pad takes power in'],['Seeed XIAO ESP32-S3 (not the Sense)','pins are labelled D0–D10: GPIO 4, 5, 8, 9 are D3, D4, D9, D10, probes GPIO 1, 2 are D0, D1']]],
+ s2:['ESP32-S2','ESP32-S2 board','"LOLIN S2 Mini" or "ESP32-S2-Saola-1", 4 MB, headers soldered','Not yet tried on hardware',
+  [['LOLIN S2 Mini','small; its 5V pin is labelled VBUS'],['Espressif ESP32-S2-Saola-1','Espressif\'s own S2 board']]],
+ c6:['ESP32-C6','ESP32-C6 board','"ESP32-C6-DevKitC-1" or "Seeed XIAO ESP32C6", 4 MB, headers soldered','Not yet tried on hardware',
+  [['Espressif ESP32-C6-DevKitC-1','either USB-C port works'],['Seeed XIAO ESP32-C6','pins are labelled D0–D10: GPIO 18, 19, 22, 23 are D10, D8, D4, D5, probes GPIO 0, 1 are D0, D1']]],
 };
-const NOTSUP=[['Seeed XIAO ESP32-C3','GPIO 0 and 1 are not on its pins'],['ESP32-H2 boards','no WiFi'],['ESP32-CAM','the camera uses the pins'],['ESP32-C2, C5 or P4 boards','no firmware for these chips yet'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
-const DEFAULT_M={devkit:'devkit38',c3:'c3sm',s3:'s3devkitc',s2:'s2mini',c6:'c6devkitc'};
-const BOARD={devkit:'original ESP32 (DevKit pins)',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
-const FAMS=[['devkit','Original ESP32'],['c3','ESP32-C3'],['s3','ESP32-S3'],['s2','ESP32-S2'],['c6','ESP32-C6']];
+const NOTSUP=[['ESP32-H2','no WiFi'],['ESP32-CAM','the camera uses the pins'],['ESP32-C2, C5 or P4','no firmware for these chips yet'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
+const BOARD={devkit:'original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -345,8 +333,8 @@ const USES={obj:['Refractor objective','Objective',100,10],sec:['RC or SCT secon
  guide:['Guide scope or finder','Guide scope',100,10],lens:['Camera lens','Lens',100,10]};
 let qa={u:['obj','pri'],name:''};
 try{const q=JSON.parse(store.get('adc-qa')||'null');if(q&&Array.isArray(q.u))qa={u:[USES[q.u[0]]?q.u[0]:'obj',USES[q.u[1]]?q.u[1]:'pri'],name:String(q.name||'')};}catch(e){}
-let st={n:'2',s:'12v',b:'devkit',m:'devkit38'};
-try{const s=JSON.parse(store.get('adc-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={...st,...s};if(!BOARDS[st.m]||BOARDS[st.m][0]!==st.b)st.m=DEFAULT_M[st.b]||'devkit38';st.b=BOARDS[st.m][0];}}catch(e){}
+let st={n:'2',s:'12v',b:'devkit'};
+try{const s=JSON.parse(store.get('adc-pick')||'null');if(s&&(s.n==='1'||s.n==='2')&&s.s&&s.b){st={n:s.n,s:s.s,b:CHIPS[s.b]?s.b:'devkit'};}}catch(e){}
 
 
 function key(){return 'wiring-'+st.b+'-'+st.n+'ch-'+st.s}
@@ -356,10 +344,11 @@ function setSeg(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>b.s
 function bomRows(){
  const n=+st.n,usb=st.s==='usb',w=wiring&&wiring[key()];
  const rows=[
-  (b=>[1,b[1],b[2],b[3]])(BOARDS[st.m]),
+  (c=>[1,c[1],c[2],c[3]])(CHIPS[st.b]),
   [1,'Humidity sensor','"SHT31-D" breakout, I2C, 3.3V','A BME280 also works (not a BMP280). Salt-test it before fitting'],
   usb?[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32 and the USB straps. Check it gives 5.0–5.2V before wiring']
      :[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32. A Mini-360 set to 5.0V also works. Check the voltage before wiring'],
+  [1,'Schottky diode','1N5817 (or 1N5819)','In the ESP32\'s 5V lead, stripe towards the ESP32: stops the buck and a USB cable feeding each other (on some boards the 5V pin is the USB supply)'],
   [n,'MOSFET module','"LR7843" optocoupled MOSFET module','One per strap, usually sold in fours. Not IRF520 modules'],
  ];
  if(usb)rows.push([n,'USB dew strap','5V USB heater strap, up to 2A','For the scope, guide scope or lens'],[n,'USB-A female socket','USB-A socket, breakout or panel type','So the strap\'s plug stays as it is']);
@@ -372,13 +361,12 @@ function bomRows(){
  rows.push(['','Hook-up wire','20 AWG red and black; 22–26 AWG or Dupont jumpers','20 AWG for power and straps, thin wire for the sensor and PWM'],
   [1,'Enclosure','3D-printed in PETG, or a small project box','Sensor outside the box, under a hood open at the bottom'],
   [1,'Inline fuse','5A blade fuse and holder','Only if the 12V port isn\'t already fused (most power boxes are)',true],
-  ...(BOARDS[st.m][1].includes('XIAO')?[[1,'Schottky diode','1N5817 (or 1N5819)','In the 5V lead from the buck to the XIAO\'s 5V pin, stripe towards the XIAO: its 5V pin is its USB supply']]:[]),
-  [1,'Capacitor','470µF 25V electrolytic','Across 12V and GND, only if the ESP32 resets when straps switch',true]);
+    [1,'Capacitor','470µF 25V electrolytic','Across 12V and GND, only if the ESP32 resets when straps switch',true]);
  return rows;
 }
 function partsList(){
  const n=+st.n,usb=st.s==='usb';
- const what=st.n+' strap'+(n>1?'s':'')+' ('+[0,1].slice(0,n).map(i=>USES[qa.u[i]][1]).join(', ')+') · '+(usb?'USB 5V':'12V')+' · '+BOARDS[st.m][1];
+ const what=st.n+' strap'+(n>1?'s':'')+' ('+[0,1].slice(0,n).map(i=>USES[qa.u[i]][1]).join(', ')+') · '+(usb?'USB 5V':'12V')+' · '+CHIPS[st.b][1];
  document.querySelectorAll('.forwhat').forEach(e=>e.textContent=what);
  // Setup: mark the starting points for your straps
  const sr=document.querySelectorAll('#setup table.stack tbody tr'),keys=Object.keys(USES);
@@ -387,14 +375,14 @@ function partsList(){
  const a=0.2+n*(usb?1.0:1.35);
  $('amps').textContent=a.toFixed(1)+' A at 12V';
  $('ampsnote').textContent=usb?'About 1A at 12V per 2A USB strap (through the buck), plus about 0.2A for the electronics.':'With typical 16W straps (about 1.35A each), plus about 0.2A for the electronics. Check your straps\' wattage: amps = watts ÷ 12.';
- $('vnote').textContent=usb?(n===2?'Two USB straps is the most one 5A buck can run. ':'')+'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.m==='c3sm'?'The C3 Super Mini\'s WiFi is weak: keep the box within reach of the router, or use a board with a better antenna.':'Use a supply port that can give at least this, with some to spare.');
+ $('vnote').textContent=usb?(n===2?'Two USB straps is the most one 5A buck can run. ':'')+'Module + still goes to 12V. Only the USB socket\'s + takes 5V.':(st.b==='c3'?'A C3 Super Mini\'s WiFi is weak: keep the box within reach of the router, or use a board with a better antenna.':'Use a supply port that can give at least this, with some to spare.');
 }
 
 
 function questions(){
- setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.m;
- const bm=BOARDS[st.m];
- $('q-mnote').textContent=bm[3]+'. Uses the '+BOARD[bm[0]]+' firmware and wiring sheet.';
+ setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.b;
+ const cm=CHIPS[st.b];
+ $('q-mnote').innerHTML='<p>'+esc(cm[3])+'. Any '+esc(cm[1])+' with 4 MB of flash and the pins on the wiring sheet will do. Common ones:</p><ul class="tips">'+cm[4].map(([n,t])=>'<li><b>'+esc(n)+'</b>: '+esc(t)+'</li>').join('')+'</ul>';
  $('q-u1w').hidden=st.n!=='2';
  $('q-sum').textContent=[0,1].slice(0,+st.n).map(i=>{const u=USES[qa.u[i]];return 'Strap '+(i+1)+' "'+u[1]+'": max '+u[2]+'%, '+(u[3]?'trickle '+u[3]+'% above 50% RH':'no trickle')}).join(' · ');
  store.set('adc-qa',JSON.stringify(qa));
@@ -417,9 +405,9 @@ function render(){
  partsList();
  store.set('adc-pick',JSON.stringify(st));
 }
-$('q-m').innerHTML=FAMS.map(([f,l])=>'<optgroup label="'+l+'">'+Object.entries(BOARDS).filter(([,b])=>b[0]===f).map(([k,b])=>'<option value="'+k+'">'+esc(b[1])+'</option>').join('')+'</optgroup>').join('')
+$('q-m').innerHTML=Object.entries(CHIPS).map(([k,c])=>'<option value="'+k+'">'+esc(c[0])+'</option>').join('')
  +'<optgroup label="Not supported">'+NOTSUP.map(([n,why])=>'<option disabled>'+esc(n+': '+why)+'</option>').join('')+'</optgroup>';
-$('q-m').addEventListener('change',e=>{st.m=e.target.value;st.b=BOARDS[st.m][0];render()});
+$('q-m').addEventListener('change',e=>{st.b=e.target.value;render()});
 for(const [id,k] of [['q-n','n'],['q-s','s']])
  $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=b.dataset.v;render()});
 
@@ -466,33 +454,23 @@ function chkRender(){
  if(!chk){return;}
  const {info,fam}=chk,usb=USBKIND[info.vid]||'';
  const found='Found '+info.desc+(info.flash?', '+info.flash+' flash':'')+(usb?', connected through '+usb:'')+'.';
- if(!fam){o.innerHTML='<div class="verdict v-bad"><b>Won\'t work</b>'+esc(found)+' The ADC firmware can\'t run on it: '+esc(noGo(info.chip))+'. Pick a board from the list above instead.</div>';return;}
+ if(!fam){o.innerHTML='<div class="verdict v-bad"><b>Won\'t work</b>'+esc(found)+' The ADC firmware can\'t run on it: '+esc(noGo(info.chip))+'. Use a board with one of the chips listed above instead.</div>';return;}
  if(info.mb&&info.mb<4){o.innerHTML='<div class="verdict v-bad"><b>Won\'t work</b>'+esc(found)+' The firmware needs 4 MB of flash and this board has '+esc(info.flash)+'.</div>';return;}
- const ms=Object.entries(BOARDS).filter(([,b])=>b[0]===fam);
- let h='<div class="verdict v-ok"><b>The chip will work</b>'+esc(found)+' It takes the '+esc(BOARD[fam])+' firmware.</div>'+
-  '<p class="chkq">Which board is it?</p><div class="chkopts">'+ms.map(([k,b])=>'<label><input type="radio" name="chkm" value="'+k+'"'+(st.m===k?' checked':'')+'><span>'+esc(b[1])+'<span class="small">'+esc(b[2])+'</span></span></label>').join('')+'</div>';
- const bm=BOARDS[st.m];
- if(bm[0]===fam){
-  if(st.m.endsWith('oth')){
-   const ticks=chk.ticks||(chk.ticks={});
-   const needs=pinNeeds(fam);
-   h+='<p class="chkq">Find these pins on your board</p><p class="small" style="margin:0 0 6px">A number may be printed as 21, IO21, G21, D21 or GPIO21. Tick each one you can find.</p><div class="chkopts">'+
-    needs.map(([w,l,n],i)=>(n==='two'&&st.n!=='2')?'':'<label><input type="checkbox" data-i="'+i+'"'+(ticks[i]?' checked':'')+'><span>'+esc(l)+'<span class="small">'+esc(w)+(n==='opt'?' (optional)':'')+'</span></span></label>').join('')+'</div>';
-   const miss=needs.filter(([,, n],i)=>n==='all'&&!ticks[i]).map(([w,l])=>w+' ('+l+')');
-   const two=st.n==='2'&&!ticks[needs.findIndex(x=>x[2]==='two')];
-   const noProbe=!ticks[needs.findIndex(x=>x[2]==='opt')];
-   if(miss.length)h+='<div class="verdict v-bad"><b>'+(Object.keys(ticks).some(k=>ticks[k])?'Won\'t work yet':'Tick the pins you can find')+'</b>Still missing: '+esc(miss.join(', '))+'. If your board doesn\'t have '+(miss.length>1?'them':'it')+', it won\'t work: pick a board from the list.</div>';
-   else if(two)h+='<div class="verdict v-warn"><b>Will work for one strap</b>It has no '+esc(needs[6][1])+' for strap 2. Set Straps to 1 above, or use another board for two.</div>';
-   else h+='<div class="verdict v-ok"><b>Will work</b>Every pin it needs is there'+(noProbe?' (no strap probes, which are optional)':'')+'. The wiring sheet shows them by GPIO number.</div>';
-  }else h+='<div class="verdict v-ok"><b>Will work</b>'+esc(bm[3])+'.</div>';
- }
+ let h='<div class="verdict v-ok"><b>The chip will work</b>'+esc(found)+' '+esc(BOARD[fam])+' is now set in Your build.</div>';
+ const ticks=chk.ticks||(chk.ticks={}),needs=pinNeeds(fam);
+ h+='<details class="pinchk"'+(chk.open?' open':'')+'><summary>Check the board has the pins it needs</summary><p class="small" style="margin:8px 0 6px">A number may be printed as 21, IO21, G21 or GPIO21 (or D-numbers on a XIAO: see the common boards above). Tick each one you can find.</p><div class="chkopts">'+
+  needs.map(([w,l,n],i)=>(n==='two'&&st.n!=='2')?'':'<label><input type="checkbox" data-i="'+i+'"'+(ticks[i]?' checked':'')+'><span>'+esc(l)+'<span class="small">'+esc(w)+(n==='opt'?' (optional)':'')+'</span></span></label>').join('')+'</div>';
+ const miss=needs.filter(([,, n],i)=>n==='all'&&!ticks[i]).map(([w,l])=>w+' ('+l+')');
+ const two=st.n==='2'&&!ticks[needs.findIndex(x=>x[2]==='two')];
+ const noProbe=!ticks[needs.findIndex(x=>x[2]==='opt')];
+ if(miss.length)h+='<div class="verdict v-bad"><b>'+(Object.keys(ticks).some(k=>ticks[k])?'Won\'t work yet':'Tick the pins you can find')+'</b>Still missing: '+esc(miss.join(', '))+'. If your board doesn\'t have '+(miss.length>1?'them':'it')+', it won\'t work.</div>';
+ else if(two)h+='<div class="verdict v-warn"><b>Will work for one strap</b>It has no '+esc(needs[6][1])+' for strap 2. Set Straps to 1 above, or use another board for two.</div>';
+ else h+='<div class="verdict v-ok"><b>Will work</b>Every pin it needs is there'+(noProbe?' (no strap probes, which are optional)':'')+'. The wiring sheet shows them by GPIO number.</div>';
+ h+='</details>';
  o.innerHTML=h;
- o.querySelectorAll('input[name=chkm]').forEach(r=>r.onchange=()=>{st.m=r.value;st.b=fam;render();chkRender();});
+ o.querySelector('details').ontoggle=e=>{chk.open=e.target.open;};
  o.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{chk.ticks[c.dataset.i]=c.checked;chkRender();});
 }
-function guessBoard(fam,vid){const nat=vid===0x303A;
- if(BOARDS[st.m][0]===fam)return st.m;
- return fam==='c3'?(nat?'c3sm':'c3dev'):fam==='s2'?(nat?'s2mini':'s2saola'):DEFAULT_M[fam];}
 $('chkbtn').addEventListener('click',async()=>{
  const o=$('chkout');o.hidden=false;
  if(!canSerial){o.innerHTML='<div class="verdict v-warn"><b>Can\'t reach USB here</b>Checking a board needs Chrome or Edge on a computer, with this page opened from its own web address.</div>';return;}
@@ -501,7 +479,7 @@ $('chkbtn').addEventListener('click',async()=>{
  try{
   const info=await readBoard(port),fam=CHIP[info.chip];
   chk={info,fam};
-  if(fam&&!(info.mb&&info.mb<4)){st.m=guessBoard(fam,info.vid);st.b=fam;render();}
+  if(fam&&!(info.mb&&info.mb<4)){st.b=fam;render();}
   chkRender();
  }catch(e){
   try{await port.close();}catch(_){}
@@ -518,11 +496,10 @@ $('detect').addEventListener('click',async()=>{
   const found='Found '+info.desc+(info.flash?', '+info.flash+' flash':'');
   if(!b){out.textContent=found+'. The ADC firmware can\'t be installed on it: '+noGo(info.chip)+'.';return;}
   if(info.mb&&info.mb<4){out.textContent=found+'. The firmware needs 4 MB of flash, so it can\'t be installed on this board.';return;}
-  const kept=BOARDS[st.m][0]===b;
-  st.m=guessBoard(b,info.vid);st.b=b;render();
+  st.b=b;render();
   chk={info,fam:b};if(!$('chkout').hidden)chkRender();
   out.className='ires small ok';
-  out.textContent=found+': the '+BOARD[b]+' firmware'+(kept?' ('+BOARDS[st.m][1]+' kept as your board)':', and '+BOARDS[st.m][1]+' picked as your board (change it in Your build if that\'s wrong)')+'. Your build, the parts and the wiring sheet now use it.';
+  out.textContent=found+': the '+BOARD[b]+' firmware. Your build, the parts and the wiring sheet now use it.';
  }catch(e){
   try{await port.close();}catch(_){}
   out.textContent='The board didn\'t answer ('+(e&&e.message||e)+'). Hold BOOT, tap RESET (EN or RST), let go of BOOT, then try again. Close the Arduino IDE\'s Serial Monitor if it\'s open.';
