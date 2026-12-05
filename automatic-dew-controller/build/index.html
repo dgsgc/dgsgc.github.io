@@ -314,15 +314,15 @@ const CHIPS={
  devkit:['Original ESP32 (recommended)','ESP32 board','"ESP32 DevKit V1" (38 or 30-pin) or "ESP32-DevKitC", ESP32-WROOM-32 module, 4 MB, headers soldered','The best choice: good antennas, big labelled pins, lots of boards to pick from',
   [['ESP32 DevKit V1, 38 or 30-pin','the tested board; both have the same GPIO numbers'],['Espressif ESP32-DevKitC, NodeMCU-32S','same GPIO numbers; the 5V pin may be labelled 5V or VIN, and NodeMCU pins P21 and so on'],['A DevKit with a WROOM-32U or -32UE module','the best WiFi range: add a 2.4 GHz antenna outside the box']]],
  c3:['ESP32-C3','ESP32-C3 board','"ESP32-C3 Super Mini" or "ESP32-C3-DevKitM-1", 4 MB, headers soldered','Small and cheap',
-  [['ESP32-C3 Super Mini','tested; small, but a weak antenna: keep the box near the router'],['Espressif ESP32-C3-DevKitM-1 or DevKitC-02','better antenna; its RGB LED shares GPIO 8 and may flicker'],['Not the Seeed XIAO ESP32-C3','GPIO 0 and 1 aren\'t on its pins']]],
+  [['ESP32-C3 Super Mini','tested; small, but a weak antenna: keep the box near the router'],['Espressif ESP32-C3-DevKitM-1 or DevKitC-02','better antenna; its RGB LED shares GPIO 8 and may flicker']]],
  s3:['ESP32-S3','ESP32-S3 board','"ESP32-S3-DevKitC-1" or "ESP32-S3 Super Mini", headers soldered','Not yet tried on hardware',
-  [['Espressif ESP32-S3-DevKitC-1','either USB-C port works'],['ESP32-S3 Super Mini, Waveshare ESP32-S3-Zero','small; the S3-Zero\'s 5V pad takes power in'],['Seeed XIAO ESP32-S3 (not the Sense)','pins are labelled D0–D10: GPIO 4, 5, 8, 9 are D3, D4, D9, D10, probes GPIO 1, 2 are D0, D1']]],
+  [['Espressif ESP32-S3-DevKitC-1','either USB-C port works'],['ESP32-S3 Super Mini, Waveshare ESP32-S3-Zero','small; the S3-Zero\'s 5V pad takes power in']]],
  s2:['ESP32-S2','ESP32-S2 board','"LOLIN S2 Mini" or "ESP32-S2-Saola-1", 4 MB, headers soldered','Not yet tried on hardware',
   [['LOLIN S2 Mini','small; its 5V pin is labelled VBUS'],['Espressif ESP32-S2-Saola-1','Espressif\'s own S2 board']]],
- c6:['ESP32-C6','ESP32-C6 board','"ESP32-C6-DevKitC-1" or "Seeed XIAO ESP32C6", 4 MB, headers soldered','Not yet tried on hardware',
-  [['Espressif ESP32-C6-DevKitC-1','either USB-C port works'],['Seeed XIAO ESP32-C6','pins are labelled D0–D10: GPIO 18, 19, 22, 23 are D10, D8, D4, D5, probes GPIO 0, 1 are D0, D1']]],
+ c6:['ESP32-C6','ESP32-C6 board','"ESP32-C6-DevKitC-1", 4 MB, headers soldered','Not yet tried on hardware',
+  [['Espressif ESP32-C6-DevKitC-1','either USB-C port works']]],
 };
-const NOTSUP=[['ESP32-H2','no WiFi'],['ESP32-CAM','the camera uses the pins'],['ESP32-C2, C5 or P4','no firmware for these chips yet'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
+const NOTSUP=[['Seeed XIAO boards','their 5V pin is the USB supply'],['ESP32-H2','no WiFi'],['ESP32-CAM','the camera uses the pins'],['ESP32-C2, C5 or P4','no firmware for these chips yet'],['ESP8266 (NodeMCU, Wemos D1 mini)','an older chip'],['Arduino boards','no WiFi']];
 const BOARD={devkit:'original ESP32',c3:'ESP32-C3',s3:'ESP32-S3',s2:'ESP32-S2',c6:'ESP32-C6'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -348,7 +348,6 @@ function bomRows(){
   [1,'Humidity sensor','"SHT31-D" breakout, I2C, 3.3V','A BME280 also works (not a BMP280). Salt-test it before fitting'],
   usb?[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32 and the USB straps. Check it gives 5.0–5.2V before wiring']
      :[1,'5V buck module','"12V/24V to 5V 5A" fixed output, screw terminals','Powers the ESP32. A Mini-360 set to 5.0V also works. Check the voltage before wiring'],
-  [1,'Schottky diode','1N5817 (or 1N5819)','In the ESP32\'s 5V lead, stripe towards the ESP32: stops the buck and a USB cable feeding each other (on some boards the 5V pin is the USB supply)'],
   [n,'MOSFET module','"LR7843" optocoupled MOSFET module','One per strap, usually sold in fours. Not IRF520 modules'],
  ];
  if(usb)rows.push([n,'USB dew strap','5V USB heater strap, up to 2A','For the scope, guide scope or lens'],[n,'USB-A female socket','USB-A socket, breakout or panel type','So the strap\'s plug stays as it is']);
@@ -458,7 +457,7 @@ function chkRender(){
  if(info.mb&&info.mb<4){o.innerHTML='<div class="verdict v-bad"><b>Won\'t work</b>'+esc(found)+' The firmware needs 4 MB of flash and this board has '+esc(info.flash)+'.</div>';return;}
  let h='<div class="verdict v-ok"><b>The chip will work</b>'+esc(found)+' '+esc(BOARD[fam])+' is now set in Your build.</div>';
  const ticks=chk.ticks||(chk.ticks={}),needs=pinNeeds(fam);
- h+='<details class="pinchk"'+(chk.open?' open':'')+'><summary>Check the board has the pins it needs</summary><p class="small" style="margin:8px 0 6px">A number may be printed as 21, IO21, G21 or GPIO21 (or D-numbers on a XIAO: see the common boards above). Tick each one you can find.</p><div class="chkopts">'+
+ h+='<details class="pinchk"'+(chk.open?' open':'')+'><summary>Check the board has the pins it needs</summary><p class="small" style="margin:8px 0 6px">A number may be printed as 21, IO21, G21 or GPIO21. Tick each one you can find.</p><div class="chkopts">'+
   needs.map(([w,l,n],i)=>(n==='two'&&st.n!=='2')?'':'<label><input type="checkbox" data-i="'+i+'"'+(ticks[i]?' checked':'')+'><span>'+esc(l)+'<span class="small">'+esc(w)+(n==='opt'?' (optional)':'')+'</span></span></label>').join('')+'</div>';
  const miss=needs.filter(([,, n],i)=>n==='all'&&!ticks[i]).map(([w,l])=>w+' ('+l+')');
  const two=st.n==='2'&&!ticks[needs.findIndex(x=>x[2]==='two')];

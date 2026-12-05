@@ -24,7 +24,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 VIN or 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 VIN or 5V pin"
    },
    {
     "n": 6,
@@ -130,7 +130,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 VIN or 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 VIN or 5V pin"
    },
    {
     "n": 6,
@@ -275,7 +275,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 VIN or 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 VIN or 5V → 5V Wago"
    },
    {
     "n": 7,
@@ -393,7 +393,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 VIN or 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 VIN or 5V → 5V Wago"
    },
    {
     "n": 7,
@@ -540,7 +540,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V pin"
    },
    {
     "n": 6,
@@ -646,7 +646,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V pin"
    },
    {
     "n": 6,
@@ -791,7 +791,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V → 5V Wago"
    },
    {
     "n": 7,
@@ -909,7 +909,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V → 5V Wago"
    },
    {
     "n": 7,
@@ -1056,7 +1056,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V pin"
    },
    {
     "n": 6,
@@ -1162,7 +1162,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V pin"
    },
    {
     "n": 6,
@@ -1307,7 +1307,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V → 5V Wago"
    },
    {
     "n": 7,
@@ -1425,7 +1425,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V → 5V Wago"
    },
    {
     "n": 7,
@@ -1572,7 +1572,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V or VBUS pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V or VBUS pin"
    },
    {
     "n": 6,
@@ -1678,7 +1678,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V or VBUS pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V or VBUS pin"
    },
    {
     "n": 6,
@@ -1823,7 +1823,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V or VBUS → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V or VBUS → 5V Wago"
    },
    {
     "n": 7,
@@ -1941,7 +1941,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V or VBUS → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V or VBUS → 5V Wago"
    },
    {
     "n": 7,
@@ -2088,7 +2088,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V pin"
    },
    {
     "n": 6,
@@ -2194,7 +2194,7 @@
    {
     "n": 5,
     "net": "5V",
-    "text": "Buck OUT+ → diode → ESP32 5V pin (diode stripe towards the ESP32)"
+    "text": "Buck OUT+ → ESP32 5V pin"
    },
    {
     "n": 6,
@@ -2339,7 +2339,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V → 5V Wago"
    },
    {
     "n": 7,
@@ -2457,7 +2457,7 @@
    {
     "n": 6,
     "net": "5V",
-    "text": "ESP32 5V → diode → 5V Wago (diode stripe towards the ESP32)"
+    "text": "ESP32 5V → 5V Wago"
    },
    {
     "n": 7,
