@@ -135,6 +135,9 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 .wnext a.ibtn{text-decoration:none;display:inline-flex;align-items:center;margin:0}
 @media(max-width:1000px){.bench{grid-template-columns:minmax(0,1fr);padding:0}.dview{top:0;height:48vh;z-index:5;border-radius:0;border-left:0;border-right:0}.wside{padding:0 max(4vw,16px)}.dview #ztitle{display:none}.dview .zbar{justify-content:flex-end}}
 .forline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:fit-content;max-width:100%;margin:2px 0 14px;padding:5px 12px 5px 5px;border:1px solid rgba(98,195,230,.45);background:rgba(98,195,230,.08);border-radius:var(--r-ctl);font-size:14px;color:var(--text-2)}.forline b{color:var(--text);font-weight:600}.forline .fortag{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:12px;letter-spacing:.04em;padding:2px 8px;border-radius:5px;text-transform:uppercase}.forline a{color:var(--link)}
+
+/* diagram full width, the wire list and pins below it */
+@media(min-width:1001px){.bench{grid-template-columns:minmax(0,1fr)}.dview{position:static}.wside{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 40px;margin-top:10px}.wside .check{columns:2;column-gap:28px}.wside .check li{break-inside:avoid}.wside>section,.wcol>section{border-bottom:0}.wcol>section{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--line)}.wcol>section:last-child{border-bottom:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -148,13 +151,8 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
 <div class="wrap">
  <h1>Wire your Automatic Dew Controller</h1>
  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Automatic Dew Controller</a><span aria-hidden="true">›</span><a href="../">Build guide</a><span aria-hidden="true">›</span><span aria-current="page">Wiring</span></nav>
- <p class="lead">The numbered diagram on one side, the same numbers as a checklist on the other. Wire with nothing powered and the ESP32 unplugged from the computer, and keep to the <a href="../#wire">five rules</a>.</p>
+ <p class="lead">The numbered diagram, then the same numbers as a checklist below it. Wire with nothing powered and the ESP32 unplugged from the computer, and keep to the <a href="../#wire">five rules</a>.</p>
  <p class="forline"><span class="fortag">Your build</span><b class="forwhat"></b><a href="../#yours">Change</a></p>
- <div class="qs wtop">
-  <div class="seg"><span class="label">Straps</span><div class="opts" id="q-n"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button></div></div>
-  <div class="seg"><span class="label">Strap power</span><div class="opts" id="q-s"><button type="button" data-v="12v">12V</button><button type="button" data-v="usb">USB 5V</button></div></div>
-  <label class="seg"><span class="label">ESP32 chip</span><select id="q-m"></select></label>
- </div>
  
 </div>
 
@@ -173,6 +171,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
    <ul class="check" id="check"></ul>
    <p class="small mut">Ticks are kept in this browser for each version. <button type="button" class="pill" id="ckclear" style="cursor:pointer;min-height:32px">Clear ticks</button></p>
   </section>
+  <div class="wcol">
   <section>
    <h2>Pins <span class="small" id="pinsfor"></span></h2>
    <p class="small">The diagram draws pins by job, not by where they sit on the board. <span id="pinsnote"></span></p>
@@ -183,6 +182,7 @@ footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
    <p class="small">Before it goes outside, power it up in stages and salt test the sensor.</p>
    <div class="wnext"><a class="ibtn" href="../#salt">Pre-flight checks</a><a href="../#wire">Back to the build guide</a></div>
   </section>
+  </div>
  </div>
 </div>
 </main>
@@ -225,7 +225,6 @@ $('check').addEventListener('change',()=>{store.set('adc-ck-'+key(),[...document
 $('ckclear').addEventListener('click',()=>{store.set('adc-ck-'+key(),'');checklist()});
 
 function render(){
- setSeg('q-n',st.n);setSeg('q-s',st.s);$('q-m').value=st.b;
  const src='../img/'+key()+'.svg';
  if(!$('zimg').src.endsWith(key()+'.svg')){$('zimg').src=src;$('znew').href=src;}
  $('zimg').alt='Numbered wiring diagram: '+what();
@@ -236,10 +235,6 @@ function render(){
     checklist();
  store.set('adc-pick',JSON.stringify(st));
 }
-$('q-m').innerHTML=Object.entries(CHIPN).map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');
-$('q-m').addEventListener('change',e=>{st.b=e.target.value;render()});
-for(const [id,k] of [['q-n','n'],['q-s','s']])
- $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;render()});
 
 // ---- the diagram: zoom buttons, Ctrl/pinch-wheel, drag to move, double-click
 const v=$('zview'),img=$('zimg'),W=1220;let H=660,z=1,fitted=true;
