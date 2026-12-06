@@ -93,6 +93,12 @@ master first, then copy on.
 - SFT: keep the Sun-safety box and the status line current; no case picture until the case
   is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, or the ASIAIR), with ST-4 relays only as an optional add-on.
+  Its "Where it's at" table is kept current from the project's test results; GPIO numbers stay
+  marked provisional until the board is tested; the ASIAIR route is described as unofficial.
+- ASD: no public repo, licence or download yet ("coming"); don't say it works alongside
+  Astro Rig Monitor until that's confirmed.
+- STC: the website shows only the no-solder build (soldered builds are on GitHub); call
+  something tested only once the project's README says so.
 - ATP: no exposure advice.
 - Facts about a tool come from its project; when unsure, ask rather than guess.
 
