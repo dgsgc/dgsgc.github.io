@@ -34,6 +34,12 @@ test layout changes there in a local preview before publishing.
 Things to keep in step when they change:
 - **ARM download buttons** find the newest `mac-v…` / `win-v…` release themselves, but the
   fallback links in `site/index.html` name a version: bump them at each app release.
+- **ATP download buttons** are picked by `site/pick.js` from the newest `sender-v…`,
+  `sender-win-v…` and `nina-v…` releases; the fallback links in `site/index.html` and
+  `site/send/index.html` name versions: bump them at each release. Direct send (Mac or
+  Windows) is the main ASIAIR route, and the pages say the planner only ever adds plans.
+  When Mac signing lands and when the N.I.N.A. plugin joins N.I.N.A.'s plugin list, the
+  first-open and install wording on both pages changes (the ATP project has the list).
 - **Sitemap** lists 11 pages; add any new page to it.
 - **404 page** lists the tools: keep it in step with the home page's tools.
 
