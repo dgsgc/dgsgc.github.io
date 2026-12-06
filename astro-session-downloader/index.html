@@ -289,9 +289,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <div class="point"><h3>Every copy checked</h3><p>Each frame is checked by SHA-256 after copying, and read back from your drive before it's put in place. A Wi-Fi blip gets a retry, not a broken file.</p></div>
       <div class="point"><h3>Waits for the last frame</h3><p>It starts once the frames have stopped changing, so a frame the ASIAIR is still saving is never copied half-finished.</p></div>
       <div class="point"><h3>Tidy folders</h3><p>A folder per target and night, with frames taken after midnight kept with the evening they belong to. Or choose your own layout, down to mosaic panel and filter.</p></div>
-      <div class="point"><h3>Starts when imaging ends</h3><p>Rather than waiting for 08:00, it can start as soon as every rig's plan has ended and its frames have gone quiet: it listens to each ASIAIR and never sends it anything. Or give it your location and it starts at dawn. New, not yet tried on a real ASIAIR.</p></div>
-      <div class="point"><h3>Flats too, if you like</h3><p>Light frames by default. Turn on flats and dark flats and it copies those as well, checked the same way. New, not yet tried on a real ASIAIR.</p></div>
-      <div class="point"><h3>Nights off are normal</h3><p>Rigs switched off give a calm "nothing to download", not an error. If the computer is asleep at 08:00, it catches up when it wakes.</p></div>
+      <div class="point"><h3>Starts when imaging ends</h3><p>It starts as soon as every rig's plan has ended and its frames have gone quiet: it listens to each ASIAIR and never sends it anything. Or give it your location and it starts at dawn.</p></div>
+      <div class="point"><h3>Flats too, if you like</h3><p>Light frames by default. Turn on flats and dark flats and it copies those as well, checked the same way.</p></div>
+      <div class="point"><h3>Nights off are normal</h3><p>Rigs switched off give a calm "nothing to download", not an error. If the computer is asleep, it catches up when it wakes.</p></div>
       <div class="point"><h3>Tells you what arrived</h3><p>One alert each morning, with a count per rig and target: on your computer, and on your phone through the free ntfy app, or Discord.</p></div>
     </div>
     <div class="shot" style="margin-top:34px"><img src="../img/asd-folders.jpg" width="1600" height="1000" alt="Last night's frames on your drive: a folder per target, mosaic panel, night and filter, and the morning alert saying 214 frames arrived, all checked" style="display:block;width:100%;height:auto" loading="lazy"></div>
@@ -332,7 +332,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <ol class="steps">
       <li><h3>Where the frames go</h3><p>Pick your download folder. On an external drive, it waits until the drive is plugged in.</p></li>
       <li><h3>Your ASIAIRs</h3><p>Add each one with a short telescope name for the folders. <b>Find shares</b> finds the storage holding your images.</p></li>
-      <li><h3>When and how to tell you</h3><p>08:00 by default, or as soon as imaging ends. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p></li>
+      <li><h3>When and how to tell you</h3><p>As soon as imaging ends, or at dawn if you give it your location. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p></li>
       <li><h3>Check, then download</h3><p><b>Check</b> shows where every frame will go before anything is copied. Then <b>Download now</b> for the first run.</p></li>
     </ol>
     <div class="install" style="margin-top:34px">
@@ -340,7 +340,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <div class="card"><h3>Windows</h3><p class="intro">A tray app with its own Python inside. Windows 10 or 11.</p><span class="soon">Release coming</span></div>
       <div class="card"><h3>Linux and Raspberry Pi</h3><p class="intro">Runs from source with Python 3.11 or later.</p><span class="soon">Code coming</span></div>
     </div>
-    <p class="small" style="margin-top:18px">Run it on a computer that's on, or wakes up, in the morning, on the same network as your ASIAIRs. Each ASIAIR needs to be on your home network, not only its own hotspot.</p>
+    <p class="small" style="margin-top:18px">Run it on a computer that's on at the end of the night, or wakes up later, on the same network as your ASIAIRs. Each ASIAIR needs to be on your home network, not only its own hotspot.</p>
   </div>
 </section>
 
@@ -350,7 +350,6 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <table class="spec">
       <tr><td>Proven</td><td>The download logic has done every morning's download from an ASIAIR mini and an ASI2600MC Air since November 2026: waiting for the last frame, picking out the light frames, sorting by target and night, checked copies, never overwriting, and retries after Wi-Fi drops. One night of 330 frames (11.9 GB) matched a manual backup exactly.</td></tr>
       <tr><td>In final testing</td><td>The same logic packaged as an app for every system: a Mac menu-bar app, a Windows tray app, and Linux or Raspberry Pi. It reads the ASIAIR's storage directly, so it works the same everywhere. Now in final testing on real ASIAIRs.</td></tr>
-      <tr><td>New, not yet tried</td><td>Copying flats and dark flats, and starting as soon as imaging ends (or at dawn) instead of at 08:00. Both are built, but not yet tried on a real ASIAIR.</td></tr>
       <tr><td>Next</td><td>The first releases. MIT licence, like the other tools.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it and the downloads when it is. Not made by or connected with ZWO.</p>
