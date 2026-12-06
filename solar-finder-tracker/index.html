@@ -265,7 +265,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <div class="wrap hero">
   <h1>Finds the Sun, centres it,<br>and keeps it there.</h1>
   <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over WiFi, through the Windows PC or ASIAIR already on your rig: no cables to the finder but power.</p>
-  <p class="status">In development: bench-tested, tested on a simulated mount, and its mount moves tested on a real mount through an ASIAIR; the finder itself not yet tried on a mount or the Sun.</p>
+  <p class="status">In development: bench-tested, tested on a simulated mount, and its mount moves tested on a real mount through a PC and through an ASIAIR; the finder itself not yet tried on a mount or the Sun.</p>
   <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through, and it hasn't been tested on the Sun yet.</p></div></div>
   <div class="diagram"><svg viewBox="0 0 900 340" role="img" aria-label="Your phone talks to the ESP32 camera over WiFi; the camera steers the mount over WiFi, through the Windows PC's ASCOM driver or through an ASIAIR; an ST-4 relay add-on is optional">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2802e"/></marker></defs>
@@ -339,11 +339,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h2>Where it's at</h2>
     <table class="spec">
       <tr><td>Tested on the bench</td><td>Finding a bright disc (a lamp), focus, the filter cap, taking over after a GoTo, and noticing when the mount is knocked.</td></tr>
-      <tr><td>Tested on a simulated mount</td><td>All 33 test runs pass, with the real firmware on a computer: through a PC, through an ASIAIR and over ST-4. They cover finding the Sun from the home position, the search, calibration, centring, holding, meridian flips, bad seeing, a knocked mount and the refusals (night, no site set, the ASIAIR guiding). Through a PC or an ASIAIR it centres in 1–4 minutes. Several bugs were found and fixed this way.</td></tr>
+      <tr><td>Tested on a simulated mount</td><td>All 37 test runs pass, with the real firmware on a computer: through a PC, through an ASIAIR and over ST-4. They cover finding the Sun from the home position, the search, calibration, centring, holding, meridian flips, bad seeing, a knocked mount and the refusals (night, no site set, the ASIAIR guiding). Through a PC or an ASIAIR it centres in 1–4 minutes. Several bugs were found and fixed this way.</td></tr>
       <tr><td>Tested with ASCOM</td><td>The PC route against ASCOM's own telescope simulator on a Windows PC: the finder's requests all work and every reply reads correctly.</td></tr>
       <tr><td>Tested through an ASIAIR</td><td>An ASIAIR Mini driving a ZWO AM3N: the finder's GoTos, calibration slews, slow moves and stop all work.</td></tr>
-      <tr><td>Not yet</td><td>A real mount through a PC, the Sun, and the ESP32-S3 build itself. A case is drawn but not printed.</td></tr>
-      <tr><td>Next</td><td>A real mount through a PC by day, the ESP32-S3 board (on order), then the first test on the Sun.</td></tr>
+      <tr><td>Tested through a PC</td><td>A ZWO AM3N through ZWO's ASCOM driver and ASCOM Remote: slews, calibration slews and stop all work. Its driver ignored guide pulses, so the finder now checks and, if needed, holds with timed MoveAxis moves instead.</td></tr>
+      <tr><td>Not yet</td><td>The Sun, and the ESP32-S3 build itself. A case is drawn but not printed.</td></tr>
+      <tr><td>Next</td><td>The ESP32-S3 board (on order), then the first test on the Sun.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
