@@ -1,0 +1,101 @@
+# Websites: where each page lives
+
+All public pages at https://astroimagingtools.com/ are built, changed and published from one
+place: the **Websites** chat. The tool projects keep building the tools and send that chat the
+facts and requests for their pages. This file is the map.
+
+## Pages
+
+| Page | Source | Published by | Facts from |
+|---|---|---|---|
+| Suite home `/`, plus `robots.txt`, `sitemap.xml`, `img/og.jpg`, `404.html` | this repo | push to `main` (GitHub Pages, custom domain in `CNAME`) | all tool projects |
+| Old-address forwards: `astro-mosaic-planner/`, `asiair-mosaic-planner/` (and `404.html` for any page under them), `tracker-pilot/` | this repo | push to `main` | — |
+| Astro Session Downloader (ASD) `/astro-session-downloader/` | this repo | push to `main` | ASD project |
+| Solar Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
+| Star Tracker Controller (STC) `/star-tracker-controller/` | this repo | push to `main` | Star Tracker Controller project |
+| Automatic Dew Controller (ADC) `/automatic-dew-controller/`, `build/`, `build/wiring/` (+ release firmware) | the `automatic-dew-controller` repo: `docs/home/` and `docs/guide/` | its `tools/publish_site.sh` copies them here, then push this repo. **Never hand-edit `automatic-dew-controller/` here**: change the source and run the script | ADC project |
+| Astro Rig Monitor (ARM) `/astro-rig-monitor/` | the `astro-rig-monitor` repo, `site/` | its `.github/workflows/site.yml` on a push to `main` touching `site/` | ARM project |
+| Astro Target Planner (ATP) project page `/astro-target-planner/` and `send/` | the `astro-target-planner` repo, `site/` | its `.github/workflows/pages.yml` on push | ATP project |
+| ATP planner app `/astro-target-planner/app/` | the `astro-target-planner` repo | same workflow | **not a web page: the ATP project changes it** |
+
+**Publishing the ADC pages**
+1. In the ADC repo, commit and push the source change (`docs/home/`, `docs/guide/index.html`,
+   `docs/guide/wiring/`). The wiring sheets in `docs/guide/img/` are made by
+   `diagram/make_guide_diagrams.py` and the firmware in `docs/guide/firmware/` by
+   `tools/build_release.sh`: never edit those by hand.
+2. Pull this repo first and make sure it's clean (the script doesn't pull, and a rebase fails
+   once its copies are in place).
+3. Run the ADC repo's `tools/publish_site.sh` (it copies with `rsync --delete` and refuses if a
+   home-folder path is in the pages).
+4. Here: `git add automatic-dew-controller`, commit, push, then check the live page.
+The build page's installer talks to boxes over Web Serial and reads `firmware/manifest.json`:
+test layout changes there in a local preview before publishing.
+
+Things to keep in step when they change:
+- **ARM download buttons** find the newest `mac-v…` / `win-v…` release themselves, but the
+  fallback links in `site/index.html` name a version: bump them at each app release.
+- **Sitemap** lists 11 pages; add any new page to it.
+- **404 page** lists the tools: keep it in step with the home page's tools.
+
+## Tools: colour, icon, short name
+
+| Tool | Short | Colour | Text on colour | Icon |
+|---|---|---|---|---|
+| Astro Rig Monitor | ARM | `#4fb06d` | | crosshair |
+| Astro Target Planner | ATP | `#3bb3a1` (light mode `#1f8a7a`) | | two overlapping frames |
+| Star Tracker Controller | STC | `#5b8ff0` | | camera with a star |
+| Automatic Dew Controller | ADC | `#62c3e6` | `#04161d` | drop in a circle |
+| Astro Session Downloader | ASD | `#a98bf0` | `#140d26` | arrow into a tray, with a star |
+| Solar Finder & Tracker | SFT | `#f2802e` (`#c4560e` on light) | `#1a0c02` | finder brackets and the Sun |
+
+Menu order of short names: ARM · ATP · STC · ADC · ASD · SFT. The icons' SVG and the rest of the
+look are in [design/README.md](design/README.md) and [design/suite.css](design/suite.css), the
+master copy. Each tool keeps its own copy of the colours (they must work offline): change the
+master first, then copy on.
+
+## Shared rules
+
+**Layout**
+- Every page: `.hero { padding-top: 36px; padding-bottom: 56px; }` with side padding from
+  `.wrap`, so logo, heading and text line up (16 px from the edge on phones). `.lead` has no
+  max-width.
+- Menus: each tool page lists its own section links, then "More tools" last. GitHub links only
+  in footers.
+- Suite home: only the tool cards widen on screens 1180 px and up (6 columns, up to 1440 px);
+  heading and intro stay in the column. Card subtitles don't start with a time of day.
+
+**Search and sharing tags (every page)**
+- Own favicon (the tool's icon).
+- Title about 50–65 characters, "Full Name (ABBR): benefit"; description under 160 characters.
+- `canonical`, `og:url`, `og:type` website, `og:site_name` "Astro imaging tools", `og:image`,
+  `twitter:card` summary_large_image.
+
+**Share pictures (1200 × 630)**
+- Background `#0f1216` with a radial glow in the tool's colour.
+- Left block at left 72 / top 150: icon and short name at 72 px in the tool's colour, heading
+  40 px, one line 25 px in `#a9b2bf`. Footer "ASTRO IMAGING TOOLS · ASTROIMAGINGTOOLS.COM",
+  16 px, 0.1em letter spacing.
+- Right side: either two phones (262 px wide, 9 px `#23282f` frame, one light, one dark) or one
+  wide screenshot (left 600, top 120, width 560).
+- Render with headless Chrome (`--headless=new --hide-scrollbars --force-device-scale-factor=1
+  --window-size=1200,630 --screenshot=…`), then `sips -s format jpeg -s formatOptions 85`.
+  Take phone screenshots in a real 390 × 844 browser window (headless Chrome lays mobile pages
+  out too wide).
+
+**Content**
+- Nothing personal on any page or in any of these repos: no home or network addresses, no
+  details of the author's own rigs or devices, no personal email. Commits use the GitHub
+  no-reply address.
+- Say "example", not "made-up".
+- No "works from firmware x.y" notes.
+- ASD: no "Where it's at" section and no "untested" or "not yet tried" wording (nothing is
+  published until it's finished); no fixed download time.
+- SFT: keep the Sun-safety box and the status line current; no case picture until the case
+  is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
+  Remote, or the ASIAIR), with ST-4 relays only as an optional add-on.
+- ATP: no exposure advice.
+- Facts about a tool come from its project; when unsure, ask rather than guess.
+
+**Publishing**
+- Preview first, get the author's go-ahead, then push.
+- After a push, wait until the live file has changed, then check the live page.
