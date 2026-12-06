@@ -109,5 +109,5 @@ master first, then copy on.
 - Facts about a tool come from its project; when unsure, ask rather than guess.
 
 **Publishing**
-- Preview first, get the author's go-ahead, then push.
+- Preview first. Once the author has agreed to a change, push it; no second go-ahead is needed. A project's request alone isn't the author's agreement.
 - After a push, wait until the live file has changed, then check the live page.
