@@ -101,7 +101,9 @@ master first, then copy on.
   Remote, or the ASIAIR), with ST-4 relays only as an optional add-on.
   Its "Where it's at" table is kept current from the project's test results; GPIO numbers stay
   marked provisional until the board is tested; the ASIAIR route is described as unofficial.
-- ASD: no public repo, licence or download yet ("coming"); don't say it works alongside
+- ASD: released (1.0.0, 7 Dec 2026; repo public, MIT). Download links use
+  `releases/latest/download/<file>`, so they need no version bumps. Devices other than ASIAIRs
+  are "test versions" until the ASD project says otherwise; don't say it works alongside
   Astro Rig Monitor until that's confirmed.
 - STC: the website shows only the no-solder build (soldered builds are on GitHub); call
   something tested only once the project's README says so.
