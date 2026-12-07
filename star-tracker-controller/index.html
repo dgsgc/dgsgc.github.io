@@ -254,6 +254,14 @@ header .wrap { min-height: 72px; }
 footer a.fbtn.gh { background: var(--text); border-color: var(--text); color: #0f1216; font-weight: 600; }
 footer a.fbtn.gh:hover { background: #fff; border-color: #fff; }
 footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
+
+.faq { display: grid; gap: 10px; margin-top: 22px; max-width: 820px; }
+.faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 0 18px; }
+.faq summary { cursor: pointer; padding: 15px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent, var(--ok)); font-size: 22px; font-weight: 400; line-height: 1; flex: none; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin: 0 0 16px; color: var(--text2); }
 </style>
 </head>
 <body>
@@ -262,7 +270,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#5b8ff0"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="20" height="14" rx="3" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19" r="4" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2-3h6l2 3" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 2.2l1.06 2.74 2.74 1.06-2.74 1.06-1.06 2.74-1.06-2.74-2.74-1.06 2.74-1.06z" fill="#5b8ff0"/></svg><span><b>STC</b><small>Star Tracker Controller</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#why">Features</a><a href="#phone">How you use it</a><a href="#works">Works with</a><a href="#build">Build it</a><a href="#start">Get started</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#why">Features</a><a href="#phone">How you use it</a><a href="#works">Works with</a><a href="#build">Build it</a><a href="#start">Get started</a><a href="#faq">Questions</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -364,6 +372,22 @@ sudo systemctl start star-tracker-controller</code></pre>
     <p class="small">Running the installer again updates it and keeps your settings. Want to try it first? It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p>
   </div>
 </section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Which trackers does it work with?</summary><p>Any tracker with an ST-4 guide port, such as the Sky-Watcher Star Adventurer 2i or GTi, or the iOptron SkyGuider Pro.</p></details>
+      <details><summary>Which cameras?</summary><p>Canon EOS bodies over USB, with B on the dial, or Bulb in M on bodies without a B position. It's tested on the EOS 60D. Other makes can be added: a quick check on the bench tells you what works.</p></details>
+      <details><summary>Do I need a laptop or internet in the field?</summary><p>No. Away from home Wi-Fi the Pi makes its own network for your phone, and takes its clock from the phone so plate solving works anywhere.</p></details>
+      <details><summary>Which lenses work with plate solving?</summary><p>About 24–85 mm on APS-C, or 35–135 mm on full frame. Longer lenses aren't supported yet.</p></details>
+      <details><summary>Do I need to solder anything?</summary><p>No. A relay board plugs onto the Pi and three short wires go to an RJ12 socket. A soldered version is in the hardware guide for anyone who prefers it.</p></details>
+      <details><summary>How do I get the frames off?</summary><p>They stay on the camera's card. Take the card out after the night, or copy them over the network from your computer with the fetch_frames tool, which never deletes anything from the card.</p></details>
+      <details><summary>Can I try it without the hardware?</summary><p>Yes. It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p></details>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <dialog id="zoom" aria-label="Larger drawing"><img alt=""><div class="zbar"><span id="zoomCap"></span><button type="button" id="zoomClose" aria-label="Close">×</button></div></dialog>
