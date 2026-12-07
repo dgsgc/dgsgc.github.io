@@ -257,7 +257,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg><span><b>SFT</b><small>Solar Finder &amp; Tracker</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">How it works</a><a href="#build">Build it</a><a href="#status">Where it's at</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#build">Build it</a><a href="#status">Where it's at</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -284,12 +284,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
 <section id="how">
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2>Features</h2>
     <div class="points">
       <div class="point"><h3>Goes to the Sun by itself</h3><p>It reads the site and the time from the mount's driver or the ASIAIR, works out where the Sun is and slews there. If the Sun isn't in view, it searches around it. No GPS, compass or plate solving needed.</p></div>
       <div class="point"><h3>Learns your mount</h3><p>Two short test slews show which way the Sun moves in the picture, so it works however the camera sits on the scope. After a meridian flip it notices and learns again.</p></div>
       <div class="point"><h3>Centres it, then holds it</h3><p>It brings the Sun to the spot you chose in your main camera, then keeps it there all session with small corrections. From the home position to centred takes a few minutes.</p></div>
-      <div class="point"><h3>Through your PC or ASIAIR</h3><p>With a Windows PC at the scope (NINA, SharpCap, FireCapture), it uses the PC's ASCOM mount driver over WiFi. With an ASIAIR, it moves the mount through the ASIAIR itself, with nothing to install.</p></div>
+      <div class="point"><h3>Through your PC or ASIAIR</h3><p>With a Windows PC at the scope (N.I.N.A., SharpCap, FireCapture), it uses the PC's ASCOM mount driver over WiFi. With an ASIAIR, it moves the mount through the ASIAIR itself, with nothing to install.</p></div>
       <div class="point"><h3>ST-4 if you need it</h3><p>For a mount with neither, an optional add-on of four relays presses the ST-4 guide lines, as a hand controller's buttons would.</p></div>
       <div class="point"><h3>Run from your phone</h3><p>The camera serves its own page: the live view, where the Sun is, and buttons for each step, with a daylight look for the bright outdoors.</p></div>
     </div>
@@ -298,7 +298,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
 <section id="phone">
   <div class="wrap">
-    <h2>On your phone</h2>
+    <h2>How you use it</h2>
     <p class="muted">The phone page has a daylight look for sunshine and a dark one.</p>
     <div class="grid2 phones">
       <div><div class="shot phone"><img src="img/waiting-day.jpg" width="600" height="1298" alt="The phone page in daylight: the Sun found and ready to centre" loading="lazy"></div><p class="cap">Daylight look: the Sun found.</p></div>
@@ -323,7 +323,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <div class="card"><h3>On the mount side <span class="price">free</span></h3>
         <ul>
           <li><b>ASIAIR:</b> nothing to install. The finder joins the ASIAIR's WiFi, or the same home network, and moves the mount through it.</li>
-          <li><b>Windows PC:</b> the free ASCOM Platform and your mount's ASCOM driver (NINA users usually have both), plus the free <b>ASCOM Remote</b>, which shares the driver on the network. Plug the mount's USB into the PC: no hand controller needed.</li>
+          <li><b>Windows PC:</b> the free ASCOM Platform and your mount's ASCOM driver (N.I.N.A. users usually have both), plus the free <b>ASCOM Remote</b>, which shares the driver on the network. Plug the mount's USB into the PC: no hand controller needed.</li>
           <li><b>Neither:</b> the ST-4 add-on below.</li>
         </ul></div>
     </div>
@@ -381,7 +381,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <dt>With an ASIAIR</dt><dd>Choose <b>ASIAIR (WiFi)</b>. Under <b>Network and ASIAIR address</b>, enter the ASIAIR's own WiFi name and password and leave the address blank. At home, with the ASIAIR on your home WiFi, enter that network instead and type the ASIAIR's address. Nothing to install: make sure the ASIAIR app has your location set.</dd>
       <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. Then on the finder choose <b>PC (ASCOM Alpaca)</b> and enter the PC's network under <b>Network and PC address</b>. Leave the address blank: it finds the PC by itself.</dd>
     </dl>
-    <p class="muted">Press <b>Test</b>: the log shows the mount, your site and where the Sun is. If NINA or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</p>
+    <p class="muted">Press <b>Test</b>: the log shows the mount, your site and where the Sun is. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</p>
 
     <h3>5 · Checks on the bench</h3>
     <ol>

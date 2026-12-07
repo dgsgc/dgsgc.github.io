@@ -257,6 +257,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 .tree { font: 14.5px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; background: #0a0c0f; border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; color: var(--text2); white-space: pre; overflow-x: auto; margin: 10px 0 0; }
 .tree b { color: var(--text); font-weight: 600; }
 .card .soon { display: inline-block; margin-top: 14px; padding: 8px 14px; border-radius: 8px; font-size: 15px; color: var(--text2); border: 1px dashed #3c434e; }
+h3.sub { font-size: 21px; margin: 40px 0 6px; }
 .need { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
 @media (max-width: 820px) { .need { grid-template-columns: 1fr; } }
 .need > div { background: rgba(169,139,240,.08); border: 1px solid rgba(169,139,240,.40); border-radius: var(--r); padding: 18px 20px; }
@@ -271,7 +272,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#a98bf0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6" fill="none" stroke="#a98bf0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 4v15M10 13l6 6 6-6" fill="none" stroke="#a98bf0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 2.2l1.06 2.74 2.74 1.06-2.74 1.06-1.06 2.74-1.06-2.74-2.74-1.06 2.74-1.06z" fill="#a98bf0"/></svg><span><b>ASD</b><small>Astro Session Downloader</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#need">What you need</a><a href="#how">How it works</a><a href="#morning">Every morning</a><a href="#setup">Setting up</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#how">Features</a><a href="#morning">How you use it</a><a href="#setup">Get started</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -292,20 +293,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <p class="cap">Each ASIAIR, or Air camera with the ASIAIR built in, shares its storage on your home network. As many as you have: the downloader only reads from them, copies the new frames to your drive and checks every one.</p>
 </div>
 
-<section id="need">
-  <div class="wrap">
-    <h2>What you need</h2>
-    <div class="need">
-      <div><h3><span>1</span>Your ASIAIRs on your home Wi-Fi</h3><p>Each ASIAIR or Air camera must join your home network, not only run its own hotspot. That's how the downloader reaches it.</p></div>
-      <div><h3><span>2</span>A computer or NAS on the same network</h3><p>Mac, Windows, a NAS, Linux or a Raspberry Pi, on when imaging ends or waking up later. It catches up when it wakes. On a NAS, nothing else has to be on in the morning.</p></div>
-      <div><h3><span>3</span>Somewhere to keep the frames</h3><p>A folder or external drive with room for a night's frames. It checks there's space before it copies anything.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="how">
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2>Features</h2>
     <div class="points">
       <div class="point"><h3>Safe for your data</h3><p>It only ever reads from the ASIAIRs. Nothing on them is deleted, moved or changed, and nothing on your drive is ever overwritten.</p></div>
       <div class="point"><h3>Every copy checked</h3><p>Each frame is checked by SHA-256 after copying, and read back from your drive before it's put in place. A Wi-Fi blip gets a retry, not a broken file.</p></div>
@@ -343,7 +333,8 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
 <section id="morning">
   <div class="wrap">
-    <h2>Every morning</h2>
+    <h2>How you use it</h2>
+    <p class="muted">Leave it running. Each morning it tells you how the night's download went, with one of these:</p>
     <table class="spec">
       <tr><td><span class="tag ok">Frames downloaded</span></td><td>New frames copied and checked, with a count per rig and target.</td></tr>
       <tr><td><span class="tag ok">No new frames</span></td><td>The rigs were on, but there was nothing new.</td></tr>
@@ -356,8 +347,15 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 </section>
 
 <section id="setup">
-  <div class="wrap">
-    <h2>Setting up</h2>
+  <div class="wrap" id="need">
+    <h2>Get started</h2>
+    <h3 class="sub" style="margin-top:6px">What you need</h3>
+    <div class="need">
+      <div><h3><span>1</span>Your ASIAIRs on your home Wi-Fi</h3><p>Each ASIAIR or Air camera must join your home network, not only run its own hotspot. That's how the downloader reaches it.</p></div>
+      <div><h3><span>2</span>A computer or NAS on the same network</h3><p>Mac, Windows, a NAS, Linux or a Raspberry Pi, on when imaging ends or waking up later. It catches up when it wakes. On a NAS, nothing else has to be on in the morning.</p></div>
+      <div><h3><span>3</span>Somewhere to keep the frames</h3><p>A folder or external drive with room for a night's frames. It checks there's space before it copies anything.</p></div>
+    </div>
+    <h3 class="sub">Setting up</h3>
     <p class="muted">Everything is set in one settings page, with tabs for Status, Frames, Devices, When, Alerts and History. The Mac and Windows apps open it in their own window, with no Terminal needed. On a NAS or a Pi, you open the same page in your browser.</p>
     <ol class="steps">
       <li><h3>Where the frames go</h3><p>Pick your download folder. On an external drive, it waits until the drive is plugged in.</p></li>
