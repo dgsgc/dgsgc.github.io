@@ -1,0 +1,14 @@
+{
+  "name": "SFT Solar Finder & Tracker",
+  "version": "0.9.0",
+  "home_assistant_domain": "",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    { "chipFamily": "ESP32-S3", "parts": [
+      { "path": "sft-0.9.0-esp32s3-bootloader.bin", "offset": 0 },
+      { "path": "sft-0.9.0-esp32s3-partitions.bin", "offset": 32768 },
+      { "path": "sft-0.9.0-esp32s3-boot_app0.bin", "offset": 57344 },
+      { "path": "sft-0.9.0-esp32s3-app.bin", "offset": 65536 } ] }
+  ]
+}

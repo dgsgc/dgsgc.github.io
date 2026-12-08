@@ -237,6 +237,14 @@ header .wrap { min-height: 72px; }
   background: rgba(224,164,58,.14); color: var(--warn); border: 1px solid rgba(224,164,58,.35); }
 .status::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--warn); }
 .grid2.phones { max-width: 620px; }
+.inst { max-width: 820px; }
+.isteps { margin: 0; padding-left: 22px; color: var(--text2); display: grid; gap: 12px; }
+.isteps b { color: var(--text); }
+.isteps .btn, esp-web-install-button { margin-top: 8px; }
+.isteps .btn { margin-right: 8px; }
+.ires { display: block; margin-top: 6px; }
+.ires.ok { color: var(--accent); }
+.ires.bad { color: #ff8a7a; }
 .story { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 18px; }
 .story figure { margin: 0; }
 .story .cap { margin-top: 8px; font-size: 14px; line-height: 1.35; }
@@ -263,7 +271,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg><span><b>SFT</b><small>Solar Finder &amp; Tracker</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#build">Build it</a><a href="#status">Status</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#build">Build it</a><a href="#install">Install</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -320,7 +328,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <section id="build">
   <div class="wrap">
     <h2>Build it</h2>
-    <p class="muted">A few parts and no soldering: a camera board, a camera with a longer lens, and a square of solar film in a printed cap. The camera plugs into the board's socket. Put the firmware on once from the Arduino IDE; after that, updates go over Wi-Fi from the finder's own page. Power it from any USB port on the rig. About £20–30 in all.</p>
+    <p class="muted">A few parts and no soldering: a camera board, a camera with a longer lens, and a square of solar film in a printed cap. The camera plugs into the board's socket. Put the firmware on from this page over USB-C (no Arduino IDE); after that, updates can go over Wi-Fi from the finder's own page. Power it from any USB port on the rig. About £20–30 in all.</p>
     <div class="builds">
       <div class="card"><h3>The finder <span class="price">about £20–30</span></h3>
         <ul>
@@ -343,14 +351,25 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   </div>
 </section>
 
-<section id="status">
+<section id="install">
   <div class="wrap">
-    <h2>Status</h2>
-    <table class="spec">
-      <tr><td>Working</td><td>Setup from the phone, step by step; the status light; and the mount links through an ASIAIR, an INDI rig and a PC (ASCOM Alpaca): going to the Sun, the search, calibration, centring, holding and meridian flips. If a mount's driver ignores guide pulses, it holds the Sun with slow moves instead.</td></tr>
-      <tr><td>Coming next</td><td>First light on the Sun on a real mount, then the main-camera check in sunlight.</td></tr>
-      <tr><td>Later</td><td>The final case and the ST-4 add-on.</td></tr>
-    </table>
+    <h2>Install the firmware</h2>
+    <p class="muted">Straight from this page, with no Arduino IDE. You need Chrome or Edge on a computer (not a phone) and a USB-C data cable.</p>
+    <div class="card inst">
+      <p class="small" id="instno" hidden>This browser can't reach USB devices: open this page in Chrome or Edge on a computer.</p>
+      <p class="small muted" id="remport" hidden>Using the board you picked before, so Chrome won't ask each time. <a href="#" id="otherport">Choose another port</a></p>
+      <ol class="isteps">
+        <li><b>Plug the camera board into this computer</b> with a USB-C data cable.</li>
+        <li><b>Optional: check your board.</b> Pick its port when asked: the page reads the chip and its memory, and says whether it will work.<br><button class="btn" type="button" id="chkbtn">Check my board</button><span class="ires small" id="chkres" aria-live="polite"></span></li>
+        <li><b>Install.</b> Pick the board's port, and tick <b>Erase</b> on a first install.<br>
+          <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button" class="btn primary">Install SFT <span id="fwver">0.9.0</span></button>
+            <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
+            <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button><span class="ires small" id="instres" aria-live="polite"></span></li>
+        <li><b>Press the board's RESET button once</b> when it's done, so it starts the new firmware.</li>
+        <li><b>Set it up.</b> Fit the solar filter, then power the finder anywhere. The light flashes red slowly: setup needed. Join the <b>SolarFinder</b> Wi-Fi (password <b>solarfinder</b>) and open <b>http://sft.local</b>. <a href="#" data-guide="4">How setting it up goes</a></li>
+      </ol>
+      <p class="small" style="margin-top:16px"><b>Updating later:</b> use the same button and leave Erase unticked: your settings are kept. Or on the finder's page, open <b>Tools › Firmware</b> and install <a href="firmware/sft-0.9.0-esp32s3-app.bin" download id="appbin">sft-0.9.0-esp32s3-app.bin</a>.</p>
+    </div>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
 </section>
@@ -371,7 +390,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h3>2 · Camera and board</h3>
     <ol>
       <li>Fit the OV2640 with its 16 mm lens to the board's camera socket.</li>
-      <li>Connect the board's USB-C to a computer for the first firmware install from the Arduino IDE (instructions come with the code). Later updates go over Wi-Fi from the finder's own page.</li>
+      <li>Connect the board's USB-C to a computer and install the firmware from <b>Install the firmware</b> on this page. Later updates go over Wi-Fi from the finder's own page.</li>
     </ol>
 
     <h3>3 · Focus</h3>
@@ -505,7 +524,8 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   const g = document.getElementById("guide"), o = document.getElementById("open-guide");
   if (g && o && typeof g.showModal === "function") {
     o.addEventListener("click", () => { g.showModal(); g.scrollTop = 0; });
-    document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", e => {
+      e.preventDefault();
       g.showModal();
       const h = [...g.querySelectorAll("h3")].find(x => x.textContent.startsWith(b.dataset.guide + " ·"));
       const hd = g.querySelector(".dlg-head"); g.scrollTop = h ? h.offsetTop - (hd ? hd.offsetHeight : 0) - 12 : 0;
@@ -543,6 +563,96 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   h.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const canSerial = "serial" in navigator && !(document.featurePolicy && !document.featurePolicy.allowsFeature("serial"));
+  if (!canSerial) { $("instno").hidden = false; }
+  // the version and the app file come from the manifest, so a new release needs no page change
+  fetch("firmware/manifest.json").then(r => r.ok ? r.json() : null).then(m => {
+    if (!m) return;
+    $("fwver").textContent = m.version;
+    const app = m.builds[0].parts.map(p => p.path).find(p => /-app\.bin$/.test(p));
+    if (app) { $("appbin").href = "firmware/" + app; $("appbin").textContent = app; }
+  }).catch(() => {});
+  // the USB port: Chrome remembers a board once it's picked, so use it without asking again
+  let REM = [], PICKANY = false; const REMHTML = $("remport").innerHTML;
+  async function remPorts() { try { REM = await navigator.serial.getPorts(); } catch (e) { REM = []; } if (!PICKANY) $("remport").innerHTML = REMHTML; $("remport").hidden = REM.length !== 1; }
+  async function getPort() { if (!PICKANY && REM.length === 1) return REM[0]; PICKANY = false; const p = await navigator.serial.requestPort(); remPorts(); return p; }
+  if ("serial" in navigator) { remPorts(); navigator.serial.addEventListener("connect", remPorts); navigator.serial.addEventListener("disconnect", remPorts); }
+  $("remport").addEventListener("click", e => { if (e.target.id !== "otherport") return; e.preventDefault(); PICKANY = true; $("remport").textContent = "Chrome will ask for the port next time."; });
+  // Check my board: read the chip, flash and PSRAM with esptool-js
+  async function readBoard(port) {
+    const { ESPLoader, Transport } = await import("https://unpkg.com/esptool-js@0.7.1/bundle.js");
+    const transport = new Transport(port, false);
+    try {
+      const loader = new ESPLoader({ transport, baudrate: 115200, terminal: { clean() {}, writeLine() {}, write() {} } });
+      const desc = await loader.main();
+      const chip = loader.chip.CHIP_NAME;
+      let flash = "", feats = [];
+      try { flash = await loader.detectFlashSize() || ""; } catch (e) {}
+      try { feats = await loader.chip.getChipFeatures(loader) || []; } catch (e) {}
+      try { await loader.after("hard_reset"); } catch (e) {}
+      return { chip, desc, flash, mb: parseInt(flash, 10) || 0, feats };
+    } finally { try { await transport.disconnect(); } catch (e) {} }
+  }
+  $("chkbtn").addEventListener("click", async () => {
+    const out = $("chkres"); out.className = "ires small";
+    if (!canSerial) { out.textContent = "Checking a board needs Chrome or Edge on a computer, with this page opened from its own web address."; return; }
+    let port; try { port = await getPort(); } catch (e) { out.textContent = "No port chosen."; return; }
+    out.textContent = "Talking to the board…";
+    try {
+      const b = await readBoard(port);
+      const ps = (b.feats.join(" ").match(/PSRAM\s*(\d+)\s*MB/i) || [])[1], psram = ps ? parseInt(ps, 10) : 0;
+      const found = "Found " + b.desc + (b.flash ? ", " + b.flash + " flash" : "") + (psram ? ", " + psram + " MB PSRAM" : ", no PSRAM") + ". ";
+      if (b.chip !== "ESP32-S3") { out.className = "ires small bad"; out.textContent = found + "This board won't work: SFT needs an ESP32-S3."; return; }
+      if (psram < 8) { out.className = "ires small bad"; out.textContent = found + "This board won't work: SFT needs the 8 MB PSRAM version of the S3 (N8R8 or N16R8)."; return; }
+      if (b.mb && b.mb < 8) { out.className = "ires small bad"; out.textContent = found + "This board won't work: SFT needs 8 MB of flash or more."; return; }
+      out.className = "ires small ok"; out.textContent = found + "This board will work.";
+    } catch (e) {
+      try { await port.close(); } catch (_) {}
+      out.textContent = "The board didn't answer (" + (e && e.message || e) + "). Hold BOOT, tap RESET, let go of BOOT, then try again. Close the Arduino IDE's Serial Monitor if it's open.";
+    }
+  });
+  // the install button: open ESP Web Tools' install window ourselves, on the remembered board if there's one
+  document.querySelector("esp-web-install-button button[slot=activate]").addEventListener("click", e => {
+    if (!("serial" in navigator)) return;
+    e.stopPropagation(); e.preventDefault();
+    (async () => {
+      let port; try { port = await getPort(); } catch (err) { return; }
+      try {
+        await import("https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-dialog-ChRWE6GU.js");
+        await port.open({ baudRate: 115200, bufferSize: 8192 });
+      } catch (err) { $("instres").className = "ires small"; $("instres").textContent = "Couldn't open the port (" + (err && err.message || err) + "). Close any other page or program using it, then try again."; return; }
+      const d = document.createElement("ewt-install-dialog");
+      d.port = port; d.manifestPath = "firmware/manifest.json";
+      d.addEventListener("closed", () => { port.close().catch(() => {}); }, { once: true });
+      document.body.appendChild(d);
+    })();
+  }, true);
+  // after a finished install, its "Next" opens a menu: make it "Done", closing the window instead
+  function ewtDone(n) {
+    const t = setInterval(() => {
+      if (!n.isConnected) { clearInterval(t); return; }
+      const acts = n.shadowRoot && n.shadowRoot.querySelector('ewt-page-message[label="Installation complete!"]') && n.shadowRoot.querySelector("div[slot=actions]");
+      if (!acts || acts.dataset.sft) return;
+      acts.dataset.sft = "1";
+      const btn = acts.querySelector("ew-text-button"); if (btn) btn.textContent = "Done";
+      acts.addEventListener("click", e => { e.stopPropagation(); e.preventDefault(); n._handleClose(); }, true);
+    }, 250);
+  }
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.localName === "ewt-install-dialog") {
+    ewtDone(n);
+    n.addEventListener("closed", () => {
+      remPorts();
+      const st = n._installState && n._installState.state, out = $("instres");
+      if (st === "finished") { out.className = "ires small ok"; out.textContent = "Installed SFT " + $("fwver").textContent + ". Now press the board's RESET button once, so it starts the new firmware."; }
+      else if (st === "error") { out.className = "ires small"; out.textContent = "The install didn't finish: " + (n._installState.message || "it stopped with an error") + ". Unplug the board, plug it back in and try again."; }
+    }, { once: true });
+  } }).observe(document.body, { childList: true });
 })();
 </script>
 </body>
