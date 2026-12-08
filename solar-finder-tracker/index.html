@@ -300,6 +300,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <h2>How you use it</h2>
     <p class="muted">The phone page has a daylight look for sunshine and a dark one.</p>
+    <div class="btns" style="margin:14px 0 18px"><button class="btn" type="button" data-guide="4">Setting it up</button><button class="btn" type="button" data-guide="7">Every session</button><button class="btn" type="button" data-guide="8">What the light means</button><button class="btn" type="button" data-guide="9">If something's wrong</button></div>
     <div class="grid2 phones">
       <div><div class="shot phone"><img src="img/waiting-day.jpg" width="600" height="1298" alt="The phone page in daylight: the Sun found and ready to centre" loading="lazy"></div><p class="cap">Daylight look: the Sun found.</p></div>
       <div><div class="shot phone"><img src="img/holding-dark.jpg" width="600" height="1298" alt="The phone page in the dark look: holding the Sun 1.6 arcminutes from centre" loading="lazy"></div><p class="cap">Dark look: holding the Sun in the middle.</p></div>
@@ -319,7 +320,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <li><b>Solar filter:</b> a printed cap and ring holding a 32–34 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
           <li>A USB-C cable to any USB port, hub or power bank on the rig (400 mA at most).</li>
         </ul>
-        <div class="btns"><button class="btn primary" type="button" id="open-guide">Build guide</button></div></div>
+        <div class="btns"><button class="btn primary" type="button" id="open-guide">Build and setup guide</button></div></div>
       <div class="card"><h3>On the mount side <span class="price">free</span></h3>
         <ul>
           <li><b>ASIAIR:</b> nothing to install. The finder joins the ASIAIR's Wi-Fi, or the same home network, and moves the mount through it.</li>
@@ -349,7 +350,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 </main>
 
 <dialog id="guide" aria-labelledby="guide-title">
-  <div class="dlg-head"><h2 id="guide-title">Build guide</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
+  <div class="dlg-head"><h2 id="guide-title">Build and setup guide</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
   <div class="dlg-body">
     <div class="safety" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>The solar film goes on first, every time</b>, and the main scope needs its own proper solar filter. Never look at the Sun through the rig.</p></div></div>
 
@@ -375,7 +376,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h3>4 · Set it up from your phone</h3>
     <ol>
       <li>Fit the solar filters, then power the finder from USB-C. The light flashes red slowly: setup needed.</li>
-      <li>On your phone, join the Wi-Fi network <b>SolarFinder</b> (password <b>solarfinder</b>), then open <b>http://sft.local</b> in your phone's browser.</li>
+      <li>On your phone, join the Wi-Fi network <b>SolarFinder</b> (password <b>solarfinder</b>, unless you set your own when building the firmware), then open <b>http://sft.local</b> in your phone's browser.</li>
       <li>A <b>Solar safety</b> notice appears each time the finder is switched on. Read it, then press <b>I understand: my filters are on</b>.</li>
       <li>Setup has three steps (connect to your Wi-Fi, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
       <li>Step 1, <b>Connect to your Wi-Fi</b>: at home, your home Wi-Fi; in the field, the ASIAIR's or rig's hotspot. Tap yours in the list of networks the finder can see, enter its password, then press <b>Save and join</b>.</li>
@@ -407,21 +408,37 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
         </ul></li>
       <li>Final focus: turn the finder well away from the Sun, take the cap off, turn the lens about 1/8 turn, put the cap back on, aim again and compare the sharpness. Keep the best, then lock the lens. <b>Never take the cap off while the finder faces the Sun.</b></li>
       <li>After a meridian flip it notices and calibrates again by itself. It won't move the mount while the ASIAIR is guiding, at night, or if the site has never been set: it says why on the page.</li>
+      <li>Once the check is done, the light turns <b>green</b>. The finder remembers all of this for every session.</li>
       <li>Optional: once setup is done, turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first). With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the light is purple and the page says what it's waiting for, such as the ASIAIR app connecting the mount. It starts once per connection, and <b>Stop</b> skips it for the rest of that session.</li>
     </ol>
 
-    <h3>7 · The status light</h3>
+    <h3>7 · Every session</h3>
+    <ol>
+      <li>Filters on, with no scratches or pinholes. Power up the rig and the finder.</li>
+      <li>With <b>Start by itself</b> on, open the ASIAIR app as usual (or connect the mount on your PC or INDI rig): the finder starts once the mount is connected. Otherwise, open <b>http://sft.local</b> and press <b>Find the Sun</b>.</li>
+      <li>Image when the light is <b>green</b>.</li>
+    </ol>
+
+    <h3>8 · The status light</h3>
     <p>The board's light shows through the front of the case, one meaning per colour:</p>
     <dl>
       <dt>White</dt><dd>ready</dd>
-      <dt>Purple</dt><dd>waiting to start by itself</dd>
+      <dt>Purple</dt><dd>waiting to start by itself (for the mount or the Sun)</dd>
       <dt>Blue</dt><dd>working: the mount moves, keep clear</dd>
       <dt>Green</dt><dd>holding the Sun</dd>
       <dt>Red, slow flash</dt><dd>setup needed: see the phone</dd>
       <dt>Red, fast flash</dt><dd>something's wrong: see the phone</dd>
     </dl>
 
-    <h3>8 · Optional: the ST-4 add-on</h3>
+    <h3>9 · If something's wrong</h3>
+    <dl>
+      <dt>Red, flashing</dt><dd>Open <b>http://sft.local</b>: the bar at the top says why, and what to do.</dd>
+      <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. On the page, open <b>Target and calibration › Check main camera</b>.</dd>
+      <dt>Can't reach the page</dt><dd>Join the <b>SolarFinder</b> Wi-Fi: it comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 s.</dd>
+      <dt>To restart</dt><dd>Unplug the USB and plug it back in.</dd>
+    </dl>
+
+    <h3>10 · Optional: the ST-4 add-on</h3>
     <p>For a mount with an ST-4 guide port but no PC or ASIAIR. Follow the add-on's wiring diagram, with jumper wires:</p>
     <dl>
       <dt>5V</dt><dd>to the relay module's JD-VCC (relay coils), with the JD-VCC jumper removed</dd>
@@ -470,6 +487,11 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   const g = document.getElementById("guide"), o = document.getElementById("open-guide");
   if (g && o && typeof g.showModal === "function") {
     o.addEventListener("click", () => { g.showModal(); g.scrollTop = 0; });
+    document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => {
+      g.showModal();
+      const h = [...g.querySelectorAll("h3")].find(x => x.textContent.startsWith(b.dataset.guide + " ·"));
+      const hd = g.querySelector(".dlg-head"); g.scrollTop = h ? h.offsetTop - (hd ? hd.offsetHeight : 0) - 12 : 0;
+    }));
     g.querySelector(".dlg-x").addEventListener("click", () => g.close());
     g.addEventListener("click", e => { if (e.target === g) g.close(); });
   }
