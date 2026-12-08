@@ -102,7 +102,10 @@ master first, then copy on.
   note after it (owner, 8 Dec 2026); no case picture until the case
   is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, the ASIAIR, or an INDI rig since 8 Dec 2026), with ST-4 relays only as an optional add-on.
-  The A5 quick start and the status sticker stay unpublished until the Solar Finder chat says they're ready.
+  The A5 quick start and the status sticker are for bought finders only: never publish or link them (owner, 8 Dec 2026).
+  Firmware for the browser installer lives in `solar-finder-tracker/firmware/` (manifest.json + four parts,
+  copied from astro-controllers `solar-finder/docs/install/firmware/` when the Solar Finder chat names a release;
+  delete the old version's .bin files). The page reads the version and the app file name from the manifest.
   Its "Status" table says what works and what's next, kept current from the project's facts; the
   ST-4 add-on's GPIO numbers stay marked as "may still change" until the project confirms them; the
   ASIAIR route is described as unofficial. The safety box keeps "hasn't been tested on the Sun yet"
