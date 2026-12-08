@@ -100,7 +100,8 @@ master first, then copy on.
   published until it's finished); no fixed download time.
 - SFT: keep the Sun-safety box and the status line current; no case picture until the case
   is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
-  Remote, or the ASIAIR), with ST-4 relays only as an optional add-on.
+  Remote, the ASIAIR, or an INDI rig since 8 Dec 2026), with ST-4 relays only as an optional add-on.
+  The A5 quick start and the status sticker stay unpublished until the Solar Finder chat says they're ready.
   Its "Status" table says what works and what's next, kept current from the project's facts; the
   ST-4 add-on's GPIO numbers stay marked as "may still change" until the project confirms them; the
   ASIAIR route is described as unofficial. The safety box keeps "hasn't been tested on the Sun yet"

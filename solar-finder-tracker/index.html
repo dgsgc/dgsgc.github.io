@@ -289,7 +289,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <div class="point"><h3>Goes to the Sun by itself</h3><p>It reads the site and the time from the mount's driver or the ASIAIR, works out where the Sun is and slews there. If the Sun isn't in view, it searches around it. No GPS, compass or plate solving needed.</p></div>
       <div class="point"><h3>Learns your mount</h3><p>Two short test slews show which way the Sun moves in the picture, so it works however the camera sits on the scope. After a meridian flip it notices and learns again.</p></div>
       <div class="point"><h3>Centres it, then holds it</h3><p>It brings the Sun to the spot you chose in your main camera, then keeps it there all session with small corrections. From the home position to centred takes a few minutes.</p></div>
-      <div class="point"><h3>Through your PC or ASIAIR</h3><p>With a Windows PC at the scope (N.I.N.A., SharpCap, FireCapture), it uses the PC's ASCOM mount driver over Wi-Fi. With an ASIAIR, it moves the mount through the ASIAIR itself, with nothing to install.</p></div>
+      <div class="point"><h3>Through your PC or ASIAIR</h3><p>With a Windows PC at the scope (N.I.N.A., SharpCap, FireCapture), it uses the PC's ASCOM mount driver over Wi-Fi. With an ASIAIR, it moves the mount through the ASIAIR itself, with nothing to install. StellarMate, Astroberry and other INDI rigs work too.</p></div>
       <div class="point"><h3>ST-4 if you need it</h3><p>For a mount with neither, an optional add-on of four relays presses the ST-4 guide lines, as a hand controller's buttons would.</p></div>
       <div class="point"><h3>Run from your phone, or not at all</h3><p>The camera serves its own page: the live view, where the Sun is, and buttons for each step, with a daylight look for the bright outdoors. Once it's set up it can start by itself when the mount connects, and a light on the front shows what it's doing.</p></div>
     </div>
@@ -324,7 +324,8 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
         <ul>
           <li><b>ASIAIR:</b> nothing to install. The finder joins the ASIAIR's Wi-Fi, or the same home network, and moves the mount through it.</li>
           <li><b>Windows PC:</b> the free ASCOM Platform and your mount's ASCOM driver (N.I.N.A. users usually have both), plus the free <b>ASCOM Remote</b>, which shares the driver on the network. Plug the mount's USB into the PC: no hand controller needed.</li>
-          <li><b>Neither:</b> the ST-4 add-on below.</li>
+          <li><b>INDI rig</b> (StellarMate, Astroberry, Ekos): nothing to install.</li>
+          <li><b>None of these:</b> the ST-4 add-on below.</li>
         </ul></div>
     </div>
     <h3 style="margin-top:34px">Optional: the ST-4 add-on <span class="small">(about £10 more)</span></h3>
@@ -338,9 +339,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <h2>Status</h2>
     <table class="spec">
-      <tr><td>Working</td><td>The finder on its ESP32-S3 board: the live view, setup from the phone and the status light. Moving the mount through a PC (ASCOM) and through an ASIAIR: going to the Sun, the search, calibration, centring, holding and meridian flips. If a mount's driver ignores guide pulses, it holds the Sun with slow moves instead.</td></tr>
-      <tr><td>Coming next</td><td>Reading the main camera's subs from the ASIAIR, then first light on the Sun.</td></tr>
-      <tr><td>Later</td><td>StellarMate, Astroberry and other INDI rigs, and the printed case.</td></tr>
+      <tr><td>Working</td><td>Setup from the phone, step by step; the status light; and the mount links through an ASIAIR, an INDI rig and a PC (ASCOM Alpaca): going to the Sun, the search, calibration, centring, holding and meridian flips. If a mount's driver ignores guide pulses, it holds the Sun with slow moves instead.</td></tr>
+      <tr><td>Coming next</td><td>First light on the Sun on a real mount, then the main-camera check in sunlight.</td></tr>
+      <tr><td>Later</td><td>The final case and the ST-4 add-on.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
@@ -373,16 +374,20 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
     <h3>4 · Set it up from your phone</h3>
     <ol>
-      <li>Power it from USB-C and join its own Wi-Fi network, <b>SolarFinder</b>, on your phone. Then open <b>http://sft.local</b> in your phone's browser.</li>
-      <li>The first time the page opens after each power-up, a <b>Solar safety</b> notice fills it. Read it, then press <b>I understand: my filters are on</b>.</li>
+      <li>Fit the solar filters, then power the finder from USB-C. The light flashes red slowly: setup needed.</li>
+      <li>On your phone, join the Wi-Fi network <b>SolarFinder</b> (password <b>solarfinder</b>), then open <b>http://sft.local</b> in your phone's browser.</li>
+      <li>A <b>Solar safety</b> notice appears each time the finder is switched on. Read it, then press <b>I understand: my filters are on</b>.</li>
       <li>Setup has three steps (connect to your Wi-Fi, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
-      <li>In step 1, <b>Connect to your Wi-Fi</b>, tap the network your mount is on from the list the finder can see and type its password: at home your home Wi-Fi, in the field the ASIAIR's or rig's hotspot. Once it's on that Wi-Fi, the finder looks for the mount by itself and finds an ASIAIR, or a PC running ASCOM Remote. The type and address can still be set by hand under the fold.</li>
+      <li>Step 1, <b>Connect to your Wi-Fi</b>: at home, your home Wi-Fi; in the field, the ASIAIR's or rig's hotspot. Tap yours in the list of networks the finder can see, enter its password, then press <b>Save and join</b>.</li>
+      <li>Once it's on that Wi-Fi, the finder looks for the mount by itself: an ASIAIR, an INDI rig (StellarMate, Astroberry, Ekos) or a PC running ASCOM Remote. It only lists something that really answers as one of those. The type and address can still be set by hand under the fold.</li>
+      <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30 s countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>.</li>
     </ol>
     <dl>
-      <dt>With an ASIAIR</dt><dd>Pick the ASIAIR's own Wi-Fi, or your home Wi-Fi if the ASIAIR is on it. Nothing to install: make sure the ASIAIR app has your location set.</dd>
-      <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. Then pick the PC's Wi-Fi network on the finder.</dd>
+      <dt>With an ASIAIR</dt><dd>Nothing to install: make sure the ASIAIR app has your location set, and connect the mount in the ASIAIR app as usual.</dd>
+      <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</dd>
+      <dt>With an INDI rig</dt><dd>StellarMate, Astroberry or Ekos with the mount connected: nothing to install.</dd>
     </dl>
-    <p class="muted">Then put your phone back on that same Wi-Fi (with an ASIAIR, connect the mount in the ASIAIR app as usual) and carry on at <b>http://sft.local</b>. Each step on the page appears once the one before it is done. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</p>
+    <p class="muted">SolarFinder's own Wi-Fi comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 s, so you can always reach it.</p>
 
     <h3>5 · Checks on the bench</h3>
     <ol>
@@ -394,15 +399,15 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <ol>
       <li>Put the solar filters on the main scope and the finder: the slews and the search sweep the scope round the Sun. Mount the finder on the scope.</li>
       <li>Level the mount and point it roughly north (a phone compass is fine), and start from the home position: counterweight down, scope at the pole.</li>
-      <li>Press <b>Find the Sun</b> (it appears once the mount is connected). It slews there, searches if needed (up to about 4 minutes), calibrates with two short test slews, then centres and holds. From home to centred takes a few minutes.</li>
+      <li>Press <b>Find the Sun</b> (it appears once the mount is connected). It slews there, searches if needed (up to about 4 minutes), learns how the mount moves with two short test slews (the first time), then centres and holds. From home to centred takes a few minutes.</li>
       <li>The first time only: <b>Check with your main camera</b>, choosing <b>Imaging</b> or <b>Visual</b> (eyepiece). From then on Find centres the Sun on that spot, so the finder doesn't need to be lined up exactly.
         <ul>
           <li><b>ASIAIR:</b> when asked, take a full-frame <b>Preview</b> sub in the ASIAIR app (not Focus or Video). The finder reads it from the ASIAIR, centres the Sun with a small test move, and asks for one or two more subs. If the Sun isn't in the sub, it searches. Like the rest of the ASIAIR route, this is unofficial.</li>
-          <li><b>PC, or visual:</b> answer <b>Is the Sun in view?</b> If not, it searches. Then centre it with the page's arrows and press <b>Done</b>.</li>
+          <li><b>PC, INDI, or visual:</b> answer <b>Is the Sun in view?</b> If not, it searches. Then centre it with the page's arrows and press <b>Done</b>.</li>
         </ul></li>
       <li>Final focus: turn the finder well away from the Sun, take the cap off, turn the lens about 1/8 turn, put the cap back on, aim again and compare the sharpness. Keep the best, then lock the lens. <b>Never take the cap off while the finder faces the Sun.</b></li>
       <li>After a meridian flip it notices and calibrates again by itself. It won't move the mount while the ASIAIR is guiding, at night, or if the site has never been set: it says why on the page.</li>
-      <li>Optional: once setup is done, turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first). With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the page says what for, such as the ASIAIR app connecting the mount. It starts once per connection, and <b>Stop</b> skips it for the rest of that session.</li>
+      <li>Optional: once setup is done, turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first). With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the light is purple and the page says what it's waiting for, such as the ASIAIR app connecting the mount. It starts once per connection, and <b>Stop</b> skips it for the rest of that session.</li>
     </ol>
 
     <h3>7 · The status light</h3>
@@ -435,7 +440,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     </dl>
     <p class="muted">Pin numbers follow the ST-4 standard. Some breakouts print their terminals in reverse order, so check with a meter which terminal goes to which pin of the lead. Then plug a straight 6-wire RJ12 lead into the mount's guide port.</p>
     <ol>
-      <li>In setup step 1, the fold for setting the mount by hand opens by itself: choose <b>ST-4 relays (add-on)</b> from its list (it's offered once the relays are fitted). Plug the finder's ST-4 lead into the mount's guide port.</li>
+      <li>In setup step 1, in the fold for setting the mount by hand, choose <b>ST-4 relays (add-on)</b> from its list (it's offered once the relays are fitted). Plug the finder's ST-4 lead into the mount's guide port.</li>
       <li>With the finder stopped, open <b>Tools › Relay test</b> and press RA+, RA−, DEC+ and DEC− in turn: each relay should click on and let go after 3 s, and no relay should click while the board starts up.</li>
       <li>Set the mount's guide speed to 0.5× (0.25× to 1× works). For a mount without a DEC drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
       <li>Press <b>Start</b> and slew to the Sun with the mount's GoTo or by hand. At <b>SUN FOUND</b>, stop the GoTo; once the Sun is still for 3 s the finder takes over. Calibrating and centring with guide pulses takes 15–20 minutes from a GoTo that misses by a degree or so; after that it holds the Sun within about an arcminute.</li>
