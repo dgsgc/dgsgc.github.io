@@ -98,7 +98,8 @@ master first, then copy on.
 - No "works from firmware x.y" notes.
 - ASD: no "Where it's at" section and no "untested" or "not yet tried" wording (nothing is
   published until it's finished); no fixed download time.
-- SFT: keep the Sun-safety box and the status line current; no case picture until the case
+- SFT: keep the Sun-safety box current; the status line under the hero is just "In development." with no
+  note after it (owner, 8 Dec 2026); no case picture until the case
   is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, the ASIAIR, or an INDI rig since 8 Dec 2026), with ST-4 relays only as an optional add-on.
   The A5 quick start and the status sticker stay unpublished until the Solar Finder chat says they're ready.
