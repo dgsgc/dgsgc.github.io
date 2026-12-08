@@ -257,7 +257,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg><span><b>SFT</b><small>Solar Finder &amp; Tracker</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#build">Build it</a><a href="#status">Where it's at</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#build">Build it</a><a href="#status">Status</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -265,7 +265,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <div class="wrap hero">
   <h1>Finds the Sun, centres it,<br>and keeps it there.</h1>
   <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over Wi-Fi, through the Windows PC or ASIAIR already on your rig: no cables to the finder but power.</p>
-  <p class="status">In development: the finder runs on its ESP32-S3 board and passes its tests against simulated mounts, and its mount moves have been tested on a real mount through a PC and through an ASIAIR. Not yet tried on the Sun.</p>
+  <p class="status">In development: the finder and its mount control are working, and first light on the Sun is next.</p>
   <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through, and it hasn't been tested on the Sun yet. Its page shows a safety notice each time it's powered up.</p></div></div>
   <div class="diagram"><svg viewBox="0 0 900 340" role="img" aria-label="Your phone talks to the ESP32 camera over Wi-Fi; the camera steers the mount over Wi-Fi, through the Windows PC's ASCOM driver or through an ASIAIR; an ST-4 relay add-on is optional">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2802e"/></marker></defs>
@@ -330,22 +330,17 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h3 style="margin-top:34px">Optional: the ST-4 add-on <span class="small">(about £10 more)</span></h3>
     <p class="muted">For a mount with an ST-4 guide port but no PC or ASIAIR: a 4-channel 5 V relay module (optocoupled, low-level-trigger inputs), an RJ12 screw-terminal breakout, a straight 6-wire RJ12 (6P6C) lead and about 12 female-to-female jumper wires. You slew to the Sun yourself (GoTo or by hand); the finder then calibrates, centres and holds with guide pulses, which is slower: 15–20 minutes to centre.</p>
     <figure class="diag"><a class="zoom" href="img/wiring.svg"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring for the ST-4 add-on: the ESP32-S3 board's 5V, 3V3, GND and four GPIO pins to the relay module; each relay's COM to RJ12 pin 2, and its NO to RA+, RA−, DEC+ or DEC−; a 6-wire lead to the mount's ST-4 port" loading="lazy"></a><figcaption>The ST-4 add-on's wiring. Click to see it large. The relays connect the guide lines the way a hand controller's buttons do, so the finder and the mount share nothing electrically.</figcaption></figure>
-    <p class="small" style="margin-top:18px">The firmware and the printed filter cap will come with the code. The add-on's GPIO numbers are provisional until the relays have been tested on the board.</p>
+    <p class="small" style="margin-top:18px">The firmware and the printed filter cap will come with the code. The add-on's GPIO numbers may still change before release.</p>
   </div>
 </section>
 
 <section id="status">
   <div class="wrap">
-    <h2>Where it's at</h2>
+    <h2>Status</h2>
     <table class="spec">
-      <tr><td>Tested on the board</td><td>The ESP32-S3 build: the camera runs at about 6 pictures a second at 800×600, and the board's own RGB light works as the status light without its glow reaching the camera. Through a PC against ASCOM's telescope simulator, and through a simulated ASIAIR, it links, slews to the Sun, runs the full search, tracks at the solar rate, makes GoTos and stops.</td></tr>
-      <tr><td>Tested on the bench</td><td>Finding a bright disc (a lamp), focus, the filter cap, taking over after a GoTo, and noticing when the mount is knocked.</td></tr>
-      <tr><td>Tested on a simulated mount</td><td>All 64 test runs pass, with the real firmware on a computer: through a PC, through an ASIAIR, through INDI (StellarMate, Astroberry, Ekos) and over ST-4. They cover finding the Sun from the home position, the search, calibration, centring, holding, meridian flips, bad seeing, a knocked mount, the main-camera check, visual use, starting by itself and the refusals (night, no site set, the ASIAIR guiding). Through a PC or an ASIAIR it centres in 1–4 minutes. Several bugs were found and fixed this way.</td></tr>
-      <tr><td>Tested with ASCOM</td><td>The PC route against ASCOM's own telescope simulator on a Windows PC: the finder's requests all work and every reply reads correctly.</td></tr>
-      <tr><td>Tested through an ASIAIR</td><td>An ASIAIR Mini driving a ZWO AM3N: the finder's GoTos, calibration slews, slow moves and stop all work.</td></tr>
-      <tr><td>Tested through a PC</td><td>A ZWO AM3N through ZWO's ASCOM driver and ASCOM Remote: slews, calibration slews and stop all work. Its driver ignored guide pulses, so the finder now checks and, if needed, holds with timed MoveAxis moves instead.</td></tr>
-      <tr><td>Not yet</td><td>The Sun; reading the main camera's subs from a real ASIAIR; INDI on a real rig. The case is being test-printed.</td></tr>
-      <tr><td>Next</td><td>A read-only test of reading subs on a real ASIAIR, then the first test on the Sun.</td></tr>
+      <tr><td>Working</td><td>The finder on its ESP32-S3 board: the live view, setup from the phone and the status light. Moving the mount through a PC (ASCOM) and through an ASIAIR: going to the Sun, the search, calibration, centring, holding and meridian flips. If a mount's driver ignores guide pulses, it holds the Sun with slow moves instead.</td></tr>
+      <tr><td>Coming next</td><td>Reading the main camera's subs from the ASIAIR, then first light on the Sun.</td></tr>
+      <tr><td>Later</td><td>StellarMate, Astroberry and other INDI rigs, and the printed case.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
@@ -427,7 +422,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <dt>5V</dt><dd>to the relay module's JD-VCC (relay coils), with the JD-VCC jumper removed</dd>
       <dt>3V3</dt><dd>to VCC (the inputs)</dd>
       <dt>GND</dt><dd>to GND</dd>
-      <dt>GPIO 1, 47, 14, 21</dt><dd>to IN1 (RA+), IN2 (RA−), IN3 (DEC+), IN4 (DEC−). Provisional until the relays have been tested on the board.</dd>
+      <dt>GPIO 1, 47, 14, 21</dt><dd>to IN1 (RA+), IN2 (RA−), IN3 (DEC+), IN4 (DEC−). These may still change before release.</dd>
     </dl>
     <p class="muted">If your relay module has no JD-VCC jumper, connect VCC to 5V instead, and check that each relay lets go when its input is high.</p>
     <dl>

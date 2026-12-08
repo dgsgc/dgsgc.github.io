@@ -101,8 +101,13 @@ master first, then copy on.
 - SFT: keep the Sun-safety box and the status line current; no case picture until the case
   is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, or the ASIAIR), with ST-4 relays only as an optional add-on.
-  Its "Where it's at" table is kept current from the project's test results; GPIO numbers stay
-  marked provisional until the board is tested; the ASIAIR route is described as unofficial.
+  Its "Status" table says what works and what's next, kept current from the project's facts; the
+  ST-4 add-on's GPIO numbers stay marked as "may still change" until the project confirms them; the
+  ASIAIR route is described as unofficial. The safety box keeps "hasn't been tested on the Sun yet"
+  until it has.
+- No "tested on X" wording on any page (owner, 8 Dec 2026: it doesn't look professional): no lists
+  of the devices, mounts or cameras something was tested with, no "being tested now", no test counts.
+  Say what works and what's coming instead. Status tags such as "In testing" on a card are fine.
 - ASD: released (1.0.0, then 1.0.1, both 7 Dec 2026; repo public, MIT). Download links use
   `releases/latest/download/<file>`, so they need no version bumps. Devices other than ASIAIRs
   are "test versions" until the ASD project says otherwise; don't say it works alongside
