@@ -7,7 +7,7 @@
 <meta name="description" content="An ESP32 camera that slews your mount to the Sun and keeps it centred, over Wi-Fi through your PC's ASCOM driver or your ASIAIR. In development.">
 <meta property="og:title" content="Solar Finder &amp; Tracker (SFT)">
 <meta property="og:description" content="Finds the Sun, centres it and holds it there, over Wi-Fi through your PC or ASIAIR. Run from your phone.">
-<meta property="og:image" content="https://astroimagingtools.com/solar-finder-tracker/img/og.jpg?v=2">
+<meta property="og:image" content="https://astroimagingtools.com/solar-finder-tracker/img/og.jpg?v=3">
 <meta property="og:url" content="https://astroimagingtools.com/solar-finder-tracker/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Astro imaging tools">
@@ -97,9 +97,9 @@ button.btn { font-family: inherit; cursor: pointer; }
 .steps p { color: var(--text2); margin: 0; }
 
 /* settings pop-up */
-dialog#guide { width: min(720px, calc(100vw - 32px)); max-height: min(86vh, 900px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--r);
+dialog#guide, dialog#st4 { width: min(720px, calc(100vw - 32px)); max-height: min(86vh, 900px); overflow: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--r);
   background: linear-gradient(180deg, #181c22, #121519); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-dialog#guide::backdrop { background: rgba(5,7,9,.7); backdrop-filter: blur(2px); }
+dialog#guide::backdrop, dialog#st4::backdrop { background: rgba(5,7,9,.7); backdrop-filter: blur(2px); }
 .dlg-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px;
   background: #181c22; border-bottom: 1px solid var(--line); }
 .dlg-head h2 { margin: 0; font-size: 21px; }
@@ -237,6 +237,12 @@ header .wrap { min-height: 72px; }
   background: rgba(224,164,58,.14); color: var(--warn); border: 1px solid rgba(224,164,58,.35); }
 .status::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--warn); }
 .grid2.phones { max-width: 620px; }
+.story { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 18px; }
+.story figure { margin: 0; }
+.story .cap { margin-top: 8px; font-size: 14px; line-height: 1.35; }
+.story .cap b { color: var(--accent); margin-right: 2px; }
+@media (max-width: 1000px) { .story { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .story { grid-template-columns: repeat(2, 1fr); } }
 .strip { margin-top: 34px; }
 .builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
 .builds.one { grid-template-columns: minmax(0, 620px); }
@@ -299,19 +305,22 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <section id="phone">
   <div class="wrap">
     <h2>How you use it</h2>
-    <p class="muted">The phone page has a daylight look for sunshine and a dark one.</p>
-    <div class="btns" style="margin:14px 0 18px"><button class="btn" type="button" data-guide="4">Setting it up</button><button class="btn" type="button" data-guide="7">Every session</button><button class="btn" type="button" data-guide="8">What the light means</button><button class="btn" type="button" data-guide="9">If something's wrong</button></div>
-    <div class="grid2 phones">
-      <div><div class="shot phone"><img src="img/finding-day.jpg" width="600" height="1298" alt="The phone page in daylight: finding the Sun, with the mount moving and a Stop button" loading="lazy"></div><p class="cap">Daylight look: finding the Sun.</p></div>
-      <div><div class="shot phone"><img src="img/holding-dark.jpg" width="600" height="1298" alt="The phone page in the dark look: holding the Sun for 13 minutes, 1.6 arcminutes off target" loading="lazy"></div><p class="cap">Dark look: holding the Sun.</p></div>
+    <div class="story">
+      <figure><div class="shot phone"><img src="img/use-1-wifi.jpg" width="600" height="1298" alt="First-time setup, step 1: the Wi-Fi networks the finder can see" loading="lazy"></div><figcaption class="cap"><b>1</b> Connect it to your Wi-Fi. It finds the mount.</figcaption></figure>
+      <figure><div class="shot phone"><img src="img/use-2-find-sun.jpg" width="600" height="1298" alt="First-time setup, step 2: Wi-Fi done, Find the Sun" loading="lazy"></div><figcaption class="cap"><b>2</b> Press Find the Sun.</figcaption></figure>
+      <figure><div class="shot phone"><img src="img/use-3-finding.jpg" width="600" height="1298" alt="Finding the Sun: the mount is moving, nothing to do" loading="lazy"></div><figcaption class="cap"><b>3</b> It slews and searches by itself.</figcaption></figure>
+      <figure><div class="shot phone"><img src="img/use-4-sub.jpg" width="600" height="1298" alt="Take a sub: the finder asks for one full-frame Preview sub from the ASIAIR" loading="lazy"></div><figcaption class="cap"><b>4</b> Take one sub with your main camera.</figcaption></figure>
+      <figure><div class="shot phone"><img src="img/use-5-holding.jpg" width="600" height="1298" alt="Holding the Sun for 19 minutes, 1.6 arcminutes off target" loading="lazy"></div><figcaption class="cap"><b>5</b> It holds the Sun all session.</figcaption></figure>
+      <figure><div class="shot phone"><img src="img/use-6-start-by-itself.jpg" width="600" height="1298" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></div><figcaption class="cap"><b>6</b> Next time, it starts by itself.</figcaption></figure>
     </div>
+    <div class="btns" style="margin:22px 0 0"><button class="btn" type="button" data-guide="4">Setting it up</button><button class="btn" type="button" data-guide="7">Every session</button><button class="btn" type="button" data-guide="8">What the light means</button><button class="btn" type="button" data-guide="9">If something's wrong</button></div>
   </div>
 </section>
 
 <section id="build">
   <div class="wrap">
     <h2>Build it</h2>
-    <p class="muted">One small build on an ESP32-S3 camera board, run from your phone, with no soldering. It talks to the mount over Wi-Fi, so the only cable is its power.</p>
+    <p class="muted">A few parts and no soldering: a camera board, a camera with a longer lens, and a square of solar film in a printed cap. Plug the camera into the board, put the firmware on over USB-C, and power it from any USB port on the rig. About £20–30 in all.</p>
     <div class="builds">
       <div class="card"><h3>The finder <span class="price">about £20–30</span></h3>
         <ul>
@@ -326,13 +335,11 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <li><b>ASIAIR:</b> nothing to install. The finder joins the ASIAIR's Wi-Fi, or the same home network, and moves the mount through it.</li>
           <li><b>Windows PC:</b> the free ASCOM Platform and your mount's ASCOM driver (N.I.N.A. users usually have both), plus the free <b>ASCOM Remote</b>, which shares the driver on the network. Plug the mount's USB into the PC: no hand controller needed.</li>
           <li><b>INDI rig</b> (StellarMate, Astroberry, Ekos): nothing to install.</li>
-          <li><b>None of these:</b> the ST-4 add-on below.</li>
+          <li><b>None of these:</b> the optional <a href="#" data-dlg="st4">ST-4 add-on</a>.</li>
         </ul></div>
     </div>
-    <h3 style="margin-top:34px">Optional: the ST-4 add-on <span class="small">(about £10 more)</span></h3>
-    <p class="muted">For a mount with an ST-4 guide port but no PC or ASIAIR: a 4-channel 5 V relay module (optocoupled, low-level-trigger inputs), an RJ12 screw-terminal breakout, a straight 6-wire RJ12 (6P6C) lead and about 12 female-to-female jumper wires. You slew to the Sun yourself (GoTo or by hand); the finder then calibrates, centres and holds with guide pulses, which is slower: 15–20 minutes to centre.</p>
-    <figure class="diag"><a class="zoom" href="img/wiring.svg"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring for the ST-4 add-on: the ESP32-S3 board's 5V, 3V3, GND and four GPIO pins to the relay module; each relay's COM to RJ12 pin 2, and its NO to RA+, RA−, DEC+ or DEC−; a 6-wire lead to the mount's ST-4 port" loading="lazy"></a><figcaption>The ST-4 add-on's wiring. Click to see it large. The relays connect the guide lines the way a hand controller's buttons do, so the finder and the mount share nothing electrically.</figcaption></figure>
-    <p class="small" style="margin-top:18px">The firmware and the printed filter cap will come with the code. The add-on's GPIO numbers may still change before release.</p>
+    <p class="small" style="margin-top:18px">The firmware and the printed filter cap will come with the code.</p>
+    <div class="btns" style="margin-top:14px"><button class="btn" type="button" data-dlg="st4">Optional ST-4 add-on</button></div>
   </div>
 </section>
 
@@ -438,8 +445,18 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <dt>To restart</dt><dd>Unplug the USB and plug it back in.</dd>
     </dl>
 
-    <h3>10 · Optional: the ST-4 add-on</h3>
-    <p>For a mount with an ST-4 guide port but no PC or ASIAIR. Follow the add-on's wiring diagram, with jumper wires:</p>
+  </div>
+</dialog>
+
+<dialog id="st4" class="dlg" aria-labelledby="st4-title">
+  <div class="dlg-head"><h2 id="st4-title">Optional ST-4 add-on</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
+  <div class="dlg-body">
+    <p><b>About £10 more.</b></p>
+    <p>For a mount with an ST-4 guide port but no PC or ASIAIR: a 4-channel 5 V relay module (optocoupled, low-level-trigger inputs), an RJ12 screw-terminal breakout, a straight 6-wire RJ12 (6P6C) lead and about 12 female-to-female jumper wires. You slew to the Sun yourself (GoTo or by hand); the finder then calibrates, centres and holds with guide pulses, which is slower: 15–20 minutes to centre.</p>
+    <figure class="diag"><a class="zoom" href="img/wiring.svg"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring for the ST-4 add-on: the ESP32-S3 board's 5V, 3V3, GND and four GPIO pins to the relay module; each relay's COM to RJ12 pin 2, and its NO to RA+, RA−, DEC+ or DEC−; a 6-wire lead to the mount's ST-4 port" loading="lazy"></a><figcaption>The ST-4 add-on's wiring. Click to see it large. The relays connect the guide lines the way a hand controller's buttons do, so the finder and the mount share nothing electrically.</figcaption></figure>
+
+    <h3>Wiring</h3>
+    <p>Follow the diagram above, with jumper wires:</p>
     <dl>
       <dt>5V</dt><dd>to the relay module's JD-VCC (relay coils), with the JD-VCC jumper removed</dd>
       <dt>3V3</dt><dd>to VCC (the inputs)</dd>
@@ -456,6 +473,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <dt>NC, pin 1</dt><dd>left empty</dd>
     </dl>
     <p class="muted">Pin numbers follow the ST-4 standard. Some breakouts print their terminals in reverse order, so check with a meter which terminal goes to which pin of the lead. Then plug a straight 6-wire RJ12 lead into the mount's guide port.</p>
+    <h3>Setting it up</h3>
     <ol>
       <li>In setup step 1, in the fold for setting the mount by hand, choose <b>ST-4 relays (add-on)</b> from its list (it's offered once the relays are fitted). Plug the finder's ST-4 lead into the mount's guide port.</li>
       <li>With the finder stopped, open <b>Tools › Relay test</b> and press RA+, RA−, DEC+ and DEC− in turn: each relay should click on and let go after 3 s, and no relay should click while the board starts up.</li>
@@ -494,6 +512,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     }));
     g.querySelector(".dlg-x").addEventListener("click", () => g.close());
     g.addEventListener("click", e => { if (e.target === g) g.close(); });
+  }
+  const st = document.getElementById("st4");
+  if (st && typeof st.showModal === "function") {
+    document.querySelectorAll('[data-dlg="st4"]').forEach(x => x.addEventListener("click", e => { e.preventDefault(); st.showModal(); st.scrollTop = 0; }));
+    st.querySelector(".dlg-x").addEventListener("click", () => st.close());
+    st.addEventListener("click", e => { if (e.target === st) st.close(); });
   }
   const d = document.getElementById("zoom");
   if (!d || typeof d.showModal !== "function") return;
