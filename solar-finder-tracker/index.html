@@ -265,8 +265,8 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <div class="wrap hero">
   <h1>Finds the Sun, centres it,<br>and keeps it there.</h1>
   <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over Wi-Fi, through the Windows PC or ASIAIR already on your rig: no cables to the finder but power.</p>
-  <p class="status">In development: bench-tested, tested on a simulated mount, and its mount moves tested on a real mount through a PC and through an ASIAIR; the finder itself not yet tried on a mount or the Sun.</p>
-  <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through, and it hasn't been tested on the Sun yet.</p></div></div>
+  <p class="status">In development: the finder runs on its ESP32-S3 board and passes its tests against simulated mounts, and its mount moves have been tested on a real mount through a PC and through an ASIAIR. Not yet tried on the Sun.</p>
+  <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through, and it hasn't been tested on the Sun yet. Its page shows a safety notice each time it's powered up.</p></div></div>
   <div class="diagram"><svg viewBox="0 0 900 340" role="img" aria-label="Your phone talks to the ESP32 camera over Wi-Fi; the camera steers the mount over Wi-Fi, through the Windows PC's ASCOM driver or through an ASIAIR; an ST-4 relay add-on is optional">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2802e"/></marker></defs>
 <rect x="20" y="130" width="170" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="105" y="166" text-anchor="middle">Your phone</text><text class="sub" x="105" y="186" text-anchor="middle">the page, any browser</text>
@@ -291,7 +291,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <div class="point"><h3>Centres it, then holds it</h3><p>It brings the Sun to the spot you chose in your main camera, then keeps it there all session with small corrections. From the home position to centred takes a few minutes.</p></div>
       <div class="point"><h3>Through your PC or ASIAIR</h3><p>With a Windows PC at the scope (N.I.N.A., SharpCap, FireCapture), it uses the PC's ASCOM mount driver over Wi-Fi. With an ASIAIR, it moves the mount through the ASIAIR itself, with nothing to install.</p></div>
       <div class="point"><h3>ST-4 if you need it</h3><p>For a mount with neither, an optional add-on of four relays presses the ST-4 guide lines, as a hand controller's buttons would.</p></div>
-      <div class="point"><h3>Run from your phone</h3><p>The camera serves its own page: the live view, where the Sun is, and buttons for each step, with a daylight look for the bright outdoors.</p></div>
+      <div class="point"><h3>Run from your phone, or not at all</h3><p>The camera serves its own page: the live view, where the Sun is, and buttons for each step, with a daylight look for the bright outdoors. Once it's set up it can start by itself when the mount connects, and a light on the front shows what it's doing.</p></div>
     </div>
   </div>
 </section>
@@ -314,7 +314,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <div class="builds">
       <div class="card"><h3>The finder <span class="price">about £20–30</span></h3>
         <ul>
-          <li><b>ESP32-S3 camera board</b> with PSRAM and a 24-pin camera socket. Its own USB-C gives power.</li>
+          <li><b>ESP32-S3 camera board</b> with PSRAM and a 24-pin camera socket. Its own USB-C gives power, and its RGB light is the status light.</li>
           <li><b>OV2640 camera</b> with an M12 lens holder and a <b>16 mm M12 lens</b> (a field of about 13° × 10°). The camera that comes with most S3 boards has a short, wide fixed lens, so buy this one as well.</li>
           <li><b>Solar filter:</b> a printed cap and ring holding a 32–34 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
           <li>A USB-C cable to any USB port, hub or power bank on the rig (400 mA at most).</li>
@@ -330,7 +330,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h3 style="margin-top:34px">Optional: the ST-4 add-on <span class="small">(about £10 more)</span></h3>
     <p class="muted">For a mount with an ST-4 guide port but no PC or ASIAIR: a 4-channel 5 V relay module (optocoupled, low-level-trigger inputs), an RJ12 screw-terminal breakout, a straight 6-wire RJ12 (6P6C) lead and about 12 female-to-female jumper wires. You slew to the Sun yourself (GoTo or by hand); the finder then calibrates, centres and holds with guide pulses, which is slower: 15–20 minutes to centre.</p>
     <figure class="diag"><a class="zoom" href="img/wiring.svg"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring for the ST-4 add-on: the ESP32-S3 board's 5V, 3V3, GND and four GPIO pins to the relay module; each relay's COM to RJ12 pin 2, and its NO to RA+, RA−, DEC+ or DEC−; a 6-wire lead to the mount's ST-4 port" loading="lazy"></a><figcaption>The ST-4 add-on's wiring. Click to see it large. The relays connect the guide lines the way a hand controller's buttons do, so the finder and the mount share nothing electrically.</figcaption></figure>
-    <p class="small" style="margin-top:18px">The firmware and the printed filter cap will come with the code. The GPIO numbers are provisional until the ESP32-S3 board has been tested.</p>
+    <p class="small" style="margin-top:18px">The firmware and the printed filter cap will come with the code. The add-on's GPIO numbers are provisional until the relays have been tested on the board.</p>
   </div>
 </section>
 
@@ -338,13 +338,14 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <h2>Where it's at</h2>
     <table class="spec">
+      <tr><td>Tested on the board</td><td>The ESP32-S3 build: the camera runs at about 6 pictures a second at 800×600, and the board's own RGB light works as the status light without its glow reaching the camera. Through a PC against ASCOM's telescope simulator, and through a simulated ASIAIR, it links, slews to the Sun, runs the full search, tracks at the solar rate, makes GoTos and stops.</td></tr>
       <tr><td>Tested on the bench</td><td>Finding a bright disc (a lamp), focus, the filter cap, taking over after a GoTo, and noticing when the mount is knocked.</td></tr>
-      <tr><td>Tested on a simulated mount</td><td>All 37 test runs pass, with the real firmware on a computer: through a PC, through an ASIAIR and over ST-4. They cover finding the Sun from the home position, the search, calibration, centring, holding, meridian flips, bad seeing, a knocked mount and the refusals (night, no site set, the ASIAIR guiding). Through a PC or an ASIAIR it centres in 1–4 minutes. Several bugs were found and fixed this way.</td></tr>
+      <tr><td>Tested on a simulated mount</td><td>All 64 test runs pass, with the real firmware on a computer: through a PC, through an ASIAIR, through INDI (StellarMate, Astroberry, Ekos) and over ST-4. They cover finding the Sun from the home position, the search, calibration, centring, holding, meridian flips, bad seeing, a knocked mount, the main-camera check, visual use, starting by itself and the refusals (night, no site set, the ASIAIR guiding). Through a PC or an ASIAIR it centres in 1–4 minutes. Several bugs were found and fixed this way.</td></tr>
       <tr><td>Tested with ASCOM</td><td>The PC route against ASCOM's own telescope simulator on a Windows PC: the finder's requests all work and every reply reads correctly.</td></tr>
       <tr><td>Tested through an ASIAIR</td><td>An ASIAIR Mini driving a ZWO AM3N: the finder's GoTos, calibration slews, slow moves and stop all work.</td></tr>
       <tr><td>Tested through a PC</td><td>A ZWO AM3N through ZWO's ASCOM driver and ASCOM Remote: slews, calibration slews and stop all work. Its driver ignored guide pulses, so the finder now checks and, if needed, holds with timed MoveAxis moves instead.</td></tr>
-      <tr><td>Not yet</td><td>The Sun, and the ESP32-S3 build itself. A case is drawn but not printed.</td></tr>
-      <tr><td>Next</td><td>The ESP32-S3 board (on order), then the first test on the Sun.</td></tr>
+      <tr><td>Not yet</td><td>The Sun; reading the main camera's subs from a real ASIAIR; INDI on a real rig. The case is being test-printed.</td></tr>
+      <tr><td>Next</td><td>A read-only test of reading subs on a real ASIAIR, then the first test on the Sun.</td></tr>
     </table>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
@@ -372,41 +373,60 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h3>3 · Focus</h3>
     <ol>
       <li>Indoors with the filter cap off, focus on something far away (out of a window), using the sharpness number on the page.</li>
-      <li>Final focus is on the Sun (step 7). Then lock the lens with its nut or a dab of glue.</li>
+      <li>Final focus is on the Sun (step 6). Then lock the lens with its nut or a dab of glue.</li>
     </ol>
 
-    <h3>4 · Connect it to your mount</h3>
-    <p>The finder has its own Wi-Fi network for your phone (<b>SolarFinder</b>), and joins one more network to reach the mount. On its page, open <b>Mount</b>:</p>
+    <h3>4 · Set it up from your phone</h3>
+    <ol>
+      <li>Power it from USB-C and join its own Wi-Fi network, <b>SolarFinder</b>, on your phone. The setup page opens by itself (if it doesn't, open <b>http://192.168.4.1</b>).</li>
+      <li>The first time the page opens after each power-up, a <b>Solar safety</b> notice fills it. Read it, then press <b>I understand: my filters are on</b>.</li>
+      <li>Enter the Wi-Fi network your mount is on and press <b>Find my mount</b>. It finds an ASIAIR, or a PC running ASCOM Remote, and tests it. The type and address can still be set by hand under the fold.</li>
+    </ol>
     <dl>
-      <dt>With an ASIAIR</dt><dd>Choose <b>ASIAIR (WiFi)</b>. Under <b>Network and ASIAIR address</b>, enter the ASIAIR's own Wi-Fi name and password and leave the address blank. At home, with the ASIAIR on your home Wi-Fi, enter that network instead and type the ASIAIR's address. Nothing to install: make sure the ASIAIR app has your location set.</dd>
-      <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. Then on the finder choose <b>PC (ASCOM Alpaca)</b> and enter the PC's network under <b>Network and PC address</b>. Leave the address blank: it finds the PC by itself.</dd>
+      <dt>With an ASIAIR</dt><dd>Enter the ASIAIR's own Wi-Fi name and password, or your home Wi-Fi if the ASIAIR is on it. Nothing to install: make sure the ASIAIR app has your location set.</dd>
+      <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. Then enter the PC's Wi-Fi network on the finder.</dd>
     </dl>
-    <p class="muted">Press <b>Test</b>: the log shows the mount, your site and where the Sun is. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</p>
+    <p class="muted">Then put your phone back on that same Wi-Fi (with an ASIAIR, connect the mount in the ASIAIR app as usual) and carry on at <b>http://sft.local</b>. Each step on the page appears once the one before it is done. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</p>
 
     <h3>5 · Checks on the bench</h3>
     <ol>
-      <li>Power it from USB-C, join its <b>SolarFinder</b> Wi-Fi network and open <b>http://192.168.4.1</b> on your phone.</li>
       <li>Indoors, with the filter cap off, point it at a lamp through a sheet of paper: the live view should show one round disc. (Certified film lets through far too little light to see a lamp.) Put the cap back on before it goes anywhere near the Sun.</li>
-      <li>Press <b>Test</b> under Mount, as in step 4. The page's <b>Nudge</b> buttons move the mount a little, to check it answers.</li>
+      <li>The page's arrows move the mount a little, to check it answers.</li>
     </ol>
 
     <h3>6 · First time on the mount</h3>
     <ol>
       <li>Put the solar filters on the main scope and the finder: the slews and the search sweep the scope round the Sun. Mount the finder on the scope.</li>
       <li>Level the mount and point it roughly north (a phone compass is fine), and start from the home position: counterweight down, scope at the pole.</li>
-      <li>Press <b>Find the Sun</b>. It slews there, searches if needed (up to about 4 minutes), calibrates with two short test slews, then centres and holds. From home to centred takes a few minutes.</li>
-      <li>The first time only: centre the Sun in your <b>main camera</b> with the page's <b>Nudge</b> buttons, then press <b>Set target here</b> and keep your hands off the rig for 2 s. From then on Find centres it there, so the finder doesn't need to be lined up exactly.</li>
+      <li>Press <b>Find the Sun</b> (it's greyed out until the mount is connected). It slews there, searches if needed (up to about 4 minutes), calibrates with two short test slews, then centres and holds. From home to centred takes a few minutes.</li>
+      <li>The first time only: <b>Check with your main camera</b>, choosing <b>Imaging</b> or <b>Visual</b> (eyepiece). From then on Find centres the Sun on that spot, so the finder doesn't need to be lined up exactly.
+        <ul>
+          <li><b>ASIAIR:</b> when asked, take a full-frame <b>Preview</b> sub in the ASIAIR app (not Focus or Video). The finder reads it from the ASIAIR, centres the Sun with a small test move, and asks for one or two more subs. If the Sun isn't in the sub, it searches. Like the rest of the ASIAIR route, this is unofficial.</li>
+          <li><b>PC, or visual:</b> answer <b>Is the Sun in view?</b> If not, it searches. Then centre it with the page's arrows and press <b>Done</b>.</li>
+        </ul></li>
       <li>Final focus: turn the finder well away from the Sun, take the cap off, turn the lens about 1/8 turn, put the cap back on, aim again and compare the sharpness. Keep the best, then lock the lens. <b>Never take the cap off while the finder faces the Sun.</b></li>
       <li>After a meridian flip it notices and calibrates again by itself. It won't move the mount while the ASIAIR is guiding, at night, or if the site has never been set: it says why on the page.</li>
+      <li>Optional: once setup is done, the page offers <b>Start by itself</b>, with an explanation to confirm. With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. It starts once per connection, and Stop stays stopped.</li>
     </ol>
 
-    <h3>7 · Optional: the ST-4 add-on</h3>
+    <h3>7 · The status light</h3>
+    <p>The board's light shows through the front of the case, one meaning per colour:</p>
+    <dl>
+      <dt>White</dt><dd>ready</dd>
+      <dt>Purple</dt><dd>waiting to start by itself</dd>
+      <dt>Blue</dt><dd>working: the mount moves, keep clear</dd>
+      <dt>Green</dt><dd>holding the Sun</dd>
+      <dt>Red, slow flash</dt><dd>setup needed: see the phone</dd>
+      <dt>Red, fast flash</dt><dd>something's wrong: see the phone</dd>
+    </dl>
+
+    <h3>8 · Optional: the ST-4 add-on</h3>
     <p>For a mount with an ST-4 guide port but no PC or ASIAIR. Follow the add-on's wiring diagram, with jumper wires:</p>
     <dl>
       <dt>5V</dt><dd>to the relay module's JD-VCC (relay coils), with the JD-VCC jumper removed</dd>
       <dt>3V3</dt><dd>to VCC (the inputs)</dd>
       <dt>GND</dt><dd>to GND</dd>
-      <dt>GPIO 1, 2, 14, 21</dt><dd>to IN1 (RA+), IN2 (RA−), IN3 (DEC+), IN4 (DEC−). Provisional until the S3 board is tested.</dd>
+      <dt>GPIO 1, 47, 14, 21</dt><dd>to IN1 (RA+), IN2 (RA−), IN3 (DEC+), IN4 (DEC−). Provisional until the relays have been tested on the board.</dd>
     </dl>
     <p class="muted">If your relay module has no JD-VCC jumper, connect VCC to 5V instead, and check that each relay lets go when its input is high.</p>
     <dl>
@@ -419,9 +439,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     </dl>
     <p class="muted">Pin numbers follow the ST-4 standard. Some breakouts print their terminals in reverse order, so check with a meter which terminal goes to which pin of the lead. Then plug a straight 6-wire RJ12 lead into the mount's guide port.</p>
     <ol>
-      <li>Under <b>Mount</b>, choose <b>ST-4 relays</b>. Under <b>Tools › Relay test</b>, press RA+, RA−, DEC+ and DEC− in turn: each relay should click on and let go after 3 s, and no relay should click while the board starts up.</li>
+      <li>In the mount step, open the fold and choose <b>ST-4 relays</b>. Under <b>Tools › Relay test</b>, press RA+, RA−, DEC+ and DEC− in turn: each relay should click on and let go after 3 s, and no relay should click while the board starts up.</li>
       <li>Set the mount's guide speed to 0.5× (0.25× to 1× works). For a mount without a DEC drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
-      <li>Centre the Sun in the main camera by hand, then press <b>Set target here</b>.</li>
+      <li>Centre the Sun in the main camera by hand, then do the main-camera check as in step 6.</li>
       <li>Press <b>Start</b> and slew to the Sun with the mount's GoTo or by hand. At <b>SUN FOUND</b>, stop the GoTo; once the Sun is still for 3 s the finder takes over. Calibrating and centring with guide pulses takes 15–20 minutes from a GoTo that misses by a degree or so; after that it holds the Sun within about an arcminute.</li>
     </ol>
   </div>

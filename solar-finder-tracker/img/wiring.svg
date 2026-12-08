@@ -25,7 +25,7 @@
 <text class="pr" x="276" y="225">3V3</text>
 <text class="pr" x="276" y="265">GND</text>
 <text class="pr" x="276" y="315">GPIO 1</text>
-<text class="pr" x="276" y="350">GPIO 2</text>
+<text class="pr" x="276" y="350">GPIO 47</text>
 <text class="pr" x="276" y="385">GPIO 14</text>
 <text class="pr" x="276" y="420">GPIO 21</text>
 </g>
@@ -99,6 +99,6 @@
 <!-- notes -->
 <text class="m" x="40" y="530">Remove the relay module's JD-VCC jumper: JD-VCC to 5V (relay coils), VCC to 3V3 (inputs).</text>
 <text class="m" x="40" y="549">No JD-VCC jumper on yours? VCC to 5V, and check each relay lets go when its input is high.</text>
-<text class="m" x="40" y="568">GPIO numbers are provisional until the ESP32-S3 board has been tested: the guide will confirm them.</text>
+<text class="m" x="40" y="568">GPIO numbers are provisional until the relays have been tested on the ESP32-S3 board.</text>
 <text class="m" x="40" y="587">RJ12 pins as in the ST-4 standard. Some breakouts print their terminals in reverse order: check with a meter.</text>
 </svg>
