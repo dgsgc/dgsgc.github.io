@@ -380,11 +380,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <ol>
       <li>Power it from USB-C and join its own Wi-Fi network, <b>SolarFinder</b>, on your phone. The setup page opens by itself (if it doesn't, open <b>http://192.168.4.1</b>).</li>
       <li>The first time the page opens after each power-up, a <b>Solar safety</b> notice fills it. Read it, then press <b>I understand: my filters are on</b>.</li>
-      <li>Enter the Wi-Fi network your mount is on and press <b>Find my mount</b>. It finds an ASIAIR, or a PC running ASCOM Remote, and tests it. The type and address can still be set by hand under the fold.</li>
+      <li>Setup has three steps (connect the mount, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
+      <li>In step 1, tap the Wi-Fi network your mount is on from the list the finder can see, type its password and press <b>Find my mount</b>. It finds an ASIAIR, or a PC running ASCOM Remote, and tests it. The type and address can still be set by hand under the fold.</li>
     </ol>
     <dl>
-      <dt>With an ASIAIR</dt><dd>Enter the ASIAIR's own Wi-Fi name and password, or your home Wi-Fi if the ASIAIR is on it. Nothing to install: make sure the ASIAIR app has your location set.</dd>
-      <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. Then enter the PC's Wi-Fi network on the finder.</dd>
+      <dt>With an ASIAIR</dt><dd>Pick the ASIAIR's own Wi-Fi, or your home Wi-Fi if the ASIAIR is on it. Nothing to install: make sure the ASIAIR app has your location set.</dd>
+      <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. Then pick the PC's Wi-Fi network on the finder.</dd>
     </dl>
     <p class="muted">Then put your phone back on that same Wi-Fi (with an ASIAIR, connect the mount in the ASIAIR app as usual) and carry on at <b>http://sft.local</b>. Each step on the page appears once the one before it is done. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</p>
 
@@ -406,7 +407,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
         </ul></li>
       <li>Final focus: turn the finder well away from the Sun, take the cap off, turn the lens about 1/8 turn, put the cap back on, aim again and compare the sharpness. Keep the best, then lock the lens. <b>Never take the cap off while the finder faces the Sun.</b></li>
       <li>After a meridian flip it notices and calibrates again by itself. It won't move the mount while the ASIAIR is guiding, at night, or if the site has never been set: it says why on the page.</li>
-      <li>Optional: once setup is done, the page offers <b>Start by itself</b>, with an explanation to confirm. With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. It starts once per connection, and Stop stays stopped.</li>
+      <li>Optional: once setup is done, turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first). With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the page says what for, such as the ASIAIR app connecting the mount. It starts once per connection, and <b>Stop</b> skips it for the rest of that session.</li>
     </ol>
 
     <h3>7 · The status light</h3>
