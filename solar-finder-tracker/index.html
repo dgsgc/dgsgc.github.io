@@ -373,10 +373,10 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
     <h3>4 · Set it up from your phone</h3>
     <ol>
-      <li>Power it from USB-C and join its own Wi-Fi network, <b>SolarFinder</b>, on your phone. The setup page opens by itself (if it doesn't, open <b>http://192.168.4.1</b>).</li>
+      <li>Power it from USB-C and join its own Wi-Fi network, <b>SolarFinder</b>, on your phone. Then open <b>http://sft.local</b> in your phone's browser.</li>
       <li>The first time the page opens after each power-up, a <b>Solar safety</b> notice fills it. Read it, then press <b>I understand: my filters are on</b>.</li>
-      <li>Setup has three steps (connect the mount, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
-      <li>In step 1, tap the Wi-Fi network your mount is on from the list the finder can see, type its password and press <b>Find my mount</b>. It finds an ASIAIR, or a PC running ASCOM Remote, and tests it. The type and address can still be set by hand under the fold.</li>
+      <li>Setup has three steps (connect to your Wi-Fi, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
+      <li>In step 1, <b>Connect to your Wi-Fi</b>, tap the network your mount is on from the list the finder can see and type its password: at home your home Wi-Fi, in the field the ASIAIR's or rig's hotspot. Once it's on that Wi-Fi, the finder looks for the mount by itself and finds an ASIAIR, or a PC running ASCOM Remote. The type and address can still be set by hand under the fold.</li>
     </ol>
     <dl>
       <dt>With an ASIAIR</dt><dd>Pick the ASIAIR's own Wi-Fi, or your home Wi-Fi if the ASIAIR is on it. Nothing to install: make sure the ASIAIR app has your location set.</dd>
@@ -435,7 +435,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     </dl>
     <p class="muted">Pin numbers follow the ST-4 standard. Some breakouts print their terminals in reverse order, so check with a meter which terminal goes to which pin of the lead. Then plug a straight 6-wire RJ12 lead into the mount's guide port.</p>
     <ol>
-      <li>In setup step 1, <b>Connect the mount</b>, the fold for setting the mount by hand opens by itself: choose <b>ST-4 relays (add-on)</b> from its list (it's offered once the relays are fitted). Plug the finder's ST-4 lead into the mount's guide port.</li>
+      <li>In setup step 1, the fold for setting the mount by hand opens by itself: choose <b>ST-4 relays (add-on)</b> from its list (it's offered once the relays are fitted). Plug the finder's ST-4 lead into the mount's guide port.</li>
       <li>With the finder stopped, open <b>Tools › Relay test</b> and press RA+, RA−, DEC+ and DEC− in turn: each relay should click on and let go after 3 s, and no relay should click while the board starts up.</li>
       <li>Set the mount's guide speed to 0.5× (0.25× to 1× works). For a mount without a DEC drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
       <li>Press <b>Start</b> and slew to the Sun with the mount's GoTo or by hand. At <b>SUN FOUND</b>, stop the GoTo; once the Sun is still for 3 s the finder takes over. Calibrating and centring with guide pulses takes 15–20 minutes from a GoTo that misses by a degree or so; after that it holds the Sun within about an arcminute.</li>
