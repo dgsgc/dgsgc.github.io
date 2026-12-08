@@ -362,13 +362,13 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
         <li><b>Plug the camera board into this computer</b> with a USB-C data cable.</li>
         <li><b>Optional: check your board.</b> Pick its port when asked: the page reads the chip and its memory, and says whether it will work.<br><button class="btn" type="button" id="chkbtn">Check my board</button><span class="ires small" id="chkres" aria-live="polite"></span></li>
         <li><b>Install.</b> Pick the board's port, and tick <b>Erase</b> on a first install.<br>
-          <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button" class="btn primary">Install SFT <span id="fwver">0.9.0</span></button>
+          <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button" class="btn primary">Install SFT <span id="fwver">0.9.1</span></button>
             <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
             <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button><span class="ires small" id="instres" aria-live="polite"></span></li>
         <li><b>Press the board's RESET button once</b> when it's done, so it starts the new firmware.</li>
         <li><b>Set it up.</b> Fit the solar filter, then power the finder anywhere. The light flashes red slowly: setup needed. Join the <b>SolarFinder</b> Wi-Fi (password <b>solarfinder</b>) and open <b>http://sft.local</b>. <a href="#" data-guide="4">How setting it up goes</a></li>
       </ol>
-      <p class="small" style="margin-top:16px"><b>Updating later:</b> use the same button and leave Erase unticked: your settings are kept. Or on the finder's page, open <b>Tools › Firmware</b> and install <a href="firmware/sft-0.9.0-esp32s3-app.bin" download id="appbin">sft-0.9.0-esp32s3-app.bin</a>.</p>
+      <p class="small" style="margin-top:16px"><b>Updating later:</b> use the same button and leave Erase unticked: your settings are kept. Or on the finder's page, open <b>Tools › Firmware</b> and install <a href="firmware/sft-0.9.1-esp32s3-app.bin" download id="appbin">sft-0.9.1-esp32s3-app.bin</a>.</p>
     </div>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
@@ -407,7 +407,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <li>Setup has three steps (connect to your Wi-Fi, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
       <li>Step 1, <b>Connect to your Wi-Fi</b>: at home, your home Wi-Fi; in the field, the ASIAIR's or rig's hotspot. Tap yours in the list of networks the finder can see, enter its password, then press <b>Save and join</b>.</li>
       <li>Once it's on that Wi-Fi, the finder looks for the mount by itself: an ASIAIR, an INDI rig (StellarMate, Astroberry, Ekos) or a PC running ASCOM Remote. It only lists something that really answers as one of those. The type and address can still be set by hand under the fold.</li>
-      <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30 s countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>.</li>
+      <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30 s countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>. With no phone on SolarFinder, it turns off by itself once the mount link works, also while the finder holds the Sun.</li>
     </ol>
     <dl>
       <dt>With an ASIAIR</dt><dd>Nothing to install: make sure the ASIAIR app has your location set, and connect the mount in the ASIAIR app as usual.</dd>
@@ -435,7 +435,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <li>Final focus: turn the finder well away from the Sun, take the cap off, turn the lens about 1/8 turn, put the cap back on, aim again and compare the sharpness. Keep the best, then lock the lens. <b>Never take the cap off while the finder faces the Sun.</b></li>
       <li>After a meridian flip it notices and calibrates again by itself. It won't move the mount while the ASIAIR is guiding, at night, or if the site has never been set: it says why on the page.</li>
       <li>Once the check is done, the light turns <b>green</b>. The finder remembers all of this for every session.</li>
-      <li>Optional: once setup is done, turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first). With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the light is purple and the page says what it's waiting for, such as the ASIAIR app connecting the mount. It starts once per connection, and <b>Stop</b> skips it for the rest of that session.</li>
+      <li>Optional: once setup is done, turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first). With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the light is purple and the page says what it's waiting for, such as the ASIAIR app connecting the mount. It starts once per connection, and <b>Stop</b> skips it for the rest of that session. If the finder restarts with the Sun still in view, it carries on without a GoTo. If the mount loses power and wakes believing it's at home (an HEQ5 with EQMOD, say) within 30 minutes of the finder following the Sun, it won't slew by itself: the page says why. Once you've checked the mount really is at home, press <b>Find the Sun</b>.</li>
     </ol>
 
     <h3>7 · Every session</h3>
@@ -460,6 +460,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <dl>
       <dt>Red, flashing</dt><dd>Open <b>http://sft.local</b>: the bar at the top says why, and what to do.</dd>
       <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. On the page, open <b>Target and calibration › Check main camera</b>.</dd>
+      <dt>Didn't start by itself</dt><dd>The mount may have lost power. Check it's at home, then press <b>Find the Sun</b>.</dd>
       <dt>Can't reach the page</dt><dd>Join the <b>SolarFinder</b> Wi-Fi: it comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 s.</dd>
       <dt>To restart</dt><dd>Unplug the USB and plug it back in.</dd>
     </dl>
