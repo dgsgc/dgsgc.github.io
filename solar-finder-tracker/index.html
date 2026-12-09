@@ -99,6 +99,7 @@ button.btn { font-family: inherit; cursor: pointer; }
 .tag.warn { background: rgba(224,164,58,.18); color: var(--warn); }
 .tag.alert { background: rgba(226,91,75,.2); color: var(--alert); }
 
+#phone .intro { color: var(--text2); margin: 4px 0 18px; }
 .steps { list-style: none; counter-reset: st; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 34px; }
 .steps li { counter-increment: st; position: relative; padding-left: 46px; }
 .steps li::before { content: counter(st); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
@@ -295,14 +296,6 @@ code.key { font-size: .95em; }
 .v-warn { border-color: var(--warn); background: rgba(224,164,58,.10); } .v-warn svg { color: var(--warn); }
 .v-bad { border-color: var(--alert); background: rgba(226,91,75,.10); } .v-bad svg { color: var(--alert); }
 .v-info { border-color: var(--line); background: rgba(255,255,255,.03); } .v-info svg { color: var(--text2); }
-.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 22px; }
-.flow-step .shot { width: 78%; margin: 0 auto 14px; }
-.flow-step h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 17px; }
-.flow-step h3 .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #1a0c02; display: grid; place-items: center; font-size: 14px; }
-.flow-step p { margin: 0; color: var(--text2); font-size: 15.5px; }
-#phone .intro { color: var(--text2); margin: 4px 0 0; }
-@media (max-width: 900px) { .flow { grid-template-columns: repeat(2, 1fr); gap: 30px 22px; } }
-@media (max-width: 480px) { .flow { grid-template-columns: 1fr; } .flow-step .shot { width: 62%; } }
 .strip { margin-top: 34px; }
 .builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
 .builds.one { grid-template-columns: minmax(0, 620px); }
@@ -358,12 +351,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <h2>How you use it</h2>
     <p class="intro">Everything happens on the finder's own page, in your phone's browser. There's no app to install.</p>
-    <div class="flow">
-      <div class="flow-step"><div class="shot phone"><img src="img/use-1-wifi.jpg" width="600" height="1298" alt="Setup: the Wi-Fi networks the finder can see" loading="lazy"></div><h3><span class="n">1</span>Set it up once</h3><p>Connect it to your home or rig Wi-Fi from your phone. It finds the mount by itself. Then a one-off check with your main camera teaches it where the Sun should sit.</p></div>
-      <div class="flow-step"><div class="shot phone"><img src="img/use-3-finding.jpg" width="600" height="1298" alt="Finding the Sun: the mount is moving, nothing to do" loading="lazy"></div><h3><span class="n">2</span>Press Find the Sun</h3><p>It slews to the Sun, searches if it isn't in view, and centres it on that spot. From home to centred takes a few minutes.</p></div>
-      <div class="flow-step"><div class="shot phone"><img src="img/use-5-holding.jpg" width="600" height="1298" alt="Holding the Sun for 19 minutes, 1.6 arcminutes off target" loading="lazy"></div><h3><span class="n">3</span>It holds it there</h3><p>It keeps the Sun centred all session, and the light on the finder turns green. That's when you image.</p></div>
-      <div class="flow-step"><div class="shot phone"><img src="img/use-6-start-by-itself.jpg" width="600" height="1298" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></div><h3><span class="n">4</span>Next time, hands off</h3><p>Turn on Start by itself and it begins as soon as the mount connects and the Sun is up, with no phone needed.</p></div>
-    </div>
+    <ol class="steps">
+      <li><h3>Set it up once</h3><p>Connect it to your home or rig Wi-Fi from your phone. It finds the mount by itself. Then a one-off check with your main camera teaches it where the Sun should sit.</p></li>
+      <li><h3>Press Find the Sun</h3><p>It slews to the Sun, searches if it isn't in view, and centres it on that spot. From home to centred takes a few minutes.</p></li>
+      <li><h3>It holds it there</h3><p>It keeps the Sun centred all session, and the light on the finder turns green. That's when you image.</p></li>
+      <li><h3>Next time, hands off</h3><p>Turn on Start by itself and it begins as soon as the mount connects and the Sun is up, with no phone needed.</p></li>
+    </ol>
     <div class="btns" style="margin:26px 0 0"><a class="btn primary" href="guide/">Read the user guide</a></div>
   </div>
 </section>
