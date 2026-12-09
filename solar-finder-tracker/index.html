@@ -386,7 +386,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install SFT <span id="fwver">0.9.1</span></button>
             <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
             <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button><span class="ires small" id="instres" aria-live="polite"></span></li>
-        <li><b>Restart it.</b> Press the board's RESET button once. This page says when it's running.<span class="ires small" id="rstres" aria-live="polite"></span></li>
+        <li><b>It restarts.</b> The board restarts by itself and this page says when it's running. If it doesn't within a few seconds, press RESET once.<span class="ires small" id="rstres" aria-live="polite"></span></li>
         <li><b>Finish on your phone.</b>
           <ol class="sub">
             <li>Fit the solar filter and power the finder. Its light flashes red slowly: setup needed.</li>
@@ -744,7 +744,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     n.addEventListener("closed", () => {
       remPorts();
       const st = n._installState && n._installState.state, out = $("instres");
-      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, "Now press the board's RESET button once."); istepDone(0, 1); const rs = $("rstres"); rs.className = "ires small"; rs.textContent = "Listening for the board…"; hearStart(n.port, rs, $("fwver").textContent); }
+      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, ""); istepDone(0, 1); const rs = $("rstres"); rs.className = "ires small"; rs.textContent = "Listening for the board…"; hearStart(n.port, rs, $("fwver").textContent); }
       else if (st === "error") { verdict(out, "bad", "The install didn't finish", (n._installState.message || "It stopped with an error") + ". Unplug the board, plug it back in and try again."); }
     }, { once: true });
   } }).observe(document.body, { childList: true });
