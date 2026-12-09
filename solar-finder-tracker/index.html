@@ -404,7 +404,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <button class="ibtn" type="submit">Register interest</button>
           <div id="ires" aria-live="polite"></div>
         </form>
-        <p class="small">I'll email you once the first batch is ready. No payment until then. Your details are only used for that.</p>
+        <p class="small">We'll email you once the first batch is ready. No payment until then. Your details are only used for that.</p>
       </div>
     </div>
   </div>
@@ -747,7 +747,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         [...f.querySelectorAll("label, button")].forEach(el => el.hidden = true);
-        box("ok", "Thanks, you're on the list", "I'll email you once the first batch is ready.");
+        box("ok", "Thanks, you're on the list", "We'll email you once the first batch is ready.");
         return;
       }
       box("warn", "That didn't go through", r.status === 422 && j.message ? j.message : "Please try again in a minute.");
