@@ -60,6 +60,13 @@ header nav a:hover { color: var(--text); }
 .devices + .cap { margin-top: 14px; }
 
 /* buttons */
+.faq { display: grid; gap: 10px; margin-top: 22px; max-width: 820px; }
+.faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 0 18px; }
+.faq summary { cursor: pointer; padding: 15px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent, var(--ok)); font-size: 22px; font-weight: 400; line-height: 1; flex: none; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { margin: 0 0 16px; color: var(--text2); }
 .dl { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 16px;
        text-decoration: none; border: 1px solid #3c434e; color: var(--text); background: #20252c; }
@@ -316,7 +323,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg><span><b>SFT</b><small>Solar Finder &amp; Tracker</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#buy">Buy</a><a href="#build">Build it</a><a href="#install">Install</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#buy">Buy</a><a href="#build">Build it</a><a href="#install">Install</a><a href="#faq">Questions</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -325,6 +332,10 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <h1>Finds the Sun, centres it,<br>and keeps it there.</h1>
   <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over Wi-Fi, through the ASIAIR, INDI rig or Windows PC already on your rig: no cables to the finder but power.</p>
   <p class="status">In development.</p>
+  <div class="dl">
+    <a class="btn primary" href="#buy">Register your interest</a>
+    <a class="btn" href="#build">Build it yourself</a>
+  </div>
   <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through, and it hasn't been tested on the Sun yet. Its page shows a safety notice each time it's powered up.</p></div></div>
   <div class="devices">
     <div class="tablet"><div class="screen sft"><img src="img/tablet-holding.jpg" width="1600" height="1112" alt="The finder's page on a tablet: holding the Sun for 50 minutes, 1.6 arcminutes off target, with the live view and the Stop button"></div></div>
@@ -495,6 +506,22 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 </dialog>
 
 <dialog id="zoom" aria-label="Larger drawing"><img alt=""><div class="zbar"><span id="zoomCap"></span><button type="button" id="zoomClose" aria-label="Close">×</button></div></dialog>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Does it make looking at the Sun safe?</summary><p>No. The finder only steers the mount. Keep certified ISO 12312-2 solar film over the finder's lens at all times and a proper solar filter on the main scope, and never look at the Sun through the rig. Its page shows a safety notice each time it's powered up.</p></details>
+      <details><summary>Which mounts does it work with?</summary><p>Any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi. For a mount with none of these, an optional ST-4 add-on presses the guide lines.</p></details>
+      <details><summary>Can I still use N.I.N.A. or SharpCap?</summary><p>Yes. On a Windows PC they share the same ASCOM mount driver with the finder.</p></details>
+      <details><summary>What if the Sun isn't in view?</summary><p>It searches around where the Sun should be, then centres it. From the home position to centred takes a few minutes.</p></details>
+      <details><summary>Do I need my phone every session?</summary><p>No. Once it's set up, turn on <b>Start by itself</b> and it starts as soon as the mount connects and the Sun is up.</p></details>
+      <details><summary>What about a meridian flip?</summary><p>It notices the flip and learns the mount's directions again by itself.</p></details>
+      <details><summary>How much is a ready-made one?</summary><p>The price is to be confirmed. <a href="#buy">Register your interest</a> and you'll get an email once the first batch is ready, with no payment until then. Or <a href="#build">build your own</a>.</p></details>
+    </div>
+    <p class="small" style="margin-top:18px">More in the <a href="guide/">user guide</a>.</p>
+  </div>
+</section>
 
 <footer>
   <div class="wrap fgrid">
