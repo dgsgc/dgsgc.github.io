@@ -609,9 +609,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   // the USB port: Chrome remembers a board once it's picked, so use it without asking again
   // Only reuse a port picked on this page during this visit. Chrome remembers serial permissions per site,
   // so a port granted on another tool's installer (same site) must never be used silently.
-  let PICKED = null, PICKANY = false; const REMHTML = $("remport").innerHTML;
+  let PICKED = null, PICKINFO = null, PICKANY = false; const REMHTML = $("remport").innerHTML;
   async function remPorts() { let ok = false; if (PICKED) { try { ok = (await navigator.serial.getPorts()).includes(PICKED); } catch (e) {} if (!ok) PICKED = null; } if (!PICKANY) $("remport").innerHTML = REMHTML; $("remport").hidden = !ok; }
-  async function getPort() { if (!PICKANY && PICKED) { await remPorts(); if (PICKED) return PICKED; } PICKANY = false; const p = await navigator.serial.requestPort(); PICKED = p; remPorts(); return p; }
+  async function getPort() { if (!PICKANY && PICKED) { await remPorts(); if (PICKED) return PICKED; } PICKANY = false; const p = await navigator.serial.requestPort(); PICKED = p; PICKINFO = p.getInfo ? p.getInfo() : null; remPorts(); return p; }
   if ("serial" in navigator) { remPorts(); navigator.serial.addEventListener("connect", remPorts); navigator.serial.addEventListener("disconnect", remPorts); }
   $("remport").addEventListener("click", e => { if (e.target.id !== "otherport") return; e.preventDefault(); PICKANY = true; $("remport").textContent = "Chrome will ask for the port next time."; });
   // Check my board: read the chip, flash and PSRAM with esptool-js
@@ -685,7 +685,15 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   // after an install, listen (read-only) for the finder's start-up line once the board is reset. Only the port used
   // for the install, or one that appears after it (a native-USB S3 re-enumerates on RESET), is ever opened.
   let NEWPORTS = [];
-  if ("serial" in navigator) navigator.serial.addEventListener("connect", e => { NEWPORTS.push(e.target); });
+  // a native-USB S3 comes back as a new port after RESET: follow it if it's the same kind of USB device as the picked one
+  if ("serial" in navigator) navigator.serial.addEventListener("connect", async e => {
+    NEWPORTS.push(e.target);
+    const a = PICKINFO, b = e.target.getInfo ? e.target.getInfo() : {};
+    if (a && a.usbVendorId && a.usbVendorId === b.usbVendorId && a.usbProductId === b.usbProductId) {
+      const known = await navigator.serial.getPorts().catch(() => []);
+      if (!PICKED || !known.includes(PICKED)) { PICKED = e.target; remPorts(); }
+    }
+  });
   async function hearStart(port, out, want) {
     NEWPORTS = [];
     const until = Date.now() + 120000, dec = new TextDecoder();
