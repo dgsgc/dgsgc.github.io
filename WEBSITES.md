@@ -66,7 +66,8 @@ master first, then copy on.
 
 - **Section layouts follow the Target Planner page** (owner, 9 Dec 2026). Where a tool page has the same section, use the same format:
   **Features** as picture cards (`.feats` / `.feat`: a picture, a heading, a paragraph, two columns, pictures zoom); **How you use it** as numbered text steps (`ol.steps`, no pictures);
-  **Get started** as cards; **Questions** as `.faq`. Pages may have extra sections of their own. The Session Downloader keeps text Features (nothing to picture);
+  **Get started** as cards; **Questions** as `.faq` on every tool page; smaller extra points as `.minis` / `.mini` cards ("And also"; `.minis.three` for 3 or 6),
+  never the old bordered `.points` list; the hero has a lead, then `.dl` buttons (primary first), then its picture. Pages may have extra sections of their own. The Session Downloader keeps text Features (nothing to picture);
   the Rig Monitor has six cards plus an "Also" list, and a "Where you see it" section.
 
 - **Interest forms:** pages post to the Cloudflare Worker `astro-interest-form` (code and setup in the private
