@@ -63,6 +63,11 @@ master first, then copy on.
 
 ## Shared rules
 
+- **Interest forms:** pages post to the Cloudflare Worker `astro-interest-form` (code and setup in the private
+  repo's `tools/interest-form/`), which emails the owner through Resend from hello@astroimagingtools.com. Another
+  tool's form: add its id to `TOOLS` in `worker.js`, deploy, and use it in the form's hidden `tool` field. The SFT
+  page's "Buy one ready to use" form went live 9 Dec 2026.
+
 - **Browser installers (SFT, ADC):** Chrome remembers serial port permission for the whole site, so a page must
   only reuse a port picked on that page during the same visit; the first press always asks (owner found the
   bug on 9 Dec 2026: the SFT installer silently reused the ADC board).
