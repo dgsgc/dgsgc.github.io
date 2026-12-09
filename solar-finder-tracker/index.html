@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solar Finder &amp; Tracker (SFT): keeps the Sun centred</title>
-<meta name="description" content="An ESP32 camera that slews your mount to the Sun and keeps it centred, over Wi-Fi through your PC's ASCOM driver or your ASIAIR. In development.">
+<meta name="description" content="An ESP32 camera that slews your mount to the Sun and keeps it centred, over Wi-Fi through your ASIAIR, INDI rig or PC's ASCOM driver. In development.">
 <meta property="og:title" content="Solar Finder &amp; Tracker (SFT)">
-<meta property="og:description" content="Finds the Sun, centres it and holds it there, over Wi-Fi through your PC or ASIAIR. Run from your phone.">
+<meta property="og:description" content="Finds the Sun, centres it and holds it there, over Wi-Fi through your ASIAIR, INDI rig or PC. Run from your phone.">
 <meta property="og:image" content="https://astroimagingtools.com/solar-finder-tracker/img/og.jpg?v=3">
 <meta property="og:url" content="https://astroimagingtools.com/solar-finder-tracker/">
 <meta property="og:type" content="website">
@@ -319,7 +319,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <main>
 <div class="wrap hero">
   <h1>Finds the Sun, centres it,<br>and keeps it there.</h1>
-  <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over Wi-Fi, through the Windows PC or ASIAIR already on your rig: no cables to the finder but power.</p>
+  <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over Wi-Fi, through the ASIAIR, INDI rig or Windows PC already on your rig: no cables to the finder but power.</p>
   <p class="status">In development.</p>
   <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through, and it hasn't been tested on the Sun yet. Its page shows a safety notice each time it's powered up.</p></div></div>
   <div class="devices">
@@ -346,19 +346,21 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <section id="works">
   <div class="wrap">
     <h2>How it works</h2>
-    <div class="diagram"><svg viewBox="0 0 900 340" role="img" aria-label="Your phone talks to the ESP32 camera over Wi-Fi; the camera steers the mount over Wi-Fi, through the Windows PC's ASCOM driver or through an ASIAIR; an ST-4 relay add-on is optional">
+    <div class="diagram"><svg viewBox="0 0 900 440" role="img" aria-label="Your phone talks to the ESP32 camera over Wi-Fi; the camera steers the mount over Wi-Fi, through an ASIAIR, an INDI rig or a Windows PC's ASCOM driver; an ST-4 relay add-on is optional">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2802e"/></marker></defs>
-<rect x="20" y="130" width="170" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="105" y="166" text-anchor="middle">Your phone</text><text class="sub" x="105" y="186" text-anchor="middle">the page, any browser</text>
-<rect x="320" y="120" width="200" height="100" rx="14" fill="#171b21" stroke="#f2802e" stroke-width="1.6"/><text x="420" y="158" text-anchor="middle">ESP32-S3 camera</text><text class="sub" x="420" y="178" text-anchor="middle">behind solar film</text><text class="sub" x="420" y="198" text-anchor="middle">on the scope</text>
-<rect x="670" y="20" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="54" text-anchor="middle">Windows PC</text><text class="sub" x="775" y="74" text-anchor="middle">ASCOM driver, mount on USB</text>
-<rect x="670" y="130" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="164" text-anchor="middle">ASIAIR</text><text class="sub" x="775" y="184" text-anchor="middle">mount on USB, nothing to install</text>
-<rect x="670" y="240" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6" stroke-dasharray="6 5"/><text x="775" y="274" text-anchor="middle">ST-4 guide port</text><text class="sub" x="775" y="294" text-anchor="middle">optional relay add-on</text>
-<path d="M190 170L318 170" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="254" y="160" text-anchor="middle">Wi-Fi</text>
-<path d="M520 150L668 64" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="578" y="92" text-anchor="middle">Wi-Fi</text>
-<path d="M520 170L668 170" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="594" y="160" text-anchor="middle">Wi-Fi</text>
-<path d="M520 190L668 278" stroke="#f2802e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text class="link" x="572" y="262" text-anchor="middle">cable</text>
+<rect x="20" y="180" width="170" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="105" y="216" text-anchor="middle">Your phone</text><text class="sub" x="105" y="236" text-anchor="middle">the page, any browser</text>
+<rect x="320" y="170" width="200" height="100" rx="14" fill="#171b21" stroke="#f2802e" stroke-width="1.6"/><text x="420" y="208" text-anchor="middle">ESP32-S3 camera</text><text class="sub" x="420" y="228" text-anchor="middle">behind solar film</text><text class="sub" x="420" y="248" text-anchor="middle">on the scope</text>
+<rect x="670" y="20" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="54" text-anchor="middle">ASIAIR</text><text class="sub" x="775" y="74" text-anchor="middle">mount on USB, nothing to install</text>
+<rect x="670" y="120" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="154" text-anchor="middle">INDI rig</text><text class="sub" x="775" y="174" text-anchor="middle">StellarMate, Astroberry, Ekos</text>
+<rect x="670" y="220" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="254" text-anchor="middle">Windows PC</text><text class="sub" x="775" y="274" text-anchor="middle">ASCOM driver, mount on USB</text>
+<rect x="670" y="340" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6" stroke-dasharray="6 5"/><text x="775" y="374" text-anchor="middle">ST-4 guide port</text><text class="sub" x="775" y="394" text-anchor="middle">optional relay add-on</text>
+<path d="M190 220L318 220" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="254" y="210" text-anchor="middle">Wi-Fi</text>
+<path d="M520 192L668 64" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="566" y="118" text-anchor="middle">Wi-Fi</text>
+<path d="M520 208L668 162" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="606" y="170" text-anchor="middle">Wi-Fi</text>
+<path d="M520 232L668 258" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="606" y="234" text-anchor="middle">Wi-Fi</text>
+<path d="M520 252L668 376" stroke="#f2802e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text class="link" x="566" y="338" text-anchor="middle">cable</text>
 </svg></div>
-    <p class="cap">How it connects: the phone talks to the camera over Wi-Fi, and the camera steers the mount over Wi-Fi, through the PC's mount driver or the ASIAIR. An ST-4 relay add-on is there for mounts with neither.</p>
+    <p class="cap">How it connects: the phone talks to the camera over Wi-Fi, and the camera steers the mount over Wi-Fi, through the ASIAIR, the INDI rig or the PC's mount driver. An ST-4 relay add-on is there for mounts with none of these.</p>
   </div>
 </section>
 
