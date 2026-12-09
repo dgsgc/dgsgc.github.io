@@ -243,8 +243,12 @@ header .wrap { min-height: 72px; }
 .isteps .btn, esp-web-install-button { margin-top: 8px; }
 .isteps .btn { margin-right: 8px; }
 .ires { display: block; margin-top: 6px; }
-.ires.ok { color: var(--accent); }
-.ires.bad { color: #ff8a7a; }
+.verdict { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--line); border-radius: 0 8px 8px 0; font-size: 15px; color: var(--text); }
+.verdict svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.verdict b { display: block; font-size: 16px; margin-bottom: 2px; }
+.v-ok { border-color: var(--ok); background: rgba(79,176,109,.10); } .v-ok svg { color: var(--ok); }
+.v-warn { border-color: var(--warn); background: rgba(224,164,58,.10); } .v-warn svg { color: var(--warn); }
+.v-bad { border-color: var(--alert); background: rgba(226,91,75,.10); } .v-bad svg { color: var(--alert); }
 .story { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 18px; }
 .story figure { margin: 0; }
 .story .cap { margin-top: 8px; font-size: 14px; line-height: 1.35; }
@@ -602,22 +606,28 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       return { chip, desc, flash, mb: parseInt(flash, 10) || 0, feats };
     } finally { try { await transport.disconnect(); } catch (e) {} }
   }
+  const VICON = { ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', warn: '<path d="M12 7v6M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/>', bad: '<path d="M7 7l10 10M17 7L7 17"/>' };
+  function verdict(out, kind, title, text) {
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    out.className = "ires";
+    out.innerHTML = '<div class="verdict v-' + kind + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + VICON[kind] + '</svg><div><b>' + esc(title) + '</b>' + esc(text) + '</div></div>';
+  }
   $("chkbtn").addEventListener("click", async () => {
     const out = $("chkres"); out.className = "ires small";
-    if (!canSerial) { out.textContent = "Checking a board needs Chrome or Edge on a computer, with this page opened from its own web address."; return; }
+    if (!canSerial) { verdict(out, "warn", "Can't reach USB here", "Checking a board needs Chrome or Edge on a computer, with this page opened from its own web address."); return; }
     let port; try { port = await getPort(); } catch (e) { out.textContent = "No port chosen."; return; }
     out.textContent = "Talking to the board…";
     try {
       const b = await readBoard(port);
       const ps = (b.feats.join(" ").match(/PSRAM\s*(\d+)\s*MB/i) || [])[1], psram = ps ? parseInt(ps, 10) : 0;
       const found = "Found " + b.desc + (b.flash ? ", " + b.flash + " flash" : "") + (psram ? ", " + psram + " MB PSRAM" : ", no PSRAM") + ". ";
-      if (b.chip !== "ESP32-S3") { out.className = "ires small bad"; out.textContent = found + "This board won't work: SFT needs an ESP32-S3."; return; }
-      if (psram < 8) { out.className = "ires small bad"; out.textContent = found + "This board won't work: SFT needs the 8 MB PSRAM version of the S3 (N8R8 or N16R8)."; return; }
-      if (b.mb && b.mb < 8) { out.className = "ires small bad"; out.textContent = found + "This board won't work: SFT needs 8 MB of flash or more."; return; }
-      out.className = "ires small ok"; out.textContent = found + "This board will work.";
+      if (b.chip !== "ESP32-S3") { verdict(out, "bad", "Won't work", found + "SFT needs an ESP32-S3."); return; }
+      if (psram < 8) { verdict(out, "bad", "Won't work", found + "SFT needs the 8 MB PSRAM version of the S3 (N8R8 or N16R8)."); return; }
+      if (b.mb && b.mb < 8) { verdict(out, "bad", "Won't work", found + "SFT needs 8 MB of flash or more."); return; }
+      verdict(out, "ok", "This board will work", found.trim());
     } catch (e) {
       try { await port.close(); } catch (_) {}
-      out.textContent = "The board didn't answer (" + (e && e.message || e) + "). Hold BOOT, tap RESET, let go of BOOT, then try again. Close the Arduino IDE's Serial Monitor if it's open.";
+      verdict(out, "warn", "The board didn't answer", (e && e.message || e) + ". Hold BOOT, tap RESET, let go of BOOT, then try again. Close the Arduino IDE's Serial Monitor if it's open.");
     }
   });
   // the install button: open ESP Web Tools' install window ourselves, on the remembered board if there's one
@@ -629,7 +639,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       try {
         await import("https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-dialog-ChRWE6GU.js");
         await port.open({ baudRate: 115200, bufferSize: 8192 });
-      } catch (err) { $("instres").className = "ires small"; $("instres").textContent = "Couldn't open the port (" + (err && err.message || err) + "). Close any other page or program using it, then try again."; return; }
+      } catch (err) { verdict($("instres"), "warn", "Couldn't open the port", (err && err.message || err) + ". Close any other page or program using it, then try again."); return; }
       const d = document.createElement("ewt-install-dialog");
       d.port = port; d.manifestPath = "firmware/manifest.json";
       d.addEventListener("closed", () => { port.close().catch(() => {}); }, { once: true });
@@ -652,8 +662,8 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     n.addEventListener("closed", () => {
       remPorts();
       const st = n._installState && n._installState.state, out = $("instres");
-      if (st === "finished") { out.className = "ires small ok"; out.textContent = "Installed SFT " + $("fwver").textContent + ". Now press the board's RESET button once, so it starts the new firmware."; }
-      else if (st === "error") { out.className = "ires small"; out.textContent = "The install didn't finish: " + (n._installState.message || "it stopped with an error") + ". Unplug the board, plug it back in and try again."; }
+      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, "Now press the board's RESET button once, so it starts the new firmware."); }
+      else if (st === "error") { verdict(out, "bad", "The install didn't finish", (n._installState.message || "It stopped with an error") + ". Unplug the board, plug it back in and try again."); }
     }, { once: true });
   } }).observe(document.body, { childList: true });
 })();
