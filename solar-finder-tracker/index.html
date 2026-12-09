@@ -237,11 +237,26 @@ header .wrap { min-height: 72px; }
   background: rgba(224,164,58,.14); color: var(--warn); border: 1px solid rgba(224,164,58,.35); }
 .status::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--warn); }
 .grid2.phones { max-width: 620px; }
+/* installer: laid out like the ADC installer, in SFT's orange */
 .inst { max-width: 820px; }
-.isteps { margin: 0; padding-left: 22px; color: var(--text2); display: grid; gap: 12px; }
-.isteps b { color: var(--text); }
-.isteps .btn, esp-web-install-button { margin-top: 8px; }
-.isteps .btn { margin-right: 8px; }
+.inst > h3:first-child { margin: 0 0 6px; font-size: 20px; }
+.isteps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: is; display: grid; gap: 8px; }
+.isteps > li { counter-increment: is; position: relative; padding: 12px 14px 14px 58px; border: 1px solid var(--line); border-radius: 12px; color: var(--text2); transition: border-color .2s, background .2s; }
+.isteps > li::before { content: counter(is); position: absolute; left: 14px; top: 10px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 700; color: var(--text2); transition: background .2s, border-color .2s; }
+.isteps > li b { color: var(--text); }
+.isteps > li.cur { border-color: var(--accent); background: rgba(242,128,46,.07); color: var(--text); }
+.isteps > li.cur::before { background: var(--accent); border-color: var(--accent); color: #1a0c02; }
+.isteps > li.done { border-color: rgba(79,176,109,.45); color: var(--text); }
+.isteps > li.done::before { content: '\2713'; background: var(--ok); border-color: var(--ok); color: #fff; }
+.isteps > li.done .ibtn, .isteps > li.done esp-web-install-button button { background: none; border: 1px solid var(--line); color: inherit; }
+.isteps .istate { display: inline-block; vertical-align: 2px; margin: 0 6px 0 8px; padding: 2px 8px; border-radius: 5px; background: var(--ok); color: #06140a; font-size: 12px; font-weight: 700; letter-spacing: .04em; line-height: 1.4; text-transform: uppercase; }
+.isteps ol.sub { margin: 8px 0 8px; padding-left: 1.3em; display: grid; gap: 6px; }
+.isteps ol.sub li::marker { color: var(--text2); font-weight: 700; }
+.isteps + p { margin-top: 20px; }
+.ibtn, esp-web-install-button button { font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 6px; background: var(--accent); color: #1a0c02; cursor: pointer; margin: 6px 10px 0 0; }
+.ibtn:hover, esp-web-install-button button:hover { filter: brightness(1.1); }
+.key { display: inline-block; padding: 0 8px; border-radius: 5px; background: rgba(242,128,46,.14); border: 1px solid rgba(242,128,46,.4); color: var(--text); font-weight: 700; white-space: nowrap; line-height: 1.5; }
+code.key { font-size: .95em; }
 .ires { display: block; margin-top: 6px; }
 .verdict { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--line); border-radius: 0 8px 8px 0; font-size: 15px; color: var(--text); }
 .verdict svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
@@ -359,21 +374,28 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <section id="install">
   <div class="wrap">
     <h2>Install the firmware</h2>
-    <p class="muted">Straight from this page, with no Arduino IDE. You need Chrome or Edge on a computer (not a phone) and a USB-C data cable.</p>
     <div class="card inst">
-      <p class="small" id="instno" hidden>This browser can't reach USB devices: open this page in Chrome or Edge on a computer.</p>
+      <h3>Install from this page</h3>
+      <p class="small">Plug the camera board into this computer with a USB-C data cable. Needs Chrome or Edge on a computer. No Arduino IDE.</p>
       <p class="small muted" id="remport" hidden>Using the board you picked earlier on this page, so Chrome won't ask again. <a href="#" id="otherport">Choose another port</a></p>
-      <ol class="isteps">
-        <li><b>Plug the camera board into this computer</b> with a USB-C data cable.</li>
-        <li><b>Optional: check your board.</b> Pick its port when asked: the page reads the chip and its memory, and says whether it will work.<br><button class="btn" type="button" id="chkbtn">Check my board</button><span class="ires small" id="chkres" aria-live="polite"></span></li>
-        <li><b>Install.</b> Pick the board's port, and tick <b>Erase</b> on a first install.<br>
-          <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button" class="btn primary">Install SFT <span id="fwver">0.9.1</span></button>
+      <p class="small" id="instno" hidden>This browser can't reach USB devices: open this page in Chrome or Edge on a computer.</p>
+      <ol class="isteps" id="isteps">
+        <li class="cur" aria-current="step"><b>Detect your board.</b> Pick its USB port when asked: the page reads the chip and its memory, and says whether it will work.<br>
+          <button class="ibtn" type="button" id="chkbtn">Connect and detect</button><span class="ires small" id="chkres" aria-live="polite"></span></li>
+        <li><b>Install the firmware.</b> Pick the same port. On a new board, choose to erase it.<br>
+          <esp-web-install-button manifest="firmware/manifest.json"><button slot="activate" type="button">Install SFT <span id="fwver">0.9.1</span></button>
             <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
             <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button><span class="ires small" id="instres" aria-live="polite"></span></li>
-        <li><b>Press the board's RESET button once</b> when it's done, so it starts the new firmware.</li>
-        <li><b>Set it up.</b> Fit the solar filter, then power the finder anywhere. The light flashes red slowly: setup needed. Join the <b>SolarFinder</b> Wi-Fi (password <b>solarfinder</b>) and open <b>http://sft.local</b>. <a href="#" data-guide="4">How setting it up goes</a></li>
+        <li><b>Restart it.</b> Press the board's RESET button once. This page says when it's running.<span class="ires small" id="rstres" aria-live="polite"></span></li>
+        <li><b>Finish on your phone.</b>
+          <ol class="sub">
+            <li>Fit the solar filter and power the finder. Its light flashes red slowly: setup needed.</li>
+            <li>In your phone's Wi-Fi list, join <b class="key">SolarFinder</b>, password <code class="key">solarfinder</code>.</li>
+            <li>Open <code class="key">http://sft.local</code> in your phone's browser.</li>
+            <li>The setup page walks you through the rest. <a href="#" data-guide="4">How setting it up goes</a></li>
+          </ol></li>
       </ol>
-      <p class="small" style="margin-top:16px"><b>Updating later:</b> use the same button and leave Erase unticked: your settings are kept. Or on the finder's page, open <b>Tools › Firmware</b> and install <a href="firmware/sft-0.9.1-esp32s3-app.bin" download id="appbin">sft-0.9.1-esp32s3-app.bin</a>.</p>
+      <p class="small muted"><b>Updating later:</b> use the same button and don't erase: your settings are kept. Or on the finder's page, open <b>Tools › Firmware</b> and install <a href="firmware/sft-0.9.1-esp32s3-app.bin" download id="appbin">sft-0.9.1-esp32s3-app.bin</a>.</p>
     </div>
     <p class="small" style="margin-top:18px">The code isn't public yet; this page will link to it when it is.</p>
   </div>
@@ -613,6 +635,19 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     out.className = "ires";
     out.innerHTML = '<div class="verdict v-' + kind + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + VICON[kind] + '</svg><div><b>' + esc(title) + '</b>' + esc(text) + '</div></div>';
   }
+  // installer steps: done ones get a green tick, the next one is highlighted (as on the ADC installer)
+  const ISTEPS = [...document.querySelectorAll("#isteps > li")], IDONE = new Set();
+  function istepDone(...ns) {
+    ns.forEach(n => IDONE.add(n));
+    const cur = Math.max(...IDONE) + 1;
+    ISTEPS.forEach((li, i) => {
+      const d = IDONE.has(i); li.classList.toggle("done", d); li.classList.toggle("cur", i === cur);
+      if (i === cur) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      const b = li.querySelector(":scope > b"); let t = b.nextElementSibling && b.nextElementSibling.classList.contains("istate") ? b.nextElementSibling : null;
+      if (d && !t) { t = document.createElement("span"); t.className = "istate"; t.textContent = "Done"; b.after(t); } else if (!d && t) t.remove();
+    });
+    const c = ISTEPS[cur]; if (c && c.getBoundingClientRect().bottom > innerHeight) c.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
   $("chkbtn").addEventListener("click", async () => {
     const out = $("chkres"); out.className = "ires small";
     if (!canSerial) { verdict(out, "warn", "Can't reach USB here", "Checking a board needs Chrome or Edge on a computer, with this page opened from its own web address."); return; }
@@ -625,7 +660,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       if (b.chip !== "ESP32-S3") { verdict(out, "bad", "Won't work", found + "SFT needs an ESP32-S3."); return; }
       if (psram < 8) { verdict(out, "bad", "Won't work", found + "SFT needs the 8 MB PSRAM version of the S3 (N8R8 or N16R8)."); return; }
       if (b.mb && b.mb < 8) { verdict(out, "bad", "Won't work", found + "SFT needs 8 MB of flash or more."); return; }
-      verdict(out, "ok", "This board will work", found.trim());
+      verdict(out, "ok", "This board will work", found.trim()); istepDone(0);
     } catch (e) {
       try { await port.close(); } catch (_) {}
       verdict(out, "warn", "The board didn't answer", (e && e.message || e) + ". Hold BOOT, tap RESET, let go of BOOT, then try again. Close the Arduino IDE's Serial Monitor if it's open.");
@@ -670,7 +705,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
             text = (text + dec.decode(r.value, { stream: true })).slice(-4000);
             const m = text.match(/Solar Finder starting \(build ([^\s),]+)/);
             if (m) {
-              verdict(out, "ok", "SFT " + m[1] + " is running", "Join the SolarFinder Wi-Fi and open http://sft.local");
+              verdict(out, "ok", "SFT " + m[1] + " is running", "Join the SolarFinder Wi-Fi and open http://sft.local"); istepDone(0, 1, 2);
               return;
             }
           }
@@ -701,7 +736,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     n.addEventListener("closed", () => {
       remPorts();
       const st = n._installState && n._installState.state, out = $("instres");
-      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, "Now press the board's RESET button once, so it starts the new firmware. This page will say when it's running."); hearStart(n.port, out, $("fwver").textContent); }
+      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, "Now press the board's RESET button once."); istepDone(0, 1); const rs = $("rstres"); rs.className = "ires small"; rs.textContent = "Listening for the board…"; hearStart(n.port, rs, $("fwver").textContent); }
       else if (st === "error") { verdict(out, "bad", "The install didn't finish", (n._installState.message || "It stopped with an error") + ". Unplug the board, plug it back in and try again."); }
     }, { once: true });
   } }).observe(document.body, { childList: true });
