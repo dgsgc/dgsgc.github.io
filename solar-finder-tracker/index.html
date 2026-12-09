@@ -76,6 +76,15 @@ button.btn { font-family: inherit; cursor: pointer; }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
 /* points */
+.feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 24px; margin-top: 8px; }
+.feat { display: flex; flex-direction: column; gap: 12px; }
+.feat .shot { aspect-ratio: 16 / 10; }
+.feat .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.feat.tall .shot { background: #11151a; }
+.feat.tall .shot img { object-fit: contain; object-position: center; }
+.feat h3 { margin: 0 0 4px; }
+.feat p { color: var(--text2); margin: 0; }
+@media (max-width: 820px) { .feats { grid-template-columns: 1fr; } }
 .points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 34px; margin-top: 8px; }
 .point { padding-left: 16px; border-left: 3px solid var(--line); }
 .point p { color: var(--text2); margin: 0; }
@@ -334,13 +343,13 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <section id="how">
   <div class="wrap">
     <h2>Features</h2>
-    <div class="points">
-      <div class="point"><h3>Goes to the Sun by itself</h3><p>It reads the site and the time from the mount's driver or the ASIAIR, works out where the Sun is and slews there. If the Sun isn't in view, it searches around it. No GPS, compass or plate solving needed.</p></div>
-      <div class="point"><h3>Learns your mount</h3><p>Two short test slews show which way the Sun moves in the picture, so it works however the camera sits on the scope. After a meridian flip it notices and learns again.</p></div>
-      <div class="point"><h3>Centres it, then holds it</h3><p>It brings the Sun to the spot you chose in your main camera, then keeps it there all session with small corrections. From the home position to centred takes a few minutes.</p></div>
-      <div class="point"><h3>Works with your GoTo mount</h3><p>Works with any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi. That includes ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver. On a Windows PC it works alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder holds the Sun.</p></div>
-      <div class="point"><h3>ST-4 if you need it</h3><p>For a mount with neither, an optional add-on of four relays presses the ST-4 guide lines, as a hand controller's buttons would.</p></div>
-      <div class="point"><h3>Run from your phone, or not at all</h3><p>The camera serves its own page: the live view, where the Sun is, and full control for the finder. After its first-time calibration you can turn on auto-start, and it runs fully automatically as soon as the finder is powered.</p></div>
+    <div class="feats">
+      <article class="feat"><a class="shot zoom" href="img/feat-finding.jpg" aria-label="Show larger: The finder's page while it finds the Sun: the mount is moving, nothing to do"><img src="img/feat-finding.jpg" width="1600" height="1000" alt="The finder's page while it finds the Sun: the mount is moving, nothing to do" loading="lazy"></a><div><h3>Goes to the Sun by itself</h3><p>It reads the site and the time from the mount's driver or the ASIAIR, works out where the Sun is and slews there. If the Sun isn't in view, it searches around it. No GPS, compass or plate solving needed.</p></div></article>
+      <article class="feat"><a class="shot zoom" href="img/feat-calibrating.jpg" aria-label="Show larger: The finder's page learning how the mount moves, with the Sun just in view"><img src="img/feat-calibrating.jpg" width="1600" height="1000" alt="The finder's page learning how the mount moves, with the Sun just in view" loading="lazy"></a><div><h3>Learns your mount</h3><p>Two short test slews show which way the Sun moves in the picture, so it works however the camera sits on the scope. After a meridian flip it notices and learns again.</p></div></article>
+      <article class="feat"><a class="shot zoom" href="img/feat-centring.jpg" aria-label="Show larger: The finder's page lining the Sun up on its target, zoomed in"><img src="img/feat-centring.jpg" width="1600" height="1000" alt="The finder's page lining the Sun up on its target, zoomed in" loading="lazy"></a><div><h3>Centres it, then holds it</h3><p>It brings the Sun to the spot you chose in your main camera, then keeps it there all session with small corrections. From the home position to centred takes a few minutes.</p></div></article>
+      <article class="feat"><a class="shot zoom" href="img/feat-mount.jpg" aria-label="Show larger: The finder's Mount panel: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)"><img src="img/feat-mount.jpg" width="1600" height="1000" alt="The finder's Mount panel: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)" loading="lazy"></a><div><h3>Works with your GoTo mount</h3><p>Works with any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi. That includes ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver. On a Windows PC it works alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder holds the Sun.</p></div></article>
+      <article class="feat tall"><a class="shot zoom" href="img/wiring.svg" aria-label="Show larger: Wiring of the optional ST-4 add-on: four relays on the guide port lines"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring of the optional ST-4 add-on: four relays on the guide port lines" loading="lazy"></a><div><h3>ST-4 if you need it</h3><p>For a mount with neither, an optional add-on of four relays presses the ST-4 guide lines, as a hand controller's buttons would.</p></div></article>
+      <article class="feat"><a class="shot zoom" href="img/feat-start-by-itself.jpg" aria-label="Show larger: Start by itself on: waiting for the ASIAIR to connect the mount"><img src="img/feat-start-by-itself.jpg" width="1600" height="1000" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></a><div><h3>Run from your phone, or not at all</h3><p>The camera serves its own page: the live view, where the Sun is, and full control for the finder. After its first-time calibration you can turn on auto-start, and it runs fully automatically as soon as the finder is powered.</p></div></article>
     </div>
   </div>
 </section>
