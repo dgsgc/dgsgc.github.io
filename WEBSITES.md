@@ -63,6 +63,10 @@ master first, then copy on.
 
 ## Shared rules
 
+- **Browser installers (SFT, ADC):** Chrome remembers serial port permission for the whole site, so a page must
+  only reuse a port picked on that page during the same visit; the first press always asks (owner found the
+  bug on 9 Dec 2026: the SFT installer silently reused the ADC board).
+
 **Layout**
 - Every page: `.hero { padding-top: 36px; padding-bottom: 56px; }` with side padding from
   `.wrap`, so logo, heading and text line up (16 px from the edge on phones). `.lead` has no
