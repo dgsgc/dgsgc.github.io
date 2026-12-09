@@ -286,12 +286,14 @@ code.key { font-size: .95em; }
 .v-warn { border-color: var(--warn); background: rgba(224,164,58,.10); } .v-warn svg { color: var(--warn); }
 .v-bad { border-color: var(--alert); background: rgba(226,91,75,.10); } .v-bad svg { color: var(--alert); }
 .v-info { border-color: var(--line); background: rgba(255,255,255,.03); } .v-info svg { color: var(--text2); }
-.story { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 18px; }
-.story figure { margin: 0; }
-.story .cap { margin-top: 8px; font-size: 14px; line-height: 1.35; }
-.story .cap b { color: var(--accent); margin-right: 2px; }
-@media (max-width: 1000px) { .story { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 560px) { .story { grid-template-columns: repeat(2, 1fr); } }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 22px; }
+.flow-step .shot { width: 78%; margin: 0 auto 14px; }
+.flow-step h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 17px; }
+.flow-step h3 .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #1a0c02; display: grid; place-items: center; font-size: 14px; }
+.flow-step p { margin: 0; color: var(--text2); font-size: 15.5px; }
+#phone .intro { color: var(--text2); margin: 4px 0 0; }
+@media (max-width: 900px) { .flow { grid-template-columns: repeat(2, 1fr); gap: 30px 22px; } }
+@media (max-width: 480px) { .flow { grid-template-columns: 1fr; } .flow-step .shot { width: 62%; } }
 .strip { margin-top: 34px; }
 .builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
 .builds.one { grid-template-columns: minmax(0, 620px); }
@@ -312,7 +314,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg><span><b>SFT</b><small>Solar Finder &amp; Tracker</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#works">How it works</a><a href="#phone">How you use it</a><a href="#buy">Buy</a><a href="#build">Build it</a><a href="#install">Install</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#buy">Buy</a><a href="#build">Build it</a><a href="#install">Install</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -343,39 +345,18 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   </div>
 </section>
 
-<section id="works">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <div class="diagram"><svg viewBox="0 0 900 440" role="img" aria-label="Your phone talks to the ESP32 camera over Wi-Fi; the camera steers the mount over Wi-Fi, through an ASIAIR, an INDI rig or a Windows PC's ASCOM driver; an ST-4 relay add-on is optional">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2802e"/></marker></defs>
-<rect x="20" y="180" width="170" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="105" y="216" text-anchor="middle">Your phone</text><text class="sub" x="105" y="236" text-anchor="middle">the page, any browser</text>
-<rect x="320" y="170" width="200" height="100" rx="14" fill="#171b21" stroke="#f2802e" stroke-width="1.6"/><text x="420" y="208" text-anchor="middle">ESP32-S3 camera</text><text class="sub" x="420" y="228" text-anchor="middle">behind solar film</text><text class="sub" x="420" y="248" text-anchor="middle">on the scope</text>
-<rect x="670" y="20" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="54" text-anchor="middle">ASIAIR</text><text class="sub" x="775" y="74" text-anchor="middle">mount on USB, nothing to install</text>
-<rect x="670" y="120" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="154" text-anchor="middle">INDI rig</text><text class="sub" x="775" y="174" text-anchor="middle">StellarMate, Astroberry, Ekos</text>
-<rect x="670" y="220" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6"/><text x="775" y="254" text-anchor="middle">Windows PC</text><text class="sub" x="775" y="274" text-anchor="middle">ASCOM driver, mount on USB</text>
-<rect x="670" y="340" width="210" height="80" rx="14" fill="#171b21" stroke="#3a4250" stroke-width="1.6" stroke-dasharray="6 5"/><text x="775" y="374" text-anchor="middle">ST-4 guide port</text><text class="sub" x="775" y="394" text-anchor="middle">optional relay add-on</text>
-<path d="M190 220L318 220" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="254" y="210" text-anchor="middle">Wi-Fi</text>
-<path d="M520 192L668 64" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="566" y="118" text-anchor="middle">Wi-Fi</text>
-<path d="M520 208L668 162" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="606" y="170" text-anchor="middle">Wi-Fi</text>
-<path d="M520 232L668 258" stroke="#f2802e" stroke-width="2" fill="none" marker-end="url(#ah)"/><text class="link" x="606" y="234" text-anchor="middle">Wi-Fi</text>
-<path d="M520 252L668 376" stroke="#f2802e" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text class="link" x="566" y="338" text-anchor="middle">cable</text>
-</svg></div>
-    <p class="cap">How it connects: the phone talks to the camera over Wi-Fi, and the camera steers the mount over Wi-Fi, through the ASIAIR, the INDI rig or the PC's mount driver. An ST-4 relay add-on is there for mounts with none of these.</p>
-  </div>
-</section>
-
 <section id="phone">
   <div class="wrap">
     <h2>How you use it</h2>
-    <div class="story">
-      <figure><div class="shot phone"><img src="img/use-1-wifi.jpg" width="600" height="1298" alt="First-time setup, step 1: the Wi-Fi networks the finder can see" loading="lazy"></div><figcaption class="cap"><b>1</b> Connect it to your Wi-Fi. It finds the mount.</figcaption></figure>
-      <figure><div class="shot phone"><img src="img/use-2-find-sun.jpg" width="600" height="1298" alt="First-time setup, step 2: Wi-Fi done, Find the Sun" loading="lazy"></div><figcaption class="cap"><b>2</b> Press Find the Sun.</figcaption></figure>
-      <figure><div class="shot phone"><img src="img/use-3-finding.jpg" width="600" height="1298" alt="Finding the Sun: the mount is moving, nothing to do" loading="lazy"></div><figcaption class="cap"><b>3</b> It slews and searches by itself.</figcaption></figure>
-      <figure><div class="shot phone"><img src="img/use-4-sub.jpg" width="600" height="1298" alt="Take a sub: the finder asks for one full-frame Preview sub from the ASIAIR" loading="lazy"></div><figcaption class="cap"><b>4</b> Take one sub with your main camera.</figcaption></figure>
-      <figure><div class="shot phone"><img src="img/use-5-holding.jpg" width="600" height="1298" alt="Holding the Sun for 19 minutes, 1.6 arcminutes off target" loading="lazy"></div><figcaption class="cap"><b>5</b> It holds the Sun all session.</figcaption></figure>
-      <figure><div class="shot phone"><img src="img/use-6-start-by-itself.jpg" width="600" height="1298" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></div><figcaption class="cap"><b>6</b> Next time, it starts by itself.</figcaption></figure>
+    <p class="intro">Everything happens on the finder's own page, in your phone's browser. There's no app to install.</p>
+    <div class="flow">
+      <div class="flow-step"><div class="shot phone"><img src="img/use-1-wifi.jpg" width="600" height="1298" alt="Setup: the Wi-Fi networks the finder can see" loading="lazy"></div><h3><span class="n">1</span>Set it up once</h3><p>Connect it to your home or rig Wi-Fi from your phone. It finds the mount by itself. Then a one-off check with your main camera teaches it where the Sun should sit.</p></div>
+      <div class="flow-step"><div class="shot phone"><img src="img/use-3-finding.jpg" width="600" height="1298" alt="Finding the Sun: the mount is moving, nothing to do" loading="lazy"></div><h3><span class="n">2</span>Press Find the Sun</h3><p>It slews to the Sun, searches if it isn't in view, and centres it on that spot. From home to centred takes a few minutes.</p></div>
+      <div class="flow-step"><div class="shot phone"><img src="img/use-5-holding.jpg" width="600" height="1298" alt="Holding the Sun for 19 minutes, 1.6 arcminutes off target" loading="lazy"></div><h3><span class="n">3</span>It holds it there</h3><p>It keeps the Sun centred all session, and the light on the finder turns green. That's when you image.</p></div>
+      <div class="flow-step"><div class="shot phone"><img src="img/use-6-start-by-itself.jpg" width="600" height="1298" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></div><h3><span class="n">4</span>Next time, hands off</h3><p>Turn on Start by itself and it begins as soon as the mount connects and the Sun is up, with no phone needed.</p></div>
     </div>
-    <div class="btns" style="margin:22px 0 0"><button class="btn" type="button" data-guide="4">Setting it up</button><button class="btn" type="button" data-guide="7">Every session</button><button class="btn" type="button" data-guide="8">What the light means</button><button class="btn" type="button" data-guide="9">If something's wrong</button></div>
+    <div class="btns" style="margin:26px 0 0"><a class="btn primary" href="guide/">Read the user guide</a></div>
+    <p class="small">Setting up, every session, what the light means and what to do if something's wrong. For a finder you bought or one you built.</p>
   </div>
 </section>
 
@@ -431,7 +412,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <li><b>Solar filter:</b> a printed cap and ring holding a 32–34 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
           <li>A USB-C cable to any USB port, hub or power bank on the rig (400 mA at most).</li>
         </ul>
-        <div class="btns"><button class="btn primary" type="button" id="open-guide">Build and setup guide</button></div></div>
+        <div class="btns"><a class="btn primary" href="guide/#build">Build and setup guide</a></div></div>
       <div class="card"><h3>On the mount side <span class="price">free</span></h3>
         <ul>
           <li><b>ASIAIR:</b> nothing to install. The finder joins the ASIAIR's Wi-Fi, or the same home network, and moves the mount through it.</li>
@@ -466,7 +447,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
             <li>Fit the solar filter and power the finder. Its light flashes red slowly: setup needed.</li>
             <li>In your phone's Wi-Fi list, join <b class="key">SolarFinder</b>, password <code class="key">solarfinder</code>.</li>
             <li>Open <code class="key">http://sft.local</code> in your phone's browser.</li>
-            <li>The setup page walks you through the rest. <a href="#" data-guide="4">How setting it up goes</a></li>
+            <li>The setup page walks you through the rest. <a href="guide/#setup">How setting it up goes</a></li>
           </ol></li>
       </ol>
       <p class="small muted"><b>Updating later:</b> use the same button and don't erase: your settings are kept. Or on the finder's page, open <b>Tools › Firmware</b> and install <a href="firmware/sft-0.9.1-esp32s3-app.bin" download id="appbin">sft-0.9.1-esp32s3-app.bin</a>.</p>
@@ -475,99 +456,6 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   </div>
 </section>
 </main>
-
-<dialog id="guide" aria-labelledby="guide-title">
-  <div class="dlg-head"><h2 id="guide-title">Build and setup guide</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
-  <div class="dlg-body">
-    <div class="safety" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>The solar film goes on first, every time</b>, and the main scope needs its own proper solar filter. Never look at the Sun through the rig.</p></div></div>
-
-    <h3>1 · The solar filter</h3>
-    <ol>
-      <li>Cut a 32–34 mm square of certified ISO 12312-2 film (33 mm is ideal). Eclipse-glasses lenses are often only about 32 mm tall.</li>
-      <li>Hold it up to a lamp and look for pinholes or scratches. If you see any, use another piece.</li>
-      <li>Fit it between the printed cap and ring, and push the cap onto the finder.</li>
-    </ol>
-
-    <h3>2 · Camera and board</h3>
-    <ol>
-      <li>Fit the OV2640 with its 16 mm lens to the board's camera socket.</li>
-      <li>Connect the board's USB-C to a computer and install the firmware from <b>Install the firmware</b> on this page. Later updates go over Wi-Fi from the finder's own page.</li>
-    </ol>
-
-    <h3>3 · Focus</h3>
-    <ol>
-      <li>Indoors with the filter cap off, focus on something far away (out of a window), using the sharpness number on the page.</li>
-      <li>Final focus is on the Sun (step 6). Then lock the lens with its nut or a dab of glue.</li>
-    </ol>
-
-    <h3>4 · Set it up from your phone</h3>
-    <ol>
-      <li>Fit the solar filters, then power the finder from USB-C. The light flashes red slowly: setup needed.</li>
-      <li>On your phone, join the Wi-Fi network <b>SolarFinder</b> (password <b>solarfinder</b>, unless you set your own when building the firmware), then open <b>http://sft.local</b> in your phone's browser.</li>
-      <li>A <b>Solar safety</b> notice appears each time the finder is switched on. Read it, then press <b>I understand: my filters are on</b>.</li>
-      <li>Setup has three steps (connect to your Wi-Fi, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
-      <li>Step 1, <b>Connect to your Wi-Fi</b>: at home, your home Wi-Fi; in the field, the ASIAIR's or rig's hotspot. Tap yours in the list of networks the finder can see, enter its password, then press <b>Save and join</b>.</li>
-      <li>Once it's on that Wi-Fi, the finder looks for the mount by itself: an ASIAIR, an INDI rig (StellarMate, Astroberry, Ekos) or a PC running ASCOM Remote. It only lists something that really answers as one of those. The type and address can still be set by hand under the fold.</li>
-      <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30 s countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>. With no phone on SolarFinder, it turns off by itself once the mount link works, also while the finder holds the Sun.</li>
-    </ol>
-    <dl>
-      <dt>With an ASIAIR</dt><dd>Nothing to install: make sure the ASIAIR app has your location set, and connect the mount in the ASIAIR app as usual.</dd>
-      <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</dd>
-      <dt>With an INDI rig</dt><dd>StellarMate, Astroberry or Ekos with the mount connected: nothing to install.</dd>
-    </dl>
-    <p class="muted">SolarFinder's own Wi-Fi comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 s, so you can always reach it.</p>
-
-    <h3>5 · Checks on the bench</h3>
-    <ol>
-      <li>Indoors, with the filter cap off, point it at a lamp through a sheet of paper: the live view should show one round disc. (Certified film lets through far too little light to see a lamp.) Put the cap back on before it goes anywhere near the Sun.</li>
-      <li>The page's arrows move the mount a little, to check it answers.</li>
-    </ol>
-
-    <h3>6 · First time on the mount</h3>
-    <ol>
-      <li>Put the solar filters on the main scope and the finder: the slews and the search sweep the scope round the Sun. Mount the finder on the scope.</li>
-      <li>Level the mount and point it roughly north (a phone compass is fine), and start from the home position: counterweight down, scope at the pole.</li>
-      <li>Press <b>Find the Sun</b> (it appears once the mount is connected). It slews there, searches if needed (up to about 4 minutes), learns how the mount moves with two short test slews (the first time), then centres and holds. From home to centred takes a few minutes.</li>
-      <li>The first time only: <b>Check with your main camera</b>, choosing <b>Imaging</b> or <b>Visual</b> (eyepiece). From then on Find centres the Sun on that spot, so the finder doesn't need to be lined up exactly.
-        <ul>
-          <li><b>ASIAIR:</b> when asked, take a full-frame <b>Preview</b> sub in the ASIAIR app (not Focus or Video). The finder reads it from the ASIAIR, centres the Sun with a small test move, and asks for one or two more subs. If the Sun isn't in the sub, it searches. Like the rest of the ASIAIR route, this is unofficial.</li>
-          <li><b>PC, INDI, or visual:</b> answer <b>Is the Sun in view?</b> If not, it searches. Then centre it with the page's arrows and press <b>Done</b>.</li>
-        </ul></li>
-      <li>Final focus: turn the finder well away from the Sun, take the cap off, turn the lens about 1/8 turn, put the cap back on, aim again and compare the sharpness. Keep the best, then lock the lens. <b>Never take the cap off while the finder faces the Sun.</b></li>
-      <li>After a meridian flip it notices and calibrates again by itself. It won't move the mount while the ASIAIR is guiding, at night, or if the site has never been set: it says why on the page.</li>
-      <li>Once the check is done, the light turns <b>green</b>. The finder remembers all of this for every session.</li>
-      <li>Optional: once setup is done, turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first). With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the light is purple and the page says what it's waiting for, such as the ASIAIR app connecting the mount. It starts once per connection, and <b>Stop</b> skips it for the rest of that session. If the finder restarts with the Sun still in view, it carries on without a GoTo. If the mount loses power and wakes believing it's at home (an HEQ5 with EQMOD, say) within 30 minutes of the finder following the Sun, it won't slew by itself: the page says why. Once you've checked the mount really is at home, press <b>Find the Sun</b>.</li>
-    </ol>
-
-    <h3>7 · Every session</h3>
-    <ol>
-      <li>Filters on, with no scratches or pinholes. Power up the rig and the finder.</li>
-      <li>With <b>Start by itself</b> on, open the ASIAIR app as usual (or connect the mount on your PC or INDI rig): the finder starts once the mount is connected. Otherwise, open <b>http://sft.local</b> and press <b>Find the Sun</b>.</li>
-      <li>Image when the light is <b>green</b>.</li>
-    </ol>
-
-    <h3>8 · The status light</h3>
-    <p>The board's light shows through the front of the case, one meaning per colour:</p>
-    <dl>
-      <dt>White</dt><dd>ready</dd>
-      <dt>Purple</dt><dd>waiting to start by itself (for the mount or the Sun)</dd>
-      <dt>Blue</dt><dd>working: the mount moves, keep clear</dd>
-      <dt>Green</dt><dd>holding the Sun</dd>
-      <dt>Red, slow flash</dt><dd>setup needed: see the phone</dd>
-      <dt>Red, fast flash</dt><dd>something's wrong: see the phone</dd>
-    </dl>
-
-    <h3>9 · If something's wrong</h3>
-    <dl>
-      <dt>Red, flashing</dt><dd>Open <b>http://sft.local</b>: the bar at the top says why, and what to do.</dd>
-      <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. On the page, open <b>Target and calibration › Check main camera</b>.</dd>
-      <dt>Didn't start by itself</dt><dd>The mount may have lost power. Check it's at home, then press <b>Find the Sun</b>.</dd>
-      <dt>Can't reach the page</dt><dd>Join the <b>SolarFinder</b> Wi-Fi: it comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 s.</dd>
-      <dt>To restart</dt><dd>Unplug the USB and plug it back in.</dd>
-    </dl>
-
-  </div>
-</dialog>
 
 <dialog id="st4" class="dlg" aria-labelledby="st4-title">
   <div class="dlg-head"><h2 id="st4-title">Optional ST-4 add-on</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
@@ -623,18 +511,6 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
 <script>
 (() => {
-  const g = document.getElementById("guide"), o = document.getElementById("open-guide");
-  if (g && o && typeof g.showModal === "function") {
-    o.addEventListener("click", () => { g.showModal(); g.scrollTop = 0; });
-    document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", e => {
-      e.preventDefault();
-      g.showModal();
-      const h = [...g.querySelectorAll("h3")].find(x => x.textContent.startsWith(b.dataset.guide + " ·"));
-      const hd = g.querySelector(".dlg-head"); g.scrollTop = h ? h.offsetTop - (hd ? hd.offsetHeight : 0) - 12 : 0;
-    }));
-    g.querySelector(".dlg-x").addEventListener("click", () => g.close());
-    g.addEventListener("click", e => { if (e.target === g) g.close(); });
-  }
   const st = document.getElementById("st4");
   if (st && typeof st.showModal === "function") {
     document.querySelectorAll('[data-dlg="st4"]').forEach(x => x.addEventListener("click", e => { e.preventDefault(); st.showModal(); st.scrollTop = 0; }));

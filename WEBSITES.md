@@ -12,6 +12,7 @@ facts and requests for their pages. This file is the map.
 | Old-address forwards: `astro-mosaic-planner/`, `asiair-mosaic-planner/` (and `404.html` for any page under them), `tracker-pilot/` | this repo | push to `main` | — |
 | Astro Session Downloader (ASD) `/astro-session-downloader/` | this repo | push to `main` | ASD project |
 | Solar Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
+| SFT user guide `/solar-finder-tracker/guide/` | this repo | push to `main` | Solar Finder project; the full setup and use guide (the project page only has a short How you use it) |
 | Star Tracker Controller (STC) `/star-tracker-controller/` | this repo | push to `main` | Star Tracker Controller project |
 | Automatic Dew Controller (ADC) `/automatic-dew-controller/`, `build/`, `build/wiring/` (+ release firmware) | the `automatic-dew-controller` repo: `docs/home/` and `docs/guide/` | its `tools/publish_site.sh` copies them here, then push this repo. **Never hand-edit `automatic-dew-controller/` here**: change the source and run the script | ADC project |
 | Astro Rig Monitor (ARM) `/astro-rig-monitor/` | the `astro-rig-monitor` repo, `site/` | its `.github/workflows/site.yml` on a push to `main` touching `site/` | ARM project |
