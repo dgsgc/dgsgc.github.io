@@ -70,6 +70,11 @@ master first, then copy on.
   never the old bordered `.points` list; the hero has a lead, then `.dl` buttons (primary first), then its picture. Pages may have extra sections of their own. The Session Downloader keeps text Features (nothing to picture);
   the Rig Monitor has six cards plus an "Also" list, and a "Where you see it" section.
 
+- **House style (wording review, 9 Dec 2026):** British spelling; sentence-case headings; no serial comma; curly quotes “ ”;
+  menu paths with → (breadcrumbs may use ›); "Dec" in prose (DEC+/DEC− only for pins and buttons); autofocus, all-sky camera,
+  slews (GoTo only for the mount type); SFT's mode is "Start by itself"; 12V / 2A with no space, 16 mm / 400 mA / 7 °C with one;
+  times in words in sentences ("20 seconds"), s / min only in tables and settings lists; "(MIT licence)"; "such as", not e.g.;
+  the pages speak as "I" (the footer's Dave). Review notes: astro-guiding-monitor `ideas/websites/review/language-2026-12-09.md`.
 - **Interest forms:** pages post to the Cloudflare Worker `astro-interest-form` (code and setup in the private
   repo's `tools/interest-form/`), which emails the owner through Resend from hello@astroimagingtools.com. Another
   tool's form: add its id to `TOOLS` in `worker.js`, deploy, and use it in the form's hidden `tool` field. The SFT
