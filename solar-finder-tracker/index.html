@@ -249,6 +249,7 @@ header .wrap { min-height: 72px; }
 .v-ok { border-color: var(--ok); background: rgba(79,176,109,.10); } .v-ok svg { color: var(--ok); }
 .v-warn { border-color: var(--warn); background: rgba(224,164,58,.10); } .v-warn svg { color: var(--warn); }
 .v-bad { border-color: var(--alert); background: rgba(226,91,75,.10); } .v-bad svg { color: var(--alert); }
+.v-info { border-color: var(--line); background: rgba(255,255,255,.03); } .v-info svg { color: var(--text2); }
 .story { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 18px; }
 .story figure { margin: 0; }
 .story .cap { margin-top: 8px; font-size: 14px; line-height: 1.35; }
@@ -606,7 +607,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       return { chip, desc, flash, mb: parseInt(flash, 10) || 0, feats };
     } finally { try { await transport.disconnect(); } catch (e) {} }
   }
-  const VICON = { ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', warn: '<path d="M12 7v6M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/>', bad: '<path d="M7 7l10 10M17 7L7 17"/>' };
+  const VICON = { ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', warn: '<path d="M12 7v6M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/>', bad: '<path d="M7 7l10 10M17 7L7 17"/>', info: '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/>' };
   function verdict(out, kind, title, text) {
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     out.className = "ires";
@@ -646,6 +647,44 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       document.body.appendChild(d);
     })();
   }, true);
+  // after an install, listen (read-only) for the finder's start-up line once the board is reset. Only the port used
+  // for the install, or one that appears after it (a native-USB S3 re-enumerates on RESET), is ever opened.
+  let NEWPORTS = [];
+  if ("serial" in navigator) navigator.serial.addEventListener("connect", e => { NEWPORTS.push(e.target); });
+  async function hearStart(port, out, want) {
+    NEWPORTS = [];
+    const until = Date.now() + 120000, dec = new TextDecoder();
+    while (Date.now() < until) {
+      const known = await navigator.serial.getPorts().catch(() => []);
+      for (const p of [port, ...NEWPORTS]) {
+        if (!p || !known.includes(p) || p.readable) continue;
+        try { await p.open({ baudRate: 115200 }); } catch (e) { continue; }
+        try { await p.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch (e) {}
+        let text = "", reader;
+        try {
+          reader = p.readable.getReader();
+          const stop = Date.now() + Math.min(25000, until - Date.now());
+          while (Date.now() < stop) {
+            const r = await Promise.race([reader.read(), new Promise(res => setTimeout(() => res({ timeout: true }), stop - Date.now()))]);
+            if (r.timeout || r.done) break;
+            text = (text + dec.decode(r.value, { stream: true })).slice(-4000);
+            const m = text.match(/Solar Finder starting \(build ([^\s),]+)/);
+            if (m) {
+              verdict(out, "ok", "SFT " + m[1] + " is running", "Join the SolarFinder Wi-Fi and open http://sft.local");
+              return;
+            }
+          }
+        } catch (e) {
+        } finally {
+          try { await reader.cancel(); } catch (e) {}
+          try { reader.releaseLock(); } catch (e) {}
+          try { await p.close(); } catch (e) {}
+        }
+      }
+      await new Promise(r => setTimeout(r, 250));
+    }
+    verdict(out, "info", "Didn't hear from the board", "Press RESET once, or unplug it and plug it back in. If it still doesn't start, install again with Erase ticked.");
+  }
   // after a finished install, its "Next" opens a menu: make it "Done", closing the window instead
   function ewtDone(n) {
     const t = setInterval(() => {
@@ -662,7 +701,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     n.addEventListener("closed", () => {
       remPorts();
       const st = n._installState && n._installState.state, out = $("instres");
-      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, "Now press the board's RESET button once, so it starts the new firmware."); }
+      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, "Now press the board's RESET button once, so it starts the new firmware. This page will say when it's running."); hearStart(n.port, out, $("fwver").textContent); }
       else if (st === "error") { verdict(out, "bad", "The install didn't finish", (n._installState.message || "It stopped with an error") + ". Unplug the board, plug it back in and try again."); }
     }, { once: true });
   } }).observe(document.body, { childList: true });
