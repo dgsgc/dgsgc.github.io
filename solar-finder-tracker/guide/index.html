@@ -331,7 +331,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="../" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg><span><b>SFT</b><small>Solar Finder &amp; Tracker</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#setup">Setting up</a><a href="#first">First time</a><a href="#session">Every session</a><a href="#light">The light</a><a href="#problems">Problems</a><a href="#build">Built your own</a><a href="../">SFT home</a></nav>
+    <nav id="site-nav"><a href="#setup">Setting up</a><a href="#first">First time</a><a href="#session">Every session</a><a href="#light">The light</a><a href="#problems">Problems</a><a href="#build">Building your own</a><a href="../">SFT home</a></nav>
   </div>
 </header>
 
@@ -362,14 +362,14 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <li>Setup has three steps (connect to your Wi-Fi, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
       <li>Step 1, <b>Connect to your Wi-Fi</b>: at home, your home Wi-Fi; in the field, the ASIAIR's or rig's hotspot. Tap yours in the list of networks the finder can see, enter its password, then press <b>Save and join</b>.</li>
       <li>Once it's on that Wi-Fi, the finder looks for the mount by itself: an ASIAIR, an INDI rig (StellarMate, Astroberry, Ekos) or a PC running ASCOM Remote. It only lists something that really answers as one of those. The type and address can still be set by hand under the fold.</li>
-      <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30 s countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>. With no phone on SolarFinder, it turns off by itself once the mount link works, also while the finder holds the Sun.</li>
+      <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30-second countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>. With no phone on SolarFinder, it turns off by itself once the mount link works, also while the finder holds the Sun.</li>
     </ol>
     <dl>
       <dt>With an ASIAIR</dt><dd>Nothing to install: make sure the ASIAIR app has your location set, and connect the mount in the ASIAIR app as usual.</dd>
       <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</dd>
       <dt>With an INDI rig</dt><dd>StellarMate, Astroberry or Ekos with the mount connected: nothing to install.</dd>
     </dl>
-    <p>SolarFinder's own Wi-Fi comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 s, so you can always reach it.</p>
+    <p>SolarFinder's own Wi-Fi comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 seconds, so you can always reach it.</p>
 </section>
 
 <section class="gsec" id="first">
@@ -419,12 +419,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 </section>
 
 <section class="gsec" id="problems">
-  <h2><span class="n">6</span>If something&rsquo;s wrong</h2>
+  <h2><span class="n">6</span>If something's wrong</h2>
     <dl>
       <dt>Red, flashing</dt><dd>Open <b>http://sft.local</b>: the bar at the top says why, and what to do.</dd>
-      <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. On the page, open <b>Target and calibration › Check main camera</b>.</dd>
+      <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. On the page, open <b>Target and calibration → Check main camera</b>.</dd>
       <dt>Didn't start by itself</dt><dd>The mount may have lost power. Check it's at home, then press <b>Find the Sun</b>.</dd>
-      <dt>Can't reach the page</dt><dd>Join the <b>SolarFinder</b> Wi-Fi: it comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 s.</dd>
+      <dt>Can't reach the page</dt><dd>Join the <b>SolarFinder</b> Wi-Fi: it comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 seconds.</dd>
       <dt>To restart</dt><dd>Unplug the USB and plug it back in.</dd>
     </dl>
 </section>

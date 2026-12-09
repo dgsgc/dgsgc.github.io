@@ -353,7 +353,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <article class="feat"><a class="shot zoom" href="img/feat-centring.jpg" aria-label="Show larger: The finder's page lining the Sun up on its target, zoomed in"><img src="img/feat-centring.jpg" width="1600" height="1000" alt="The finder's page lining the Sun up on its target, zoomed in" loading="lazy"></a><div><h3>Centres it, then holds it</h3><p>It brings the Sun to the spot you chose in your main camera, then keeps it there all session with small corrections. From the home position to centred takes a few minutes.</p></div></article>
       <article class="feat"><a class="shot zoom" href="img/feat-mount.jpg" aria-label="Show larger: The finder's Mount panel: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)"><img src="img/feat-mount.jpg" width="1600" height="1000" alt="The finder's Mount panel: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)" loading="lazy"></a><div><h3>Works with your GoTo mount</h3><p>Works with any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi. That includes ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver. On a Windows PC it works alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder holds the Sun.</p></div></article>
       <article class="feat tall"><a class="shot zoom" href="img/wiring.svg" aria-label="Show larger: Wiring of the optional ST-4 add-on: four relays on the guide port lines"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring of the optional ST-4 add-on: four relays on the guide port lines" loading="lazy"></a><div><h3>ST-4 if you need it</h3><p>For a mount with neither, an optional add-on of four relays presses the ST-4 guide lines, as a hand controller's buttons would.</p></div></article>
-      <article class="feat"><a class="shot zoom" href="img/feat-start-by-itself.jpg" aria-label="Show larger: Start by itself on: waiting for the ASIAIR to connect the mount"><img src="img/feat-start-by-itself.jpg" width="1600" height="1000" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></a><div><h3>Run from your phone, or not at all</h3><p>The camera serves its own page: the live view, where the Sun is, and full control for the finder. After its first-time calibration you can turn on auto-start, and it runs fully automatically as soon as the finder is powered.</p></div></article>
+      <article class="feat"><a class="shot zoom" href="img/feat-start-by-itself.jpg" aria-label="Show larger: Start by itself on: waiting for the ASIAIR to connect the mount"><img src="img/feat-start-by-itself.jpg" width="1600" height="1000" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></a><div><h3>Run from your phone, or not at all</h3><p>The camera serves its own page: the live view, where the Sun is, and every control. After its first-time calibration, turn on Start by itself and it runs on its own once the mount connects and the Sun is up.</p></div></article>
     </div>
   </div>
 </section>
@@ -388,9 +388,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
         <p><b>Each one is checked before it ships:</b> the camera is focused, and its aim and the solar filter are checked.</p>
         <h3 class="sub3">Works with</h3>
         <ul>
-          <li>Any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi.</li>
-          <li>That includes ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver.</li>
-          <li>On a Windows PC it works alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder holds the Sun.</li>
+          <li>Any equatorial GoTo mount that your ASIAIR, INDI rig or Windows ASCOM driver can control, over Wi-Fi: see <a href="#how">Features</a>.</li>
         </ul>
         <p><b>Price to be confirmed.</b> Posted worldwide.</p>
       </div>
@@ -406,7 +404,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <button class="ibtn" type="submit">Register interest</button>
           <div id="ires" aria-live="polite"></div>
         </form>
-        <p class="small">We'll email you once the first batch is ready. No payment until then. Your details are only used for that.</p>
+        <p class="small">I'll email you once the first batch is ready. No payment until then. Your details are only used for that.</p>
       </div>
     </div>
   </div>
@@ -473,7 +471,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="dlg-head"><h2 id="st4-title">Optional ST-4 add-on</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
   <div class="dlg-body">
     <p><b>About £10 more.</b></p>
-    <p>For a mount with an ST-4 guide port but no PC or ASIAIR: a 4-channel 5 V relay module (optocoupled, low-level-trigger inputs), an RJ12 screw-terminal breakout, a straight 6-wire RJ12 (6P6C) lead and about 12 female-to-female jumper wires. You slew to the Sun yourself (GoTo or by hand); the finder then calibrates, centres and holds with guide pulses, which is slower: 15–20 minutes to centre.</p>
+    <p>For a mount with an ST-4 guide port but no PC or ASIAIR: a 4-channel 5V relay module (optocoupled, low-level-trigger inputs), an RJ12 screw-terminal breakout, a straight 6-wire RJ12 (6P6C) lead and about 12 female-to-female jumper wires. You slew to the Sun yourself (GoTo or by hand); the finder then calibrates, centres and holds with guide pulses, which is slower: 15–20 minutes to centre.</p>
     <figure class="diag"><a class="zoom" href="img/wiring.svg"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring for the ST-4 add-on: the ESP32-S3 board's 5V, 3V3, GND and four GPIO pins to the relay module; each relay's COM to RJ12 pin 2, and its NO to RA+, RA−, DEC+ or DEC−; a 6-wire lead to the mount's ST-4 port" loading="lazy"></a><figcaption>The ST-4 add-on's wiring. Click to see it large. The relays connect the guide lines the way a hand controller's buttons do, so the finder and the mount share nothing electrically.</figcaption></figure>
 
     <h3>Wiring</h3>
@@ -497,9 +495,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h3>Setting it up</h3>
     <ol>
       <li>In setup step 1, in the fold for setting the mount by hand, choose <b>ST-4 relays (add-on)</b> from its list (it's offered once the relays are fitted). Plug the finder's ST-4 lead into the mount's guide port.</li>
-      <li>With the finder stopped, open <b>Tools › Relay test</b> and press RA+, RA−, DEC+ and DEC− in turn: each relay should click on and let go after 3 s, and no relay should click while the board starts up.</li>
-      <li>Set the mount's guide speed to 0.5× (0.25× to 1× works). For a mount without a DEC drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
-      <li>Press <b>Start</b> and slew to the Sun with the mount's GoTo or by hand. At <b>SUN FOUND</b>, stop the GoTo; once the Sun is still for 3 s the finder takes over. Calibrating and centring with guide pulses takes 15–20 minutes from a GoTo that misses by a degree or so; after that it holds the Sun within about an arcminute.</li>
+      <li>With the finder stopped, open <b>Tools → Relay test</b> and press RA+, RA−, DEC+ and DEC− in turn: each relay should click on and let go after 3 seconds, and no relay should click while the board starts up.</li>
+      <li>Set the mount's guide speed to 0.5× (0.25× to 1× works). For a mount without a Dec drive (a Star Adventurer, say), turn on <b>RA only</b> in Settings.</li>
+      <li>Press <b>Start</b> and slew to the Sun with the mount's GoTo or by hand. At <b>SUN FOUND</b>, stop the GoTo; once the Sun is still for 3 seconds the finder takes over. Calibrating and centring with guide pulses takes 15–20 minutes from a GoTo that misses by a degree or so; after that it holds the Sun within about an arcminute.</li>
       <li>The first time, the main-camera check follows: answer <b>Is the Sun in view?</b> (camera or eyepiece), centre it with the page's arrows and press <b>Done</b>.</li>
     </ol>
   </div>
@@ -749,7 +747,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         [...f.querySelectorAll("label, button")].forEach(el => el.hidden = true);
-        box("ok", "Thanks, you're on the list", "We'll email you once the first batch is ready.");
+        box("ok", "Thanks, you're on the list", "I'll email you once the first batch is ready.");
         return;
       }
       box("warn", "That didn't go through", r.status === 422 && j.message ? j.message : "Please try again in a minute.");
