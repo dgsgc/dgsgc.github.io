@@ -237,6 +237,25 @@ header .wrap { min-height: 72px; }
   background: rgba(224,164,58,.14); color: var(--warn); border: 1px solid rgba(224,164,58,.35); }
 .status::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--warn); }
 .grid2.phones { max-width: 620px; }
+/* Buy one ready to use */
+.buy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; max-width: 1000px; }
+@media (max-width: 820px) { .buy { grid-template-columns: minmax(0, 1fr); } }
+.buy h3 { margin: 0 0 8px; font-size: 18px; }
+.buy ul { margin: 0; padding-left: 20px; color: var(--text2); }
+.buy ul li { margin-bottom: 6px; }
+.buy p { color: var(--text2); margin: 14px 0 0; }
+.buy p b { color: var(--text); }
+.iform { display: grid; gap: 12px; }
+.iform label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--text); }
+.iform label span { font-weight: 400; color: var(--text2); }
+.iform .lt { font-style: normal; }
+.iform [hidden] { display: none; }
+.iform input, .iform textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+.iform textarea { min-height: 90px; resize: vertical; }
+.iform input:focus-visible, .iform textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.iform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.iform .ibtn { justify-self: start; margin: 4px 0 0; }
+.iform .ibtn[disabled] { opacity: .6; cursor: default; }
 /* installer: laid out like the ADC installer, in SFT's orange */
 .inst { max-width: 820px; }
 .inst > h3:first-child { margin: 0 0 6px; font-size: 20px; }
@@ -291,7 +310,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#f2802e"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="#f2802e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="#f2802e" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="#f2802e" stroke-width="2" stroke-linecap="round"/></svg><span><b>SFT</b><small>Solar Finder &amp; Tracker</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#build">Build it</a><a href="#install">Install</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#safety">Safety</a><a href="#how">Features</a><a href="#phone">How you use it</a><a href="#buy">Buy</a><a href="#build">Build it</a><a href="#install">Install</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
@@ -345,9 +364,44 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   </div>
 </section>
 
+<section id="buy">
+  <div class="wrap">
+    <h2>Buy one ready to use</h2>
+    <p class="muted">Don't want to build it? A ready-made finder comes assembled, tested and set up, ready to fit to your scope.</p>
+    <div class="buy">
+      <div class="card">
+        <h3>In the box</h3>
+        <ul>
+          <li>The finder in its case, with the solar filter fitted and a finder-shoe foot</li>
+          <li>A solar filter cover</li>
+          <li>A USB-C cable</li>
+          <li>A printed quick-start card and a status-light sticker</li>
+        </ul>
+        <p><b>Each one is checked before it ships:</b> the camera is focused, and its aim and the solar filter are checked.</p>
+        <p><b>Works with</b> an ASIAIR, an INDI rig (StellarMate, Astroberry, Ekos) or a Windows PC with ASCOM, all over Wi-Fi. The ST-4 add-on stays build-it-yourself.</p>
+        <p><b>Price to be confirmed.</b> Posted worldwide.</p>
+      </div>
+      <div class="card">
+        <h3>Register your interest</h3>
+        <form class="iform" id="iform" action="https://astro-interest-form.dgsgc.workers.dev/" method="post" novalidate>
+          <input type="hidden" name="tool" value="sft">
+          <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="320"></label>
+          <label>Country<input name="country" autocomplete="country-name" required maxlength="100"></label>
+          <label><em class="lt">Message <span>(optional)</span></em><textarea name="message" maxlength="3000"></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+          <button class="ibtn" type="submit">Register interest</button>
+          <div id="ires" aria-live="polite"></div>
+        </form>
+        <p class="small">We'll email you once the first batch is ready. No payment until then. Your details are only used for that.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="build">
   <div class="wrap">
-    <h2>Build it</h2>
+    <h2>Build it yourself</h2>
     <p class="muted">A few parts and no soldering: a camera board, a camera with a longer lens, and a square of solar film in a printed cap. The camera plugs into the board's socket. Put the firmware on from this page over USB-C (no Arduino IDE); after that, updates can go over Wi-Fi from the finder's own page. Power it from any USB port on the rig. About £20–30 in all.</p>
     <div class="builds">
       <div class="card"><h3>The finder <span class="price">about £20–30</span></h3>
@@ -748,6 +802,38 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       else if (st === "error") { verdict(out, "bad", "The install didn't finish", (n._installState.message || "It stopped with an error") + ". Unplug the board, plug it back in and try again."); }
     }, { once: true });
   } }).observe(document.body, { childList: true });
+})();
+
+// Register your interest: posts to the interest-form Worker, which emails the owner through Resend
+(() => {
+  const f = document.getElementById("iform"); if (!f) return;
+  const out = document.getElementById("ires"), btn = f.querySelector("button[type=submit]");
+  const box = (kind, title, text) => {
+    const icon = kind === "ok" ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M12 7v6M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/>';
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    out.innerHTML = '<div class="verdict v-' + kind + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg><div><b>' + esc(title) + '</b>' + esc(text) + '</div></div>';
+  };
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = new FormData(f);
+    if (!String(d.get("name")).trim() || !String(d.get("country")).trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.get("email")).trim())) {
+      box("warn", "Nearly there", "Please fill in your name, a valid email and your country."); return;
+    }
+    btn.disabled = true; btn.textContent = "Sending…"; out.innerHTML = "";
+    try {
+      const r = await fetch(f.action, { method: "POST", body: d, headers: { Accept: "application/json" } });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) {
+        [...f.querySelectorAll("label, button")].forEach(el => el.hidden = true);
+        box("ok", "Thanks, you're on the list", "We'll email you once the first batch is ready.");
+        return;
+      }
+      box("warn", "That didn't go through", r.status === 422 && j.message ? j.message : "Please try again in a minute.");
+    } catch (err) {
+      box("warn", "That didn't go through", "Check your connection, then try again.");
+    }
+    btn.disabled = false; btn.textContent = "Register interest";
+  });
 })();
 </script>
 </body>
