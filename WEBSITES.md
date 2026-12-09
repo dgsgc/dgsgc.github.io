@@ -74,7 +74,11 @@ master first, then copy on.
   menu paths with → (breadcrumbs may use ›); "Dec" in prose (DEC+/DEC− only for pins and buttons); autofocus, all-sky camera,
   slews (GoTo only for the mount type); SFT's mode is "Start by itself"; 12V / 2A with no space, 16 mm / 400 mA / 7 °C with one;
   times in words in sentences ("20 seconds"), s / min only in tables and settings lists; "(MIT licence)"; "such as", not e.g.;
-  the pages speak as "I" (the footer's Dave). Review notes: astro-guiding-monitor `ideas/websites/review/language-2026-12-09.md`.
+  the pages speak as "I" (the footer's Dave), except SFT's "We'll email you" (owner kept it). Review notes: astro-guiding-monitor `ideas/websites/review/language-2026-12-09.md`.
+- **All web changes are made here (owner, 9 Dec 2026):** anything that shows on the website, including pictures
+  and diagrams made in a tool's repo (iPhone screenshots from the app's demo mode, STC's `tools/draw_diagrams.py`),
+  is changed from the Websites chat; project chats send facts. The site isn't announced yet (owner, 9 Dec 2026), so
+  pages may describe a release that is about to land, such as iPhone 0.3.4 while it was in App Store review.
 - **Interest forms:** pages post to the Cloudflare Worker `astro-interest-form` (code and setup in the private
   repo's `tools/interest-form/`), which emails the owner through Resend from hello@astroimagingtools.com. Another
   tool's form: add its id to `TOOLS` in `worker.js`, deploy, and use it in the form's hidden `tool` field. The SFT
