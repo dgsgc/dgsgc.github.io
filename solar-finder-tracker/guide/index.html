@@ -365,7 +365,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30-second countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>. With no phone on SolarFinder, it turns off by itself once the mount link works, also while the finder holds the Sun.</li>
     </ol>
     <dl>
-      <dt>With an ASIAIR</dt><dd>Nothing to install: make sure the ASIAIR app has your location set, and connect the mount in the ASIAIR app as usual.</dd>
+      <dt>With an ASIAIR</dt><dd>Nothing to install: make sure the ASIAIR app has your location set, and connect the mount in the ASIAIR app as usual. The ASIAIR lets in only one other device besides its app, so the finder lets go of it after a minute with nothing to do and connects again when needed. If you run <a href="../../astro-rig-monitor/">Astro Rig Monitor</a> with its ASIAIR relay on, the finder goes through the relay by itself, so both can use the same ASIAIR.</dd>
       <dt>With a Windows PC</dt><dd>On the PC, install the free <b>ASCOM Platform</b>, your mount's <b>ASCOM driver</b> and <b>ASCOM Remote</b> (all from ascom-standards.org or the mount maker). In ASCOM Remote, add the mount, let it listen on the network, and allow it through the Windows firewall. Set your site (latitude and longitude) in the driver. If N.I.N.A. or SharpCap also use the mount, they share the driver with the finder; a few simple drivers need the ASCOM Device Hub in between.</dd>
       <dt>With an INDI rig</dt><dd>StellarMate, Astroberry or Ekos with the mount connected: nothing to install.</dd>
     </dl>
@@ -380,7 +380,8 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <li>Press <b>Find the Sun</b> (it appears once the mount is connected). It slews there, searches if needed (up to about 4 minutes), learns how the mount moves with two short test slews (the first time), then centres and holds. From home to centred takes a few minutes.</li>
       <li>The first time only: <b>Check with your main camera</b>, choosing <b>Imaging</b> or <b>Visual</b> (eyepiece). From then on Find centres the Sun on that spot, so the finder doesn't need to be lined up exactly.
         <ul>
-          <li>Every mount (ASIAIR, PC, INDI, ST-4 or visual) asks the same question: <b>Is the Sun in your main camera's picture?</b> (or <b>in the eyepiece?</b>). Answer <b>Yes</b> or <b>No</b>.</li>
+          <li><b>With an ASIAIR</b>, the finder checks by itself: take a <b>Preview</b> in the ASIAIR app and press <b>Save</b>. The finder reads the saved Preview from the ASIAIR and decides: if the Sun isn't in it, it searches round the spot and asks for another Preview at each step; if it is, it saves the spot and centres the Sun. If it can't read the ASIAIR's files, it asks Yes or No instead.</li>
+          <li><b>Every other mount</b> (PC, INDI, ST-4 or visual) asks: <b>Is the Sun in your main camera's picture?</b> (or <b>in the eyepiece?</b>). Answer <b>Yes</b> or <b>No</b>.</li>
           <li><b>No:</b> the finder searches round the spot, asking again at each step.</li>
           <li><b>Yes, with a camera:</b> that's it. If you want the Sun somewhere else in the picture, move it later with <b>Frame your shot</b>.</li>
           <li><b>Yes, at the eyepiece:</b> centre it with the page's arrows and press <b>Done</b>.</li>
