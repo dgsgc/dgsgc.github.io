@@ -9,7 +9,7 @@ facts and requests for their pages. This file is the map.
 | Page | Source | Published by | Facts from |
 |---|---|---|---|
 | Suite home `/`, plus `robots.txt`, `sitemap.xml`, `img/og.jpg`, `404.html` | this repo | push to `main` (GitHub Pages, custom domain in `CNAME`) | all tool projects |
-| Old-address forwards: `astro-mosaic-planner/`, `asiair-mosaic-planner/` (and `404.html` for any page under them), `tracker-pilot/` | this repo | push to `main` | — |
+| Old-address forwards: `astro-mosaic-planner/`, `asiair-mosaic-planner/` (and `404.html` for any page under them), `tracker-pilot/`; short link `arm/` → `astro-rig-monitor/` (10 Dec 2026) | this repo | push to `main` | — |
 | Astro Session Downloader (ASD) `/astro-session-downloader/` | this repo | push to `main` | ASD project |
 | Solar Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
 | SFT user guide `/solar-finder-tracker/guide/` | this repo | push to `main` | Solar Finder project; the full setup and use guide (the project page only has a short How you use it) |
