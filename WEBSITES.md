@@ -37,7 +37,9 @@ Things to keep in step when they change:
   fallback links in `site/index.html` name a version: bump them at each app release.
 - **ATP download buttons** are picked by `site/pick.js` from the newest `sender-v…`,
   `sender-win-v…` and `nina-v…` releases; the fallback links in `site/index.html` and
-  `site/send/index.html` name versions: bump them at each release. Direct send (Mac or
+  `site/send/index.html` name versions: bump them at each release. Since 11 Dec 2026 the
+  Windows Plan Sender's main button is the Microsoft Store (9N6F9ZGMDSDR, owner's choice);
+  the GitHub installer is the smaller "download the installer" link. Direct send (Mac or
   Windows) is the main ASIAIR route, and the pages say the planner only ever adds plans.
   When Mac signing lands and when the N.I.N.A. plugin joins N.I.N.A.'s plugin list, the
   first-open and install wording on both pages changes (the ATP project has the list).
