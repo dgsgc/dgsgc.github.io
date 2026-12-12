@@ -412,9 +412,10 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
     <ol class="steps">
       <li><h3>Where the frames go</h3><p>Pick your download folder. On an external drive, it waits until the drive is plugged in.</p></li>
       <li><h3>Your ASIAIRs</h3><p>Add each one with a short telescope name for the folders. <b>Find shares</b> finds the storage holding your images.</p></li>
-      <li><h3>When and how to tell you</h3><p>At dawn if you give it your location, sooner with Astro Rig Monitor (0.3.25 or later, with its relay on), or at a morning time you choose. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p></li>
+      <li><h3>When and how to tell you</h3><p>At dawn if you give it your location, sooner with Astro Rig Monitor (0.3.25 or later, with its relay on), or at a morning time you choose. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p><p class="small" style="margin-top:8px">To turn on the monitor's relay: on its setup page, for each rig, <b>More</b> → <b>Let other tools reach this ASIAIR through this computer</b> (<a href="https://github.com/dgsgc/astro-rig-monitor/blob/main/docs/configuration.md#other-tools-through-the-monitor-optional-relay_port">how it works</a>).</p></li>
       <li><h3>Check, then download</h3><p><b>Check</b> shows where every frame will go before anything is copied. Then <b>Download now</b> for the first run.</p></li>
     </ol>
+    <p class="small" style="text-align:center;margin-top:18px">Step-by-step setup and every option: <a href="https://github.com/dgsgc/astro-session-downloader#setting-up">the full guide</a>.</p>
     <div class="shot" style="margin:34px auto 0;max-width:560px"><img src="../img/asd-devices.jpg" width="1200" height="1500" alt="The settings page's Devices tab, with an example ASIAIR Plus and a Seestar S50 marked test version" style="display:block;width:100%;height:auto" loading="lazy"></div>
     <p class="cap" style="text-align:center">The Devices tab, with example devices: an ASIAIR, and a Seestar marked &ldquo;test version&rdquo;.</p>
     <div class="install two" style="margin-top:34px">
@@ -425,9 +426,11 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
           <li>Download, unzip and drag it into Applications.</li>
           <li>Set it up in its settings window. It lives in the menu bar.</li>
         </ol>
+        <p class="small">When macOS asks, allow it to find devices on your local network (and to access a removable volume, if your frames go to an external drive).</p>
         <div class="btns">
         <a class="btn primary" href="https://github.com/dgsgc/astro-session-downloader/releases/latest/download/Astro-Session-Downloader-Apple-Silicon.zip">Apple Silicon <span class="sub">M1 and later</span></a>
         <a class="btn" href="https://github.com/dgsgc/astro-session-downloader/releases/latest/download/Astro-Session-Downloader-Intel.zip">Intel</a>
+        <a class="btn" href="https://github.com/dgsgc/astro-session-downloader/blob/main/mac/README.md">Mac guide</a>
         </div>
         <p class="small" style="margin-top:10px">Which Mac? Apple menu → About This Mac.</p>
         <p class="small" style="margin-top:10px">Or with Homebrew, which picks the right one for your Mac:</p>
@@ -443,7 +446,8 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
           <li>Run it. If Windows says it protected your PC, click <b>More info</b> → <b>Run anyway</b>.</li>
           <li>Set it up in its settings window. It lives in the system tray.</li>
         </ol>
-        <div class="btns"><a class="btn primary" href="https://github.com/dgsgc/astro-session-downloader/releases/latest/download/Astro-Session-Downloader-Setup.exe">Download installer</a></div>
+        <p class="small">If Windows Firewall asks, allow Private networks.</p>
+        <div class="btns"><a class="btn primary" href="https://github.com/dgsgc/astro-session-downloader/releases/latest/download/Astro-Session-Downloader-Setup.exe">Download installer</a> <a class="btn" href="https://github.com/dgsgc/astro-session-downloader/blob/main/windows/README.md">Windows guide</a></div>
       </div>
       <div class="card" id="nas">
         <h3>NAS</h3>
@@ -483,6 +487,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
       <details><summary>What if a file of the same name is already there?</summary><p>If it's the same size, it's skipped as already copied. If not, both are left untouched and the alert says “Needs a look”. Nothing on your drive is ever overwritten.</p></details>
       <details><summary>Does it work with other devices?</summary><p>ASIAIRs are the main use. Seestar, StellarMate, Astroberry and any shared folder work too, marked “test version”. N.I.N.A. isn't included: it already saves wherever you choose.</p></details>
       <details><summary>How do I hear about new versions?</summary><p>Once a day the app asks GitHub for the latest version number, sending nothing about you. When there's a newer one it tells you, and installing it keeps your settings.</p></details>
+      <details><summary>Something not working?</summary><p><a href="https://github.com/dgsgc/astro-session-downloader/issues">Open an issue on GitHub</a> with what you expected and what happened. The Status tab's <b>Show log</b> has the details.</p></details>
     </div>
   </div>
 </section>
