@@ -140,10 +140,12 @@ master first, then copy on.
 - No "tested on X" wording on any page (owner, 8 Dec 2026: it doesn't look professional): no lists
   of the devices, mounts or cameras something was tested with, no "being tested now", no test counts.
   Say what works and what's coming instead. Status tags such as "In testing" on a card are fine.
-- ASD: released (1.0.0, then 1.0.1, both 7 Dec 2026; repo public, MIT). Download links use
+- ASD: released (1.0.0 on 7 Dec 2026; 1.0.4 current on 12 Dec 2026, which the owner calls final; repo public, MIT). Download links use
   `releases/latest/download/<file>`, so they need no version bumps. Devices other than ASIAIRs
-  are "test versions" until the ASD project says otherwise; don't say it works alongside
-  Astro Rig Monitor until that's confirmed. ToupTek StellaVita was dropped in 1.0.1 (owner, 7 Dec 2026): don't list it.
+  are "test versions" until the ASD project says otherwise. Working with Astro Rig Monitor is
+  confirmed (11–12 Dec 2026, three rigs: each plan end heard through the relay); it needs ARM 0.3.25 or
+  later with its relay on, and finds the monitor by itself. Windows: in Microsoft Store certification
+  (9P1SQ57SFX3H); add the Store as the main Windows install only when the ASD chat says it's live. ToupTek StellaVita was dropped in 1.0.1 (owner, 7 Dec 2026): don't list it.
 - STC: the website shows only the no-solder build (soldered builds are on GitHub); call
   something tested only once the project's README says so.
 - ATP: no exposure advice.

@@ -320,7 +320,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
 <main>
 <div class="wrap hero">
   <h1>Last night's frames, copied and checked<br>before you've had breakfast.</h1>
-  <p class="lead">Every morning it copies the new light frames off every ASIAIR and Air camera on your network to your own drive, sorts them into a folder per target and night, checks every copy, and tells you what arrived: on your computer, and on your phone if you like.</p>
+  <p class="lead">As soon as imaging is over, or each morning, it copies the new light frames off every ASIAIR and Air camera on your network to your own drive, sorts them into a folder per target and night, checks every copy, and tells you what arrived: on your computer, and on your phone if you like.</p>
   <div class="dl">
     <a class="btn primary" href="#setup">Get started</a>
     <a class="btn" href="https://github.com/dgsgc/astro-session-downloader">See it on GitHub</a>
@@ -346,7 +346,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
       <div class="mini"><h4>Every copy checked</h4><p>Each frame is checked by SHA-256 after copying, and read back from your drive before it's put in place. A Wi-Fi blip gets a retry, not a broken file.</p></div>
       <div class="mini"><h4>Waits for the last frame</h4><p>It starts once the frames have stopped changing, so a frame the ASIAIR is still saving is never copied half-finished.</p></div>
       <div class="mini"><h4>Tidy folders</h4><p>A folder per target and night, with frames taken after midnight kept with the evening they belong to. Or choose your own layout, down to mosaic panel and filter.</p></div>
-      <div class="mini"><h4>Starts when imaging ends</h4><p>It starts at dawn once the frames have gone quiet (give it your location), or as soon as each plan ends if you run <a href="https://astroimagingtools.com/astro-rig-monitor/">Astro Rig Monitor</a>, which tells it. It never takes one of the ASIAIR app's places on the ASIAIR.</p></div>
+      <div class="mini"><h4>Starts when imaging ends</h4><p>It starts at dawn once the frames have gone quiet (give it your location), or as soon as each plan ends if you run <a href="https://astroimagingtools.com/astro-rig-monitor/">Astro Rig Monitor</a> (0.3.25 or later, with its relay on), which tells it. It never takes one of the ASIAIR app's places on the ASIAIR.</p></div>
       <div class="mini"><h4>Flats too, if you like</h4><p>Light frames by default. Turn on flats and dark flats and it copies those as well, checked the same way.</p></div>
       <div class="mini"><h4>Nights off are normal</h4><p>Rigs switched off give a calm “nothing to download”, not an error. If the computer is asleep, it catches up when it wakes.</p></div>
       <div class="mini"><h4>Tells you what arrived</h4><p>One alert each morning, with a count per rig and target: on your computer, and on your phone through the free ntfy app, or Discord.</p></div>
@@ -385,6 +385,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
       <li><h3>It downloads when imaging ends</h3><p>At dawn once the frames have gone quiet, or as soon as every plan has ended if you run Astro Rig Monitor, it copies the night's frames, checks every one and files them by target and night.</p></li>
       <li><h3>Read the morning alert</h3><p>One alert on your computer or phone says what arrived, with a count per rig and target.</p></li>
     </ol>
+    <figure style="margin:34px auto 0;max-width:460px"><div class="shot"><img src="../img/asd-when.jpg" width="800" height="1080" alt="The settings page's When tab during a night: an example ASIAIR's plan has ended, heard through Astro Rig Monitor, and a Seestar waits for dawn" style="display:block;width:100%;height:auto" loading="lazy"></div><figcaption class="cap">The When tab during the night: the ASIAIR's plan has ended, heard through Astro Rig Monitor; the Seestar goes by dawn.</figcaption></figure>
     <h3 class="sub">What the morning alert says</h3>
     <table class="spec">
       <tr><td><span class="tag ok">Frames downloaded</span></td><td>New frames copied and checked, with a count per rig and target.</td></tr>
@@ -411,10 +412,10 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
     <ol class="steps">
       <li><h3>Where the frames go</h3><p>Pick your download folder. On an external drive, it waits until the drive is plugged in.</p></li>
       <li><h3>Your ASIAIRs</h3><p>Add each one with a short telescope name for the folders. <b>Find shares</b> finds the storage holding your images.</p></li>
-      <li><h3>When and how to tell you</h3><p>At dawn if you give it your location, sooner with Astro Rig Monitor, or at a morning time you choose. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p></li>
+      <li><h3>When and how to tell you</h3><p>At dawn if you give it your location, sooner with Astro Rig Monitor (0.3.25 or later, with its relay on), or at a morning time you choose. Alerts on your computer, and on your phone with ntfy or Discord if you like.</p></li>
       <li><h3>Check, then download</h3><p><b>Check</b> shows where every frame will go before anything is copied. Then <b>Download now</b> for the first run.</p></li>
     </ol>
-    <div class="shot" style="margin:34px auto 0;max-width:560px"><img src="../img/asd-devices.jpg" width="1200" height="1590" alt="The settings page's Devices tab, with an example ASIAIR Plus and a Seestar S50 marked test version" style="display:block;width:100%;height:auto" loading="lazy"></div>
+    <div class="shot" style="margin:34px auto 0;max-width:560px"><img src="../img/asd-devices.jpg" width="1200" height="1500" alt="The settings page's Devices tab, with an example ASIAIR Plus and a Seestar S50 marked test version" style="display:block;width:100%;height:auto" loading="lazy"></div>
     <p class="cap" style="text-align:center">The Devices tab, with example devices: an ASIAIR, and a Seestar marked &ldquo;test version&rdquo;.</p>
     <div class="install two" style="margin-top:34px">
       <div class="card" id="mac">
