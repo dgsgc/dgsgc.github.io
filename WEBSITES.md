@@ -140,7 +140,7 @@ master first, then copy on.
 - No "tested on X" wording on any page (owner, 8 Dec 2026: it doesn't look professional): no lists
   of the devices, mounts or cameras something was tested with, no "being tested now", no test counts.
   Say what works and what's coming instead. Status tags such as "In testing" on a card are fine.
-- ASD: released (1.0.0 on 7 Dec 2026; 1.0.4 current on 12 Dec 2026, which the owner calls final; repo public, MIT). Download links use
+- ASD: released (1.0.0 on 7 Dec 2026; 1.0.5 current on 12 Dec 2026, which the owner calls final and ready for the public; repo public, MIT). Download links use
   `releases/latest/download/<file>`, so they need no version bumps. Devices other than ASIAIRs
   are "test versions" until the ASD project says otherwise. Working with Astro Rig Monitor is
   confirmed (11–12 Dec 2026, three rigs: each plan end heard through the relay); it needs ARM 0.3.25 or
