@@ -145,9 +145,9 @@ master first, then copy on.
   are "test versions" until the ASD project says otherwise. Working with Astro Rig Monitor is
   confirmed (11–12 Dec 2026, three rigs: each plan end heard through the relay); it needs ARM 0.3.25 or
   later with its relay on, and finds the monitor by itself. Windows: in Microsoft Store certification
-  (9P1SQ57SFX3H); add the Store as the main Windows install only when the ASD chat says it's live. ToupTek StellaVita was dropped in 1.0.1 (owner, 7 Dec 2026): don't list it.
+  (9P1SQ57SFX3H); add the Store as the main Windows install only when the ASD chat says it's live, and then put back the privacy page's line that the Store version doesn't check GitHub for updates (removed 12 Dec 2026: no Store wording until then). ToupTek StellaVita was dropped in 1.0.1 (owner, 7 Dec 2026): don't list it.
 - STC: the website shows only the no-solder build (soldered builds are on GitHub); call
-  something tested only once the project's README says so.
+  something tested only once the project's README says so. Not yet tried on hardware (12 Dec 2026, marked on the page): Canon bodies with Bulb in M, the ST-4 Dec drive, the installer, Go to with a Dec stepper (not on the page). Never quote the test count, and keep the personal rig's narrowband features off.
 - ATP: no exposure advice.
 - Facts about a tool come from its project; when unsure, ask rather than guess.
 
