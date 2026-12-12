@@ -43,7 +43,7 @@ Things to keep in step when they change:
   Windows) is the main ASIAIR route, and the pages say the planner only ever adds plans.
   When Mac signing lands and when the N.I.N.A. plugin joins N.I.N.A.'s plugin list, the
   first-open and install wording on both pages changes (the ATP project has the list).
-- **Sitemap** lists 11 pages; add any new page to it.
+- **Sitemap** lists 17 pages (ARM and ATP help pages added 12 Dec 2026); add any new page to it.
 - **Google Search Console** (7 Dec 2026): Domain property for astroimagingtools.com, verified by a `google-site-verification` TXT record at Cloudflare (keep it), sitemap submitted as the full address. No analytics or cookies on any page (owner: no cookie banners).
 - **Structured data** (7 Dec 2026): a JSON-LD `SoftwareApplication` block after the canonical link on the ARM, ATP, STC, ADC and ASD pages, and `WebSite` on the home page; its description copies the page's meta description, so update both together.
 - **404 page** lists the tools: keep it in step with the home page's tools.
