@@ -125,7 +125,7 @@ master first, then copy on.
 - No "works from firmware x.y" notes.
 - ASD: no "Where it's at" section and no "untested" or "not yet tried" wording (nothing is
   published until it's finished); no fixed download time.
-- SFT: keep the Sun-safety box current (it says it hasn't been tested on the Sun yet); no status line under the hero
+- SFT: keep the Sun-safety box current ("hasn't been tested on the Sun yet" removed 13 Dec 2026: it found the Sun on 11 Dec, owner); no status line under the hero
   (owner removed "In development." on 13 Dec 2026; the suite home card still has its tag); only the ASIAIR route has
   driven a real mount, so other mount routes are "designed for", and no "few minutes" centring figure (SFT chat, 13 Dec); no case picture until the case
   is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
@@ -136,8 +136,8 @@ master first, then copy on.
   delete the old version's .bin files). The page reads the version and the app file name from the manifest.
   Its "Status" table says what works and what's next, kept current from the project's facts; the
   ST-4 add-on's GPIO numbers stay marked as "may still change" until the project confirms them; the
-  ASIAIR route is described as unofficial. The safety box keeps "hasn't been tested on the Sun yet"
-  until it has.
+  ASIAIR route is described as unofficial. The safety box's "hasn't been tested on the Sun yet"
+  was removed on 13 Dec 2026 (it found the Sun on 11 Dec, owner).
 - No "tested on X" wording on any page (owner, 8 Dec 2026: it doesn't look professional): no lists
   of the devices, mounts or cameras something was tested with, no "being tested now", no test counts.
   Say what works and what's coming instead. Status tags such as "In testing" on a card are fine.
