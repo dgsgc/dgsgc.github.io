@@ -316,6 +316,9 @@ code.key { font-size: .95em; }
 .prints h3 { margin: 0 0 4px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .prints h3 .price { font-size: 15px; font-weight: 600; color: var(--accent); }
 .prints > .muted { margin: 0 0 14px; }
+.pphotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+.pphotos figure { margin: 0; } .pphotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 8px; }
+@media (max-width: 480px) { .pphotos { grid-template-columns: 1fr; } }
 .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .pgrid figure { margin: 0; }
 .pgrid img { width: 100%; height: auto; display: block; border-radius: 8px; }
@@ -448,6 +451,10 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <div class="prints" id="print">
       <h3>The printed case <span class="price">free</span></h3>
       <p class="muted">Five parts, all printed and in use: the case, its lid, a lens holder and the solar filter cap and ring.</p>
+      <div class="pphotos">
+        <figure><a class="zoom" href="img/photo-close.jpg" aria-label="Show larger: The finder in its printed case, on the scope's finder shoe"><img src="img/photo-close.jpg" width="1600" height="1218" alt="The finder in its white printed case, with the solar filter cap on, sitting in a finder shoe" loading="lazy"></a></figure>
+        <figure><a class="zoom" href="img/photo-on-scope.jpg" aria-label="Show larger: The finder on the scope"><img src="img/photo-on-scope.jpg" width="1600" height="1200" alt="The finder on its finder-shoe bracket beside a small refractor" loading="lazy"></a></figure>
+      </div>
       <div class="pgrid">
         <figure><a class="zoom" href="img/print-case-body.png" aria-label="Show larger: Case body"><img src="img/print-case-body.png" width="840" height="456" alt="Case body, two views" loading="lazy"></a><figcaption><b>Case body</b>: with the finder-shoe foot and the square boss the filter cap fits on</figcaption></figure>
         <figure><a class="zoom" href="img/print-case-lid.png" aria-label="Show larger: Case lid"><img src="img/print-case-lid.png" width="840" height="456" alt="Case lid, two views" loading="lazy"></a><figcaption><b>Case lid</b>: screws on, with the speaker grille</figcaption></figure>

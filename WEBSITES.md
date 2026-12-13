@@ -127,7 +127,7 @@ master first, then copy on.
   published until it's finished); no fixed download time.
 - SFT: keep the Sun-safety box current ("hasn't been tested on the Sun yet" removed 13 Dec 2026: it found the Sun on 11 Dec, owner); no status line under the hero
   (owner removed "In development." on 13 Dec 2026, and the suite home card's tag the same day); only the ASIAIR route has
-  driven a real mount, so other mount routes are "designed for", and no "few minutes" centring figure (SFT chat, 13 Dec); case renders and print files are public (owner, 13 Dec 2026: CC BY-NC 4.0; files in `solar-finder-tracker/files/`, from astro-controllers `solar-finder/cad/print/`); real photos only if the owner sends them; the page describes the basic phone-controlled build, wireless (PC through ASCOM
+  driven a real mount, so other mount routes are "designed for", and no "few minutes" centring figure (SFT chat, 13 Dec); case renders and print files are public (owner, 13 Dec 2026: CC BY-NC 4.0; files in `solar-finder-tracker/files/`, from astro-controllers `solar-finder/cad/print/`); two real photos (owner, 13 Dec 2026; location data stripped) head the printed case block; the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, the ASIAIR, or an INDI rig since 8 Dec 2026), with ST-4 relays only as an optional add-on.
   The A5 quick start and the status sticker are for bought finders only: never publish or link them (owner, 8 Dec 2026).
   Firmware for the browser installer lives in `solar-finder-tracker/firmware/` (manifest.json + four parts,
