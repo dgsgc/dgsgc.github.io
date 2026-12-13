@@ -1,8 +1,7 @@
 /* Feedback form under Questions on every project page (shared; see design/README.md).
    Each page sets --fb (its tool colour) and --fbt (text on that colour) on the section. */
-.fbsec .fbgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; margin-top: 6px; }
-.fbsec .fbintro p { margin: 0 0 12px; }
-.fbsec .fbintro .fbgh { font-size: 14px; color: var(--text2, #a9b2bf); }
+.fbsec .fbgrid { display: grid; gap: 16px; max-width: 760px; margin-top: 6px; }
+.fbsec .fbintro { margin: 0; }
 .fbform { display: grid; gap: 12px; background: var(--panel, #171b21); border: 1px solid var(--line, #2a3038); border-radius: 12px; padding: 18px; }
 .fbform .fbrow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .fbform label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--text, #e6e9ee); }
@@ -19,5 +18,4 @@
 .fbform .fbmsg.warn { border-left-color: #e0a43a; }
 .fbform .fbmsg svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
 .fbform .fbmsg b { display: block; font-size: 16px; margin-bottom: 2px; }
-@media (max-width: 820px) { .fbsec .fbgrid { grid-template-columns: 1fr; gap: 16px; } }
 @media (max-width: 520px) { .fbform .fbrow { grid-template-columns: 1fr; } }

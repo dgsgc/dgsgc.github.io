@@ -64,8 +64,8 @@ Set `color` to the tool's colour (`color: var(--accent)`); the suite home icon k
 
 ## Feedback form
 
-Every project page has a **Feedback** section straight after Questions: a short intro, the private form and,
-for tools with public code, one line sending download, firmware or 3D print file problems to GitHub issues.
+Every project page has a **Feedback** section straight after Questions: one sentence above the private form that,
+for tools with public code, also sends download, firmware or 3D print file problems to GitHub issues.
 Styles and script are shared: `design/feedback.css` and `design/feedback.js`, loaded from
 `https://astroimagingtools.com/design/…?v=N` (bump `N` when either changes). The section sets `--fb` (the
 tool's colour) and `--fbt` (text on it). The form posts `kind=feedback` and the tool's id (`arm`, `atp`,
