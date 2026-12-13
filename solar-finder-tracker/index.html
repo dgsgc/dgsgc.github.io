@@ -311,6 +311,16 @@ code.key { font-size: .95em; }
 .strip { margin-top: 34px; }
 .builds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
 .builds.one { grid-template-columns: minmax(0, 620px); }
+.builds.b3d { align-items: stretch; }
+.builds.mount { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+.fig3d { margin: 0; display: flex; flex-direction: column; }
+.mini3d { position: relative; flex: 1; min-height: 360px; background: radial-gradient(ellipse at 50% 40%, #161b22, #0b0d11); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.mini3d img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mini3d canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; }
+.mini3d canvas:active { cursor: grabbing; }
+.mini3d.loading::after { content: "Loading the 3D model…"; position: absolute; left: 14px; bottom: 12px; font-size: 13px; color: var(--text2); }
+.fig3d figcaption { margin-top: 8px; }
+@media (max-width: 820px) { .mini3d { flex: none; min-height: 0; aspect-ratio: 1 / 1; } }
 .card h3 { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .card h3 .price { font-size: 15px; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .card ul { margin: 10px 0 0; padding-left: 20px; color: var(--text2); }
@@ -391,7 +401,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <div class="wrap">
     <h2>Build it yourself</h2>
     <p class="muted">A few parts and no soldering: a camera board, a camera with a longer lens, and a square of solar film in a printed cap, in a printed case. The camera plugs into the board's socket. Put the firmware on from the <a href="build/#board">build guide</a> over USB-C (no Arduino IDE); after that, updates can go over Wi-Fi from the finder's own page. Power it from any USB port on the rig. About £20–30 in all.</p>
-    <div class="builds">
+    <div class="builds b3d">
       <div class="card"><h3>The finder <span class="price">about £20–30</span></h3>
         <ul>
           <li><b>ESP32-S3 camera board</b> with PSRAM and a 24-pin camera socket. Its own USB-C gives power, and its RGB light is the status light.</li>
@@ -401,6 +411,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <li>A USB-C cable to any USB port, hub or power bank on the rig (400 mA at most).</li>
         </ul>
         <div class="btns"><a class="btn primary" href="build/">Build guide</a></div></div>
+      <figure class="fig3d">
+        <div class="mini3d"><img src="build/3d/still.jpg" width="900" height="900" alt="The finder in its printed case, with the solar filter cap on the front and the finder-shoe foot underneath"></div>
+        <figcaption class="small"><a href="build/3d/">The finder, in 3D</a>. Drag to turn it; the full view takes it apart.</figcaption>
+      </figure>
+    </div>
+    <div class="builds one mount">
       <div class="card"><h3>On the mount side <span class="price">free</span></h3>
         <ul>
           <li><b>ASIAIR:</b> nothing to install. The finder joins the ASIAIR's Wi-Fi, or the same home network, and moves the mount through it.</li>
@@ -556,5 +572,6 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
 </script>
+<script src="build/3d/mini.js" defer></script>
 </body>
 </html>
