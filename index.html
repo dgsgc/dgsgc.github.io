@@ -74,20 +74,6 @@ header nav a:hover { color: var(--text); }
        text-decoration: none; border: 1px solid #3c434e; color: var(--text); background: #20252c; }
 .btn.primary { background: var(--ok); border-color: var(--ok); color: #08130c; }
 .btn:hover { filter: brightness(1.1); }
-.grid3d { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
-.v3d { position: relative; margin: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #161b22, #0b0d11); }
-.v3d .mini3d, .v3d .casemini { position: relative; aspect-ratio: 4 / 3; }
-.v3d img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.v3d canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; }
-.v3d canvas:active { cursor: grabbing; }
-.v3d figcaption { padding: 14px 18px 16px; border-top: 1px solid var(--line); background: var(--panel, #171b21); }
-.v3d figcaption b { display: block; font-size: 17px; margin-bottom: 2px; }
-.v3d figcaption span { color: var(--text2, #a9b2bf); font-size: 15px; }
-.open3d { position: absolute; right: 12px; top: 12px; z-index: 2; padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; }
-.v3d.sf .open3d { background: #f2802e; color: #1a0c02; }
-.v3d.adc .open3d { background: #62c3e6; color: #04161d; }
-.open3d:hover { filter: brightness(1.1); }
-@media (max-width: 760px) { .grid3d { grid-template-columns: 1fr; } }
 .btn .sub { font-weight: 400; font-size: 13px; opacity: .8; }
 
 /* screenshots */
@@ -367,25 +353,6 @@ header .wrap { min-height: 72px; }
   </div>
 </div>
 
-<section id="in3d">
-  <div class="wrap">
-    <h2>Take them apart in 3D</h2>
-    <p class="muted">The two hardware tools come with a 3D model of every part, right in your browser. Spin it, pull it apart to see how it goes together, and tap a part to see what it is.</p>
-    <div class="grid3d">
-      <figure class="v3d sf">
-        <div class="mini3d"><img src="solar-finder-tracker/build/3d/still.jpg" width="900" height="900" loading="lazy" alt="The Solar Finder &amp; Tracker in its printed case, with the solar filter cap on the front"></div>
-        <a class="open3d" href="solar-finder-tracker/build/3d/">Open in 3D</a>
-        <figcaption><b>Solar Finder &amp; Tracker</b><span>The finder: case, lens holder, filter cap and ring, camera, board and speaker.</span></figcaption>
-      </figure>
-      <figure class="v3d adc">
-        <div class="casemini"><img src="automatic-dew-controller/build/case/still.jpg" width="1200" height="900" loading="lazy" alt="The Automatic Dew Controller's one-strap case, see-through, with its parts inside"></div>
-        <a class="open3d" href="automatic-dew-controller/build/case/">Open in 3D</a>
-        <figcaption><b>Automatic Dew Controller</b><span>Both cases, the lid and every part inside, each with its name.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
 <section id="night">
   <div class="wrap">
     <h2>Where each one fits</h2>
@@ -434,7 +401,5 @@ header .wrap { min-height: 72px; }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
 </script>
-<script src="solar-finder-tracker/build/3d/mini.js?v=13a83d4" defer></script>
-<script src="automatic-dew-controller/build/case/mini.js" defer></script>
 </body>
 </html>
