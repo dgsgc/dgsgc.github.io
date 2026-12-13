@@ -13,6 +13,7 @@ facts and requests for their pages. This file is the map.
 | Astro Session Downloader (ASD) `/astro-session-downloader/` | this repo | push to `main` | ASD project |
 | Solar Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
 | SFT user guide `/solar-finder-tracker/guide/` | this repo | push to `main` | Solar Finder project; the full setup and use guide (the project page only has a short How you use it) |
+| SFT build guide `/solar-finder-tracker/build/` | this repo | push to `main` | Solar Finder project; split from the user guide (owner, 13 Dec 2026): print files, solar filter, firmware installer (a copy of the project page's), focus |
 | Star Tracker Controller (STC) `/star-tracker-controller/` | this repo | push to `main` | Star Tracker Controller project |
 | Automatic Dew Controller (ADC) `/automatic-dew-controller/`, `build/`, `build/wiring/`, `build/case/` (3D case mockup, 13 Dec 2026; three.js from jsDelivr) (+ release firmware) | the `automatic-dew-controller` repo: `docs/home/` and `docs/guide/` | its `tools/publish_site.sh` copies them here, then push this repo. **Never hand-edit `automatic-dew-controller/` here**: change the source and run the script | ADC project |
 | Astro Rig Monitor (ARM) `/astro-rig-monitor/` | the `astro-rig-monitor` repo, `site/` | its `.github/workflows/site.yml` on a push to `main` touching `site/` | ARM project |
@@ -43,7 +44,7 @@ Things to keep in step when they change:
   Windows) is the main ASIAIR route, and the pages say the planner only ever adds plans.
   When Mac signing lands and when the N.I.N.A. plugin joins N.I.N.A.'s plugin list, the
   first-open and install wording on both pages changes (the ATP project has the list).
-- **Sitemap** lists 18 pages (ARM and ATP help pages added 12 Dec 2026, ADC case mockup 13 Dec); add any new page to it.
+- **Sitemap** lists 19 pages (ARM and ATP help pages added 12 Dec 2026, ADC case mockup and SFT build guide 13 Dec); add any new page to it.
 - **Google Search Console** (7 Dec 2026): Domain property for astroimagingtools.com, verified by a `google-site-verification` TXT record at Cloudflare (keep it), sitemap submitted as the full address. No analytics or cookies on any page (owner: no cookie banners).
 - **Structured data** (7 Dec 2026): a JSON-LD `SoftwareApplication` block after the canonical link on the ARM, ATP, STC, ADC and ASD pages, and `WebSite` on the home page; its description copies the page's meta description, so update both together.
 - **404 page** lists the tools: keep it in step with the home page's tools.
@@ -127,7 +128,7 @@ master first, then copy on.
   published until it's finished); no fixed download time.
 - SFT: keep the Sun-safety box current ("hasn't been tested on the Sun yet" removed 13 Dec 2026: it found the Sun on 11 Dec, owner); no status line under the hero
   (owner removed "In development." on 13 Dec 2026, and the suite home card's tag the same day); only the ASIAIR route has
-  driven a real mount, so other mount routes are "designed for", and no "few minutes" centring figure (SFT chat, 13 Dec); case renders and print files are public (owner, 13 Dec 2026: CC BY-NC 4.0; files in `solar-finder-tracker/files/`, from astro-controllers `solar-finder/cad/print/`); the full printed case block (photos, part pictures, download) is in the guide's Building your own (#print), the page keeps a short pointer; the close-up photo is the hero inset (owner, 13 Dec 2026; photo location data stripped); the page describes the basic phone-controlled build, wireless (PC through ASCOM
+  driven a real mount, so other mount routes are "designed for", and no "few minutes" centring figure (SFT chat, 13 Dec); case renders and print files are public (owner, 13 Dec 2026: CC BY-NC 4.0; files in `solar-finder-tracker/files/`, from astro-controllers `solar-finder/cad/print/`); the full printed case block (photos, part pictures, download) is in the build guide (`build/#print`), the page keeps a short pointer; the close-up photo is the hero inset (owner, 13 Dec 2026; photo location data stripped); the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, the ASIAIR, or an INDI rig since 8 Dec 2026), with ST-4 relays only as an optional add-on.
   The A5 quick start and the status sticker are for bought finders only: never publish or link them (owner, 8 Dec 2026).
   Firmware for the browser installer lives in `solar-finder-tracker/firmware/` (manifest.json + four parts,
