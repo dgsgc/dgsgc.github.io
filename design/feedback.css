@@ -7,9 +7,9 @@
 .fbform label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--text, #e6e9ee); }
 .fbform label span { font-weight: 400; color: var(--text2, #a9b2bf); }
 .fbform [hidden] { display: none !important; }
-.fbform input, .fbform textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line, #2a3038); border-radius: 8px; background: var(--bg, #0f1216); color: var(--text, #e6e9ee); width: 100%; box-sizing: border-box; }
+.fbform input, .fbform textarea, .fbform select { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line, #2a3038); border-radius: 8px; background: var(--bg, #0f1216); color: var(--text, #e6e9ee); width: 100%; box-sizing: border-box; }
 .fbform textarea { min-height: 110px; resize: vertical; }
-.fbform input:focus-visible, .fbform textarea:focus-visible { outline: 2px solid var(--fb, #4fb06d); outline-offset: 1px; border-color: var(--fb, #4fb06d); }
+.fbform input:focus-visible, .fbform textarea:focus-visible, .fbform select:focus-visible { outline: 2px solid var(--fb, #4fb06d); outline-offset: 1px; border-color: var(--fb, #4fb06d); }
 .fbform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .fbform .fbbtn { justify-self: start; font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 20px; border: 0; border-radius: 8px; background: var(--fb, #4fb06d); color: var(--fbt, #06140a); cursor: pointer; }
 .fbform .fbbtn:hover { filter: brightness(1.1); }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback · Astro imaging tools</title>
+<meta name="description" content="Send feedback on any of the Astro imaging tools: questions, ideas or how it went.">
+<link rel="canonical" href="https://astroimagingtools.com/feedback/">
+<link rel="stylesheet" href="/design/feedback.css?v=3">
+<style>
+:root{--bg:#0f1216;--panel:#171b21;--line:#2a3038;--text:#e6e9ee;--text2:#a9b2bf}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 16px}
+h1{font-size:28px;margin:0 0 8px}p{color:var(--text2)}
+a{color:#7cb8ff}
+.back{display:inline-block;margin-bottom:22px;font-size:15px}
+</style>
+</head>
+<body><main>
+<a class="back" href="/">← Astro imaging tools</a>
+<h1>Feedback</h1>
+<section id="feedback" class="fbsec" style="--fb:#e6e9ee;--fbt:#0f1216">
+  <div class="fbgrid">
+    <p class="fbintro">Send questions, ideas or how it went, good or bad, about any of the tools.</p>
+    <form class="fbform" action="https://astro-interest-form.dgsgc.workers.dev/" method="post" novalidate>
+      <input type="hidden" name="kind" value="feedback">
+      <label>Which tool?<select name="tool">
+        <option value="general">General, or more than one</option>
+        <option value="arm">Astro Rig Monitor</option>
+        <option value="atp">Astro Target Planner</option>
+        <option value="stc">Star Tracker Controller</option>
+        <option value="adc">Automatic Dew Controller</option>
+        <option value="asd">Astro Session Downloader</option>
+        <option value="sft">Solar Finder &amp; Tracker</option>
+      </select></label>
+      <div class="fbrow">
+        <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
+        <label><em style="font-style:normal">Email <span>(optional, for a reply)</span></em><input name="email" type="email" autocomplete="email" maxlength="320"></label>
+      </div>
+      <label><em style="font-style:normal">Your setup <span>(optional)</span></em><input name="setup" maxlength="200" placeholder="e.g. two ASIAIRs and a N.I.N.A. rig"></label>
+      <label>Your message<textarea name="message" required maxlength="5000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <button class="fbbtn" type="submit">Send feedback</button>
+      <div class="fbout" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+<script src="/design/feedback.js?v=3" defer></script>
+</body>
+</html>
