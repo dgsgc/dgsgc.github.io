@@ -98,6 +98,7 @@ master first, then copy on.
   max-width.
 - Menus: each tool page lists its own section links, then "More tools" last. GitHub links only
   in footers.
+- **No buttons in heroes** (owner, 13 Dec 2026): a hero is headline, lead, short lines and the picture; visitors scroll to the buttons (downloads in How you use it or Get started). Tool cards on the suite home keep theirs.
 - **Space above the footer** (owner, 13 Dec 2026): at least about 60 px between the last content and the footer band on desktop (about 48 px on phones, where section padding shrinks); pages that end tight (the SFT sub pages) get `margin-top` on `footer`.
 - **Sub-page breadcrumbs**: `<p class="crumbs">Tool name › Page</p>` above the h1, as on the ADC build pages (SFT guide, build guide and 3D view use it too).
 - Suite home: only the tool cards widen on screens 1180 px and up (6 columns, up to 1440 px);
