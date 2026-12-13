@@ -412,7 +412,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <li><b>OV2640 camera</b> with an M12 lens holder and a <b>16 mm M12 lens</b> (a field of about 13° × 10°). The camera that comes with most S3 boards has a short, wide fixed lens, so buy this one as well.</li>
           <li><b>Solar filter:</b> a <a href="build/#print">printed cap and ring</a> holding a 32–34 mm square of <b>certified ISO 12312-2</b> solar film, for example cut from certified eclipse glasses.</li>
           <li><b>Printed case</b> with a finder-shoe foot, lid and lens holder (<a href="build/#print">print files</a>, or <a href="build/3d/">see it in 3D</a>).</li>
-          <li>A USB-C cable to any USB port, hub or power bank on the rig (400 mA at most).</li>
+          <li>A USB-C cable to any USB port, hub or power bank on the rig that gives at least 500 mA.</li>
         </ul>
         <div class="btns"><a class="btn primary" href="build/">Build guide</a></div></div>
       <figure class="fig3d">
@@ -426,11 +426,11 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <li><b>ASIAIR:</b> nothing to install. The finder joins the ASIAIR's Wi-Fi, or the same home network, and moves the mount through it.</li>
           <li><b>Windows PC:</b> the free ASCOM Platform and your mount's ASCOM driver (N.I.N.A. users usually have both), plus the free <b>ASCOM Remote</b>, which shares the driver on the network. Plug the mount's USB into the PC: no hand controller needed.</li>
           <li><b>INDI rig</b> (StellarMate, Astroberry, Ekos): nothing to install.</li>
-          <li><b>None of these:</b> the optional <a href="#" data-dlg="st4">ST-4 add-on</a>.</li>
+          <li><b>None of these:</b> an <a href="#" data-dlg="st4">ST-4 add-on</a> is planned.</li>
         </ul></div>
     </div>
     <p class="small" style="margin-top:18px">The firmware's code isn't public yet: this page will link to it when it is.</p>
-    <div class="btns" style="margin-top:14px"><button class="btn" type="button" data-dlg="st4">Optional ST-4 add-on</button></div>
+    <div class="btns" style="margin-top:14px"><button class="btn" type="button" data-dlg="st4">ST-4 add-on (coming later)</button></div>
   </div>
 </section>
 
@@ -475,9 +475,10 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 </main>
 
 <dialog id="st4" class="dlg" aria-labelledby="st4-title">
-  <div class="dlg-head"><h2 id="st4-title">Optional ST-4 add-on</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
+  <div class="dlg-head"><h2 id="st4-title">ST-4 add-on (coming later)</h2><button class="dlg-x" type="button" aria-label="Close">×</button></div>
   <div class="dlg-body">
     <p><b>About £10 more.</b></p>
+    <p class="note"><b>Coming later:</b> the firmware on this site (0.9.4) is the wireless version and doesn't drive the relays yet.</p>
     <p>For a mount with an ST-4 guide port but no PC or ASIAIR: a 4-channel 5V relay module (optocoupled, low-level-trigger inputs), an RJ12 screw-terminal breakout, a straight 6-wire RJ12 (6P6C) lead and about 12 female-to-female jumper wires. You slew to the Sun yourself (GoTo or by hand); the finder then calibrates, centres and holds with guide pulses, which is slower: expected to take 15–20 minutes to centre.</p>
     <figure class="diag"><a class="zoom" href="img/wiring.svg"><img src="img/wiring.svg" width="1120" height="640" alt="Wiring for the ST-4 add-on: the ESP32-S3 board's 5V, 3V3, GND and four GPIO pins to the relay module; each relay's COM to RJ12 pin 2, and its NO to RA+, RA−, DEC+ or DEC−; a 6-wire lead to the mount's ST-4 port" loading="lazy"></a><figcaption>The ST-4 add-on's wiring. Click to see it large. The relays connect the guide lines the way a hand controller's buttons do, so the finder and the mount share nothing electrically.</figcaption></figure>
 
@@ -517,7 +518,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <h2>Questions</h2>
     <div class="faq">
       <details><summary>Does it make looking at the Sun safe?</summary><p>No. The finder only steers the mount. Keep certified ISO 12312-2 solar film over the finder's lens at all times and a proper solar filter on the main scope, and never look at the Sun through the rig. Its page shows a safety notice each time it's powered up.</p></details>
-      <details><summary>Which mounts does it work with?</summary><p>It's designed for any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi. So far it has driven a real mount through an ASIAIR; the other routes have been tried in a simulator. For a mount with none of these, an optional ST-4 add-on presses the guide lines.</p></details>
+      <details><summary>Which mounts does it work with?</summary><p>It's designed for any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi. So far it has driven a real mount through an ASIAIR; the other routes have been tried in a simulator. For a mount with none of these, an ST-4 add-on is planned.</p></details>
       <details><summary>Can I still use N.I.N.A. or SharpCap?</summary><p>It's designed for that: on a Windows PC they share the same ASCOM mount driver with the finder. This route hasn't been tried on a real mount yet.</p></details>
       <details><summary>What if the Sun isn't in view?</summary><p>It searches around where the Sun should be, then centres it.</p></details>
       <details><summary>Do I need my phone every session?</summary><p>No. Once it's set up, turn on <b>Start by itself</b> and it starts as soon as the mount connects and the Sun is up.</p></details>
