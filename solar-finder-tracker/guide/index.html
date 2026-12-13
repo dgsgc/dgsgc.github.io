@@ -329,6 +329,22 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 .gsec p { color: var(--text2); margin: 0 0 10px; }
 .gsec dl { margin: 6px 0 12px; display: grid; grid-template-columns: 14em 1fr; gap: 10px 16px; }
 .gsec dt { font-weight: 600; }
+.prints { margin-top: 26px; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; background: var(--panel); }
+.prints h3 { margin: 0 0 6px; }
+.prints > .muted { margin: 0 0 14px; }
+.pphotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+.pphotos figure { margin: 0; } .pphotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 8px; }
+@media (max-width: 480px) { .pphotos { grid-template-columns: 1fr; } }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pgrid figure { margin: 0; }
+.pgrid img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.pgrid figcaption { margin-top: 6px; font-size: 14px; color: var(--text2); line-height: 1.35; }
+.pgrid figcaption b { color: var(--text); }
+.pnotes { margin-top: 16px; } .pnotes ul { margin: 0 0 6px; padding-left: 20px; color: var(--text2); } .pnotes li { margin-bottom: 5px; } .pnotes li b { color: var(--text); }
+.pnotes .small { margin: 10px 0 0; }
+@media (max-width: 820px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .pgrid { grid-template-columns: 1fr; } }
+
 .routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 6px; }
 .routes.two { grid-template-columns: repeat(2, 1fr); margin-top: 14px; }
 .route { border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; background: rgba(255,255,255,.02); }
@@ -462,13 +478,36 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 <section class="gsec" id="build">
   <h2><span class="n">7</span>Building your own</h2>
     <p>A finder you bought comes ready: skip this. If you built your own, do these before <a href="#setup">setting it up</a>. The parts list and the optional ST-4 add-on are under <a href="../#build">Build it yourself</a>.</p>
+    <div class="prints" id="print">
+      <h3>The printed case</h3>
+      <p class="muted">Five parts, all printed and in use: the case, its lid, a lens holder and the solar filter cap and ring.</p>
+      <div class="pphotos">
+        <figure><a href="../img/photo-close.jpg" aria-label="Show larger: The finder in its printed case, on the scope's finder shoe"><img src="../img/photo-close.jpg" width="1600" height="1218" alt="The finder in its white printed case, with the solar filter cap on, sitting in a finder shoe" loading="lazy"></a></figure>
+        <figure><a href="../img/photo-on-scope.jpg" aria-label="Show larger: The finder on the scope"><img src="../img/photo-on-scope.jpg" width="1600" height="1200" alt="The finder on its finder-shoe bracket beside a small refractor" loading="lazy"></a></figure>
+      </div>
+      <div class="pgrid">
+        <figure><a href="../img/print-case-body.png" aria-label="Show larger: Case body"><img src="../img/print-case-body.png" width="840" height="456" alt="Case body, two views" loading="lazy"></a><figcaption><b>Case body</b>: with the finder-shoe foot and the square boss the filter cap fits on</figcaption></figure>
+        <figure><a href="../img/print-case-lid.png" aria-label="Show larger: Case lid"><img src="../img/print-case-lid.png" width="840" height="456" alt="Case lid, two views" loading="lazy"></a><figcaption><b>Case lid</b>: screws on, with the speaker grille</figcaption></figure>
+        <figure><a href="../img/print-lens-holder.png" aria-label="Show larger: Lens holder"><img src="../img/print-lens-holder.png" width="840" height="456" alt="Lens holder, two views" loading="lazy"></a><figcaption><b>Lens holder</b>: keeps the M12 lens straight</figcaption></figure>
+        <figure><a href="../img/print-filter-cap.png" aria-label="Show larger: Filter cap"><img src="../img/print-filter-cap.png" width="840" height="456" alt="Filter cap, two views" loading="lazy"></a><figcaption><b>Filter cap</b>: 27 mm window</figcaption></figure>
+        <figure><a href="../img/print-filter-ring.png" aria-label="Show larger: Filter ring"><img src="../img/print-filter-ring.png" width="840" height="456" alt="Filter ring, two views" loading="lazy"></a><figcaption><b>Filter ring</b>: clamps the film square in the cap</figcaption></figure>
+      </div>
+      <div class="pnotes">
+        <ul>
+          <li><b>PETG, not PLA</b> (ASA or ABS also work): the finder sits in the sun and runs warm inside, and PLA softens.</li>
+          <li><b>5 walls</b> for strength. Nothing else is critical: your usual layer height and infill are fine.</li>
+        </ul>
+        <div class="btns"><a class="btn primary" href="../files/sft-print-files.zip" download>Download the print files (ZIP, 426 KB)</a></div>
+        <p class="small">The five STL files, with a README (parts, print notes, fitting the film) and the licence. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: print, change and share with credit; not for sale.</p>
+      </div>
+    </div>
     <h3>The solar filter</h3>
     <ol>
       <li>Cut a 32–34 mm square of certified ISO 12312-2 film (33 mm is ideal). Eclipse-glasses lenses are often only about 32 mm tall.</li>
       <li>Hold it up to a lamp and look for pinholes or scratches. If you see any, use another piece.</li>
       <li>Lay it in the filter cap and press the filter ring in behind it, then push the cap onto the front of the finder.</li>
     </ol>
-    <p>The cap, ring and case are in the <a href="../#print">print files</a> on the SFT page (print in PETG, not PLA, with 5 walls).</p>
+    <p>The cap, ring and case are in the <a href="#print">print files</a> above (print in PETG, not PLA, with 5 walls).</p>
     <h3>Camera and board</h3>
     <ol>
       <li>Fit the OV2640 with its 16 mm lens to the board's camera socket. The printed lens holder goes over the M12 lens holder, to keep the lens straight.</li>
