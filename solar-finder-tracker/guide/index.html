@@ -446,13 +446,13 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
 <section class="gsec" id="feedback">
   <h2><span class="n">7</span>Send feedback</h2>
-    <p>Trying it out? Tell me how it went, good or bad: it goes straight to me, not to a public page. Say which mount and route you used, and the firmware version shown on the finder's page, so I know which build you had.</p>
+    <p>Trying it out? Tell me how it went, good or bad: it goes straight to me, not to a public page. Say which mount and route you used, and the firmware version (on the finder's page, <b>Tools → Firmware</b>, "Installed"), so I know which build you had.</p>
     <form class="iform fb" id="fform" action="https://astro-interest-form.dgsgc.workers.dev/" method="post" novalidate>
       <input type="hidden" name="tool" value="sft"><input type="hidden" name="kind" value="feedback">
       <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
       <label><em class="lt">Email <span>(optional, if you'd like a reply)</span></em><input name="email" type="email" autocomplete="email" maxlength="320"></label>
       <label><em class="lt">Mount and route <span>(e.g. ZWO AM5 through an ASIAIR)</span></em><input name="setup" maxlength="200"></label>
-      <label><em class="lt">Firmware version <span>(e.g. 0.9.4)</span></em><input name="firmware" maxlength="40"></label>
+      <label><em class="lt">Firmware version <span>(Tools → Firmware, e.g. 0.9.4)</span></em><input name="firmware" maxlength="40"></label>
       <label>What happened<textarea name="message" required maxlength="5000"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
       <button class="ibtn" type="submit">Send feedback</button>
