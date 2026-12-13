@@ -332,7 +332,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   <h1>Finds the Sun, centres it,<br>and keeps it there.</h1>
   <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over Wi-Fi, through the ASIAIR, INDI rig or Windows PC already on your rig: no cables to the finder but power.</p>
   <div class="dl">
-    <a class="btn primary" href="#buy">Register your interest</a>
+    <a class="btn primary" href="#buy">Buy one ready-made</a>
     <a class="btn" href="#build">Build it yourself</a>
   </div>
   <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through. Its page shows a safety notice each time it's powered up.</p></div></div>
@@ -392,7 +392,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
         <p><b>Price to be confirmed.</b> Posted worldwide.</p>
       </div>
       <div class="card">
-        <h3>Register your interest</h3>
+        <h3>Register to buy one</h3>
         <form class="iform" id="iform" action="https://astro-interest-form.dgsgc.workers.dev/" method="post" novalidate>
           <input type="hidden" name="tool" value="sft">
           <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
@@ -400,7 +400,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
           <label>Country<input name="country" autocomplete="country-name" required maxlength="100"></label>
           <label><em class="lt">Message <span>(optional)</span></em><textarea name="message" maxlength="3000"></textarea></label>
           <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
-          <button class="ibtn" type="submit">Register interest</button>
+          <button class="ibtn" type="submit">Register to buy</button>
           <div id="ires" aria-live="polite"></div>
         </form>
         <p class="small">We'll email you once the first batch is ready. No payment until then. Your details are only used for that.</p>
@@ -514,7 +514,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <details><summary>What if the Sun isn't in view?</summary><p>It searches around where the Sun should be, then centres it.</p></details>
       <details><summary>Do I need my phone every session?</summary><p>No. Once it's set up, turn on <b>Start by itself</b> and it starts as soon as the mount connects and the Sun is up.</p></details>
       <details><summary>What about a meridian flip?</summary><p>It notices the flip and learns the mount's directions again by itself.</p></details>
-      <details><summary>How much is a ready-made one?</summary><p>The price is to be confirmed. <a href="#buy">Register your interest</a> and you'll get an email once the first batch is ready, with no payment until then. Or <a href="#build">build your own</a>.</p></details>
+      <details><summary>How much is a ready-made one?</summary><p>The price is to be confirmed. <a href="#buy">Register to buy one</a> and you'll get an email once the first batch is ready, with no payment until then. Or <a href="#build">build your own</a>.</p></details>
     </div>
     <p class="small" style="margin-top:18px">More in the <a href="guide/">user guide</a>.</p>
   </div>
@@ -753,7 +753,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     } catch (err) {
       box("warn", "That didn't go through", "Check your connection, then try again.");
     }
-    btn.disabled = false; btn.textContent = "Register interest";
+    btn.disabled = false; btn.textContent = "Register to buy";
   });
 })();
 </script>
