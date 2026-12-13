@@ -712,36 +712,6 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
 })();
 </script>
 <script>
-// Feedback: posts to the same Worker as the Buy form (kind=feedback), which emails the owner
-(() => {
-  const f = document.getElementById("fform"); if (!f) return;
-  const out = document.getElementById("fres"), btn = f.querySelector("button[type=submit]");
-  const box = (kind, title, text) => {
-    const icon = kind === "ok" ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M12 7v6M12 16.5v.5"/><circle cx="12" cy="12" r="9.5"/>';
-    const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-    out.innerHTML = '<div class="verdict v-' + kind + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg><div><b>' + esc(title) + '</b>' + esc(text) + '</div></div>';
-  };
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const d = new FormData(f), email = String(d.get("email")).trim();
-    if (!String(d.get("name")).trim() || !String(d.get("message")).trim()) { box("warn", "Nearly there", "Please fill in your name and what happened."); return; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { box("warn", "Nearly there", "That email address doesn't look right."); return; }
-    btn.disabled = true; btn.textContent = "Sending…"; out.innerHTML = "";
-    try {
-      const r = await fetch(f.action, { method: "POST", body: d, headers: { Accept: "application/json" } });
-      const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) {
-        [...f.querySelectorAll("label, button")].forEach(el => el.hidden = true);
-        box("ok", "Thanks, that's sent", email ? "I'll reply by email if I have questions." : "Thanks for trying it.");
-        return;
-      }
-      box("warn", "That didn't go through", r.status === 422 && j.message ? j.message : "Please try again in a minute.");
-    } catch (err) {
-      box("warn", "That didn't go through", "Check your connection, then try again.");
-    }
-    btn.disabled = false; btn.textContent = "Send feedback";
-  });
-})();
 </script>
 <script>
 (function () {

@@ -277,6 +277,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 @media (max-width: 1080px) { .hero > .status { position: static; margin: 0 0 14px; } }
 .status::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--warn); }
 </style>
+<link rel="stylesheet" href="https://astroimagingtools.com/design/feedback.css?v=1">
 </head>
 <body>
 
@@ -397,6 +398,30 @@ sudo systemctl start star-tracker-controller</code></pre>
   </div>
 </section>
 
+<section id="feedback" class="fbsec" style="--fb:#5b8ff0;--fbt:#050d1f">
+  <div class="wrap">
+    <h2>Feedback</h2>
+    <div class="fbgrid">
+      <div class="fbintro">
+        <p class="muted">Questions, ideas, or how it went, good or bad. It comes straight to me, not to a public page.</p>
+        <p class="fbgh">A problem with the software, or a camera that won't work? <a href="https://github.com/dgsgc/star-tracker-controller/issues">Open an issue on GitHub</a>.</p>
+      </div>
+      <form class="fbform" action="https://astro-interest-form.dgsgc.workers.dev/" method="post" novalidate>
+        <input type="hidden" name="tool" value="stc"><input type="hidden" name="kind" value="feedback">
+        <div class="fbrow">
+          <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
+          <label><em style="font-style:normal">Email <span>(optional, for a reply)</span></em><input name="email" type="email" autocomplete="email" maxlength="320"></label>
+        </div>
+        <label><em style="font-style:normal">Your setup <span>(optional)</span></em><input name="setup" maxlength="200" placeholder="e.g. Star Adventurer GTi and a Canon 6D"></label>
+        <label>Your message<textarea name="message" required maxlength="5000"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <button class="fbbtn" type="submit">Send feedback</button>
+        <div class="fbout" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <dialog id="zoom" aria-label="Larger drawing"><img alt=""><div class="zbar"><span id="zoomCap"></span><button type="button" id="zoomClose" aria-label="Close">×</button></div></dialog>
@@ -449,5 +474,6 @@ document.getElementById("copy").addEventListener("click", async e => {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
 </script>
+<script src="https://astroimagingtools.com/design/feedback.js?v=1" defer></script>
 </body>
 </html>

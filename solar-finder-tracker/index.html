@@ -351,6 +351,7 @@ footer a.fbtn.gh { background: var(--text); border-color: var(--text); color: #0
 footer a.fbtn.gh:hover { background: #fff; border-color: #fff; }
 footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 </style>
+<link rel="stylesheet" href="https://astroimagingtools.com/design/feedback.css?v=1">
 </head>
 <body>
 
@@ -527,6 +528,29 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
   </div>
 </section>
 
+<section id="feedback" class="fbsec" style="--fb:#f2802e;--fbt:#1a0c02">
+  <div class="wrap">
+    <h2>Feedback</h2>
+    <div class="fbgrid">
+      <div class="fbintro">
+        <p class="muted">Questions, ideas, or how it went, good or bad. It comes straight to me, not to a public page.</p>
+      </div>
+      <form class="fbform" action="https://astro-interest-form.dgsgc.workers.dev/" method="post" novalidate>
+        <input type="hidden" name="tool" value="sft"><input type="hidden" name="kind" value="feedback">
+        <div class="fbrow">
+          <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
+          <label><em style="font-style:normal">Email <span>(optional, for a reply)</span></em><input name="email" type="email" autocomplete="email" maxlength="320"></label>
+        </div>
+        <label><em style="font-style:normal">Your setup <span>(optional)</span></em><input name="setup" maxlength="200" placeholder="e.g. ZWO AM5 through an ASIAIR"></label>
+        <label>Your message<textarea name="message" required maxlength="5000"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+        <button class="fbbtn" type="submit">Send feedback</button>
+        <div class="fbout" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap fgrid">
     <div class="fmain">
@@ -576,5 +600,6 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 })();
 </script>
 <script src="build/3d/mini.js?v=13a83d4" defer></script>
+<script src="https://astroimagingtools.com/design/feedback.js?v=1" defer></script>
 </body>
 </html>
