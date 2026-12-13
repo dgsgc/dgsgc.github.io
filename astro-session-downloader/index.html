@@ -346,7 +346,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
       <div class="mini"><h4>Every copy checked</h4><p>Each frame is checked by SHA-256 after copying, and read back from your drive before it's put in place. A Wi-Fi blip gets a retry, not a broken file.</p></div>
       <div class="mini"><h4>Waits for the last frame</h4><p>It starts once the frames have stopped changing, so a frame the ASIAIR is still saving is never copied half-finished.</p></div>
       <div class="mini"><h4>Tidy folders</h4><p>A folder per target and night, with frames taken after midnight kept with the evening they belong to. Or choose your own layout, down to mosaic panel and filter.</p></div>
-      <div class="mini"><h4>Starts when imaging ends</h4><p>It starts at dawn once the frames have gone quiet (give it your location), or as soon as each plan ends if you run <a href="https://astroimagingtools.com/astro-rig-monitor/">Astro Rig Monitor</a> (0.3.25 or later, with its relay on), which tells it. It never takes one of the ASIAIR app's places on the ASIAIR.</p></div>
+      <div class="mini"><h4>Starts when imaging ends</h4><p>Copying starts at dawn once the frames stop, or the moment each plan ends if you also run <a href="https://astroimagingtools.com/astro-rig-monitor/">Astro Rig Monitor</a>.</p></div>
       <div class="mini"><h4>Flats too, if you like</h4><p>Light frames by default. Turn on flats and dark flats and it copies those as well, checked the same way.</p></div>
       <div class="mini"><h4>Nights off are normal</h4><p>Rigs switched off give a calm “nothing to download”, not an error. If the computer is asleep, it catches up when it wakes.</p></div>
       <div class="mini"><h4>Tells you what arrived</h4><p>One alert each morning, with a count per rig and target: on your computer, and on your phone through the free ntfy app, or Discord. It also reminds you when an ASIAIR is running out of space.</p></div>
@@ -365,8 +365,8 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
       OIII/
       Ha/</div><p class="cap">Or a folder per mosaic, panel, night and filter. Colour cameras skip the filter level.</p></div>
     </div>
-    <h3 style="margin-top:34px">Other devices: test versions</h3>
-    <p class="muted">ASIAIRs are the main use. It can also copy frames from these, each marked &ldquo;test version&rdquo; for now.</p>
+    <h3 style="margin-top:34px">Also works with other devices</h3>
+    <p class="muted">ASIAIRs are the main use. It can also copy from these, which are still being tested:</p>
     <div class="minis three" style="margin-top:18px">
       <div class="mini"><h4>Seestar S50 and S30</h4><p>With <b>Save each frame</b> on and the Seestar on your home Wi-Fi. It copies the single frames and skips the Seestar's own stacked images.</p></div>
       <div class="mini"><h4>StellarMate and Astroberry</h4><p>Ekos's usual target, Light and filter folders, using the device's file-sharing login.</p></div>
