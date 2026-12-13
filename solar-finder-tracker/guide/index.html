@@ -377,7 +377,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
     <ol>
       <li>Put the solar filters on the main scope and the finder: the slews and the search sweep the scope round the Sun. Mount the finder on the scope.</li>
       <li>Level the mount and point it roughly north (a phone compass is fine), and start from the home position: counterweight down, scope at the pole.</li>
-      <li>Press <b>Find the Sun</b> (it appears once the mount is connected). It slews there, searches if needed (up to about 4 minutes), learns how the mount moves with two short test slews (the first time), then centres and holds. From home to centred takes a few minutes.</li>
+      <li>Press <b>Find the Sun</b> (it appears once the mount is connected). It slews there, searches if needed (up to about 4 minutes), learns how the mount moves with two short test slews (the first time), then centres and holds.</li>
       <li>The first time only: <b>Check with your main camera</b>, choosing <b>Imaging</b> or <b>Visual</b> (eyepiece). From then on Find centres the Sun on that spot, so the finder doesn't need to be lined up exactly.
         <ul>
           <li><b>With an ASIAIR</b>, the finder checks by itself: take a <b>Preview</b> in the ASIAIR app and press <b>Save</b>. The finder reads the saved Preview from the ASIAIR and decides: if the Sun isn't in it, it searches round the spot and asks for another Preview at each step; if it is, it saves the spot and centres the Sun. If it can't read the ASIAIR's files, it asks Yes or No instead.</li>
@@ -405,7 +405,9 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <li>Filters on, with no scratches or pinholes. Power up the rig and the finder.</li>
       <li>With <b>Start by itself</b> on, open the ASIAIR app as usual (or connect the mount on your PC or INDI rig): the finder starts once the mount is connected. Otherwise, open <b>http://sft.local</b> and press <b>Find the Sun</b>.</li>
       <li>Image when the light is <b>green</b>.</li>
+      <li>When you've finished, press <b>Stop</b>: the mount's tracking goes back from Solar to what it was before (Sidereal if the finder can't tell).</li>
     </ol>
+    <p>While it waits or holds the Sun, the finder saves Wi-Fi power, so it runs cooler.</p>
 </section>
 
 <section class="gsec" id="light">
@@ -428,6 +430,7 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
       <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. On the page, open <b>Target and calibration → Check main camera</b>.</dd>
       <dt>Didn't start by itself</dt><dd>The mount may have lost power. Check it's at home, then press <b>Find the Sun</b>.</dd>
       <dt>Can't reach the page</dt><dd>Join the <b>SolarFinder</b> Wi-Fi: it comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 seconds.</dd>
+      <dt>It can't join your Wi-Fi</dt><dd>After 3 failed tries it tries again every 5 minutes, so it joins by itself once the Wi-Fi is back.</dd>
       <dt>To restart</dt><dd>Unplug the USB and plug it back in.</dd>
     </dl>
 </section>

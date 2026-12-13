@@ -125,8 +125,9 @@ master first, then copy on.
 - No "works from firmware x.y" notes.
 - ASD: no "Where it's at" section and no "untested" or "not yet tried" wording (nothing is
   published until it's finished); no fixed download time.
-- SFT: keep the Sun-safety box current; the status line under the hero is just "In development." with no
-  note after it (owner, 8 Dec 2026); no case picture until the case
+- SFT: keep the Sun-safety box current (it says it hasn't been tested on the Sun yet); no status line under the hero
+  (owner removed "In development." on 13 Dec 2026; the suite home card still has its tag); only the ASIAIR route has
+  driven a real mount, so other mount routes are "designed for", and no "few minutes" centring figure (SFT chat, 13 Dec); no case picture until the case
   is real; the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, the ASIAIR, or an INDI rig since 8 Dec 2026), with ST-4 relays only as an optional add-on.
   The A5 quick start and the status sticker are for bought finders only: never publish or link them (owner, 8 Dec 2026).
