@@ -14,7 +14,7 @@ facts and requests for their pages. This file is the map.
 | Solar Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
 | SFT user guide `/solar-finder-tracker/guide/` | this repo | push to `main` | Solar Finder project; the full setup and use guide (the project page only has a short How you use it) |
 | Star Tracker Controller (STC) `/star-tracker-controller/` | this repo | push to `main` | Star Tracker Controller project |
-| Automatic Dew Controller (ADC) `/automatic-dew-controller/`, `build/`, `build/wiring/` (+ release firmware) | the `automatic-dew-controller` repo: `docs/home/` and `docs/guide/` | its `tools/publish_site.sh` copies them here, then push this repo. **Never hand-edit `automatic-dew-controller/` here**: change the source and run the script | ADC project |
+| Automatic Dew Controller (ADC) `/automatic-dew-controller/`, `build/`, `build/wiring/`, `build/case/` (3D case mockup, 13 Dec 2026; three.js from jsDelivr) (+ release firmware) | the `automatic-dew-controller` repo: `docs/home/` and `docs/guide/` | its `tools/publish_site.sh` copies them here, then push this repo. **Never hand-edit `automatic-dew-controller/` here**: change the source and run the script | ADC project |
 | Astro Rig Monitor (ARM) `/astro-rig-monitor/` | the `astro-rig-monitor` repo, `site/` | its `.github/workflows/site.yml` on a push to `main` touching `site/` | ARM project |
 | Astro Target Planner (ATP) project page `/astro-target-planner/` and `send/` | the `astro-target-planner` repo, `site/` | its `.github/workflows/pages.yml` on push | ATP project |
 | ATP planner app `/astro-target-planner/app/` | the `astro-target-planner` repo | same workflow | **not a web page: the ATP project changes it** |
@@ -43,7 +43,7 @@ Things to keep in step when they change:
   Windows) is the main ASIAIR route, and the pages say the planner only ever adds plans.
   When Mac signing lands and when the N.I.N.A. plugin joins N.I.N.A.'s plugin list, the
   first-open and install wording on both pages changes (the ATP project has the list).
-- **Sitemap** lists 17 pages (ARM and ATP help pages added 12 Dec 2026); add any new page to it.
+- **Sitemap** lists 18 pages (ARM and ATP help pages added 12 Dec 2026, ADC case mockup 13 Dec); add any new page to it.
 - **Google Search Console** (7 Dec 2026): Domain property for astroimagingtools.com, verified by a `google-site-verification` TXT record at Cloudflare (keep it), sitemap submitted as the full address. No analytics or cookies on any page (owner: no cookie banners).
 - **Structured data** (7 Dec 2026): a JSON-LD `SoftwareApplication` block after the canonical link on the ARM, ATP, STC, ADC and ASD pages, and `WebSite` on the home page; its description copies the page's meta description, so update both together.
 - **404 page** lists the tools: keep it in step with the home page's tools.
