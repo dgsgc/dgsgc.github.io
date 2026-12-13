@@ -11,7 +11,7 @@ const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s
 let ready=null;
 const need=()=>ready||(ready=(window.THREE?Promise.resolve():load('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js'))
  .then(()=>window.THREE.OrbitControls?0:load('https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'))
- .then(()=>window.SFT_PARTS?0:load(here+'models.js?v=13a83d4')));
+ .then(()=>window.SFT_PARTS?0:load(here+'models.js?v=1566070')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
  const el=e.target;el.classList.add('loading');
  need().then(()=>{el.classList.remove('loading');start(el)}).catch(()=>el.classList.remove('loading'))}),{rootMargin:'400px 0px'});

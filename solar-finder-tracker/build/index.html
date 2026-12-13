@@ -397,7 +397,7 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
 <div class="layout">
 <nav class="stoc" id="stoc" aria-label="Sections">
  <button type="button" class="stocbtn" aria-expanded="false" aria-controls="stoclist"><span class="slabel">Sections</span><b id="stocnow">1. Print the case</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
- <div class="stoclist" id="stoclist"><p class="slabel">On this page</p><a href="#print">1. Print the case</a><a href="#filter">2. The solar filter</a><a href="#board">3. Camera and board</a><a href="#focus">4. Focus</a><a href="#bench">5. Checks on the bench</a><a href="#sunfocus">6. Final focus, on the Sun</a><a href="#next">7. Next: set it up</a></div>
+ <div class="stoclist" id="stoclist"><p class="slabel">On this page</p><a href="#print">1. Print the case</a><a href="#filter">2. The solar filter</a><a href="#board">3. Camera and board</a><a href="#voice">4. Voice (optional)</a><a href="#focus">5. Focus</a><a href="#bench">6. Checks on the bench</a><a href="#sunfocus">7. Final focus, on the Sun</a><a href="#next">8. Next: set it up</a></div>
 </nav>
 <main>
 <div class="wrap guide">
@@ -473,8 +473,28 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
     </div>
 </section>
 
+<section class="gsec" id="voice">
+  <h2><span class="n">4</span>Voice (optional)</h2>
+    <p>A DFPlayer Mini and a small speaker let the finder say what it's doing and what to do next. About £5 more; skip this step if you don't want it.</p>
+    <ol>
+      <li><b>The microSD card.</b> Format it FAT32 (on a Mac, MS-DOS (FAT)). <a href="../files/sft-voice-sd.zip" download>Download the voice files</a> (ZIP, 597 KB) and copy the <code>mp3</code> folder to the root of the card, so it holds <code>mp3/0001.mp3</code> to <code>0022.mp3</code>. Put the card in the DFPlayer.</li>
+      <li><b>Wiring</b>, with the finder unplugged:
+        <ul>
+          <li>DFPlayer VCC to the board's 5V</li>
+          <li>DFPlayer GND to GND</li>
+          <li>DFPlayer RX to GPIO44 (marked RX or U0RXD on most boards), through a 1 kΩ resistor if you have one</li>
+          <li>the speaker's two wires to SPK_1 and SPK_2 (either way round)</li>
+        </ul>
+        Nothing else: TX and BUSY stay empty. SPK_1 and SPK_2 aren't side by side (pins 6 and 8, with GND between), so use two jumper wires, never a 2-pin plug across neighbouring pins, and never connect the speaker to GND.</li>
+      <li><b>In the case:</b> the speaker sits behind the grille in the lid, and the DFPlayer beside it (<a href="3d/">see it in 3D</a>).</li>
+      <li><b>Test it</b> once the firmware is on: on the finder's page, <b>Settings → Voice → Say something</b>. It says “Voice test. One, two, three.” Nothing? Check the folder is called <code>mp3</code> at the root of the card, the RX wire is on GPIO44 and the volume isn't at 0.</li>
+    </ol>
+    <p class="small muted">With a 4 Ω speaker, keep <b>Voice volume</b> at 20 or below, or add a 100–470 µF capacitor across the DFPlayer's VCC and GND: at full volume it can make the finder restart.</p>
+    <p class="small muted">Voice credit: the spoken phrases use the Piper text-to-speech voice “alba” (<a href="https://github.com/rhasspy/piper">github.com/rhasspy/piper</a>), trained on the “alba” recordings from the University of Edinburgh's Centre for Speech Technology Research (<a href="https://datashare.ed.ac.uk/handle/10283/3270">datashare.ed.ac.uk/handle/10283/3270</a>), licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</section>
+
 <section class="gsec" id="focus">
-  <h2><span class="n">4</span>Focus</h2>
+  <h2><span class="n">5</span>Focus</h2>
     <ol>
       <li>Indoors with the filter cap off, focus on something far away (out of a window), using the sharpness number on the page.</li>
       <li>Final focus is on the Sun (below). Then lock the lens with its nut or a dab of glue.</li>
@@ -482,7 +502,7 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
 </section>
 
 <section class="gsec" id="bench">
-  <h2><span class="n">5</span>Checks on the bench</h2>
+  <h2><span class="n">6</span>Checks on the bench</h2>
     <ol>
       <li>Indoors, with the filter cap off, point it at a lamp through a sheet of paper: the live view should show one round disc. (Certified film lets through far too little light to see a lamp.) Put the cap back on before it goes anywhere near the Sun.</li>
       <li>The page's arrows move the mount a little, to check it answers.</li>
@@ -490,7 +510,7 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
 </section>
 
 <section class="gsec" id="sunfocus">
-  <h2><span class="n">6</span>Final focus, on the Sun</h2>
+  <h2><span class="n">7</span>Final focus, on the Sun</h2>
     <p>Once the first-time check is done:</p>
     <ol>
       <li>Turn the finder well away from the Sun and take the cap off.</li>
@@ -501,7 +521,7 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
 </section>
 
 <section class="gsec" id="next">
-  <h2><span class="n">7</span>Next: set it up</h2>
+  <h2><span class="n">8</span>Next: set it up</h2>
     <p>Your finder is ready. Carry on with <a href="../guide/#setup">setting it up from your phone</a> in the user guide.</p>
 </section>
 </div>
