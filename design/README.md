@@ -61,3 +61,13 @@ The suite home, three stars in the tools' colours with a green target on an SFT-
 ```
 
 Set `color` to the tool's colour (`color: var(--accent)`); the suite home icon keeps its own colours. Astro Rig Monitor's app icons (iPhone, Mac, Windows) and its web page icon are the green crosshair on a dark `#171b21` tile; Astro Plan Sender's icon (1.0.1 on) is the Target Planner's two frames in teal on a dark tile, with a send badge. Other tools' app icons stay as they are.
+
+## Feedback form
+
+Every project page has a **Feedback** section straight after Questions: a short intro, the private form and,
+for tools with public code, one line sending download, firmware or 3D print file problems to GitHub issues.
+Styles and script are shared: `design/feedback.css` and `design/feedback.js`, loaded from
+`https://astroimagingtools.com/design/…?v=N` (bump `N` when either changes). The section sets `--fb` (the
+tool's colour) and `--fbt` (text on it). The form posts `kind=feedback` and the tool's id (`arm`, `atp`,
+`stc`, `adc`, `asd`, `sft`) to the interest-form Worker (`tools/interest-form/` in the private
+astro-guiding-monitor repo), which emails the owner. A new tool needs its id added to the Worker's `TOOLS`.
