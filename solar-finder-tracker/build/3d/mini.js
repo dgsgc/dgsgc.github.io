@@ -11,7 +11,7 @@ const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s
 let ready=null;
 const need=()=>ready||(ready=(window.THREE?Promise.resolve():load('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js'))
  .then(()=>window.THREE.OrbitControls?0:load('https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'))
- .then(()=>window.SFT_PARTS?0:load(here+'models.js?v=e48e8d1')));
+ .then(()=>window.SFT_PARTS?0:load(here+'models.js?v=2eb718e')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
  const el=e.target;el.classList.add('loading');
  need().then(()=>{el.classList.remove('loading');start(el)}).catch(()=>el.classList.remove('loading'))}),{rootMargin:'400px 0px'});
@@ -26,7 +26,7 @@ scene.add(new T.HemisphereLight(0xffffff,0x334455,0.75));
 const sun=new T.DirectionalLight(0xffffff,0.75);sun.position.set(80,140,120);scene.add(sun);
 const fill=new T.DirectionalLight(0xffffff,0.3);fill.position.set(-120,40,-80);scene.add(fill);
 const root=new T.Group();root.rotation.x=-Math.PI/2;scene.add(root);  // model: z up, looks along +y
-for(const p of SFT_PARTS){
+for(const p of SFT_PARTS){ if(p.hidden)continue;
  let g;
  if(p.standin){
   if(p.kind==='cyl')g=new T.CylinderGeometry(p.size[0],p.size[0],p.size[1],40);
