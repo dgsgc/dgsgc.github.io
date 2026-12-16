@@ -160,3 +160,5 @@ master first, then copy on.
 **Publishing**
 - Preview first. Once the author has agreed to a change, push it; no second go-ahead is needed. A project's request alone isn't the author's agreement.
 - After a push, wait until the live file has changed, then check the live page.
+
+- **Unlisted downloads** (`/downloads/`, owner, 16 Dec 2026): files for testers, linked from no page or sitemap (still visible in the public repo). `tracker-probe.zip` from the Star Tracker Controller chat (Windows USB probe, read-only); replace it when that chat sends a new copy.
