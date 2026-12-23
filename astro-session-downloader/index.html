@@ -7,7 +7,7 @@
 <meta name="description" content="Copies each night's frames off your ASIAIRs and Air cameras to your own drive, sorted by target and night, checks every copy and tells you what arrived.">
 <meta property="og:title" content="Astro Session Downloader (ASD)">
 <meta property="og:description" content="Last night's ASIAIR frames, copied to your own drive, sorted and checked before breakfast.">
-<meta property="og:image" content="https://astroimagingtools.com/astro-session-downloader/img/og.jpg?v=2">
+<meta property="og:image" content="https://astroimagingtools.com/astro-session-downloader/img/og.jpg?v=3">
 <meta property="og:url" content="https://astroimagingtools.com/astro-session-downloader/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Astro imaging tools">
@@ -21,7 +21,7 @@
  "alternateName": "ASD",
  "description": "Copies each night's frames off your ASIAIRs and Air cameras to your own drive, sorted by target and night, checks every copy and tells you what arrived.",
  "url": "https://astroimagingtools.com/astro-session-downloader/",
- "image": "https://astroimagingtools.com/astro-session-downloader/img/og.jpg?v=2",
+ "image": "https://astroimagingtools.com/astro-session-downloader/img/og.jpg?v=3",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "macOS, Windows, Linux, Raspberry Pi OS, Docker",
  "isAccessibleForFree": true,
@@ -303,6 +303,11 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
 .need h3 span { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #140d26; font-size: 14px; display: grid; place-items: center; }
 .need p { margin: 0; color: var(--text2); }
 
+.fq { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 28px; align-items: start; margin-top: 14px; }
+.fqshot { display: block; border-radius: var(--r); border: 1px solid var(--line); overflow: hidden; background: #000; }
+.fqshot img { display: block; width: 100%; height: auto; }
+.fq p { margin: 0 0 12px; }
+@media (max-width: 720px) { .fq { grid-template-columns: 1fr; } .fqshot { max-width: 420px; } }
 .faq { display: grid; gap: 10px; margin-top: 22px; max-width: 820px; }
 .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 0 18px; }
 .faq summary { cursor: pointer; padding: 15px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
@@ -338,13 +343,18 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
     <h2>Features</h2>
     <div class="minis">
       <div class="mini"><h4>Safe for your data</h4><p>It only ever reads from the ASIAIRs. Nothing on them is deleted, moved or changed, and nothing on your drive is ever overwritten.</p></div>
-      <div class="mini"><h4>Every copy checked</h4><p>Each frame is checked by SHA-256 after copying, and read back from your drive before it's put in place. A Wi-Fi blip gets a retry, not a broken file.</p></div>
-      <div class="mini"><h4>Waits for the last frame</h4><p>It starts once the frames have stopped changing, so a frame the ASIAIR is still saving is never copied half-finished.</p></div>
+      <div class="mini"><h4>Every copy checked</h4><p>It waits until the frames stop changing, so none is copied half-saved. Each one is checked by SHA-256 and read back from your drive before it's put in place. A Wi-Fi blip gets a retry, not a broken file.</p></div>
       <div class="mini"><h4>Tidy folders</h4><p>A folder per target and night, with frames taken after midnight kept with the evening they belong to. Or choose your own layout, down to mosaic panel and filter.</p></div>
       <div class="mini"><h4>Starts when imaging ends</h4><p>Copying starts at dawn once the frames stop, or the moment each plan ends if you also run <a href="https://astroimagingtools.com/astro-rig-monitor/">Astro Rig Monitor</a>.</p></div>
       <div class="mini"><h4>Flats too, if you like</h4><p>Light frames by default. Turn on flats and dark flats and it copies those as well, checked the same way.</p></div>
       <div class="mini"><h4>Nights off are normal</h4><p>Rigs switched off give a calm “nothing to download”, not an error. If the computer is asleep, it catches up when it wakes.</p></div>
+      <div class="mini"><h4>Flags the frames to check</h4><p>It measures every light frame it copies (stars, star size and shape, sky brightness) and flags the ones unlike the rest of the night: cloud, a bright sky, trailed or soft stars. Nothing is deleted or moved.</p></div>
       <div class="mini"><h4>Tells you what arrived</h4><p>One alert each morning, with a count per rig and target: on your computer, and on your phone through the free ntfy app, or Discord. It also reminds you when an ASIAIR is running out of space.</p></div>
+    </div>
+    <h3 style="margin-top:34px">Which frames to check</h3>
+    <div class="fq">
+      <a class="fqshot" href="img/frame-quality.jpg"><img src="img/frame-quality.jpg" width="784" height="1000" alt="The Frame quality page for one night's SII frames: five frames flagged for few stars, with previews, and the star count and HFR charts showing where cloud came in after 03:00" loading="lazy"></a>
+      <div><p class="muted">After each download, the <b>Frame quality</b> page shows every night and filter: a chart of the stars and their size through the night, and a preview of each frame that stands out, with why. Here cloud came in after 3 a.m. and five SII frames lost most of their stars.</p><p class="muted">The same page is saved as one file in your download folder. Frames you already have can be checked with <b>Grade a folder</b>. Nothing is ever deleted or moved: you decide what to stack.</p><p class="small">In version 1.1.0 and later: download 1.1.1 or newer. Real frames of NGC 281.</p></div>
     </div>
     <h3 style="margin-top:34px">Folders the way you like them</h3>
     <div class="grid2">
@@ -487,6 +497,8 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
       <details><summary>What if my computer is asleep in the morning?</summary><p>It catches up when it wakes. On a NAS, nothing else has to be on.</p></details>
       <details><summary>What if a file of the same name is already there?</summary><p>If it's the same size, it's skipped as already copied. If not, both are left untouched and the alert says “Needs a look”. Nothing on your drive is ever overwritten.</p></details>
       <details><summary>Does it work with other devices?</summary><p>ASIAIRs are the main use. Seestar, StellarMate, Astroberry and any shared folder work too, marked “test version”. N.I.N.A. isn't included: it already saves wherever you choose.</p></details>
+      <details><summary>How does it pick out bad frames?</summary><p>It measures each light frame (star count, star size and shape, sky brightness) and compares it with the rest of the same night, filter and exposure. Frames unlike the others are flagged on the <b>Frame quality</b> page, with charts and a preview of each, and the same page is saved in your download folder. It only flags them: nothing is deleted or moved. It's on by default and can be turned off. Each frame is compared with the others of its night, filter and exposure, so a night that's hazy from start to finish isn't flagged, and groups of fewer than 5 frames are measured but not flagged. It came in 1.1.0; the Microsoft Store copy doesn't have it yet.</p></details>
+      <details><summary>Can it check frames I already have?</summary><p>Yes. <b>Grade a folder</b> on the Frame quality page does the same for any folder of frames, or run <code>asd grade &lt;folder&gt;</code>.</p></details>
       <details><summary>Something not working?</summary><p><a href="https://github.com/dgsgc/astro-session-downloader/issues">Open an issue on GitHub</a> with what you expected and what happened. The Status tab's <b>Show log</b> has the details.</p></details>
     </div>
   </div>

@@ -300,7 +300,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
 <main>
 <div class="wrap doc">
 <h1>Privacy</h1>
-<p class="updated">Astro Session Downloader for Mac, Windows, Linux and Docker. Last updated 10 December 2026.</p>
+<p class="updated">Astro Session Downloader for Mac, Windows, Linux and Docker. Last updated 23 December 2026.</p>
 <div class="box"><p><b>In short:</b> it collects no data. There's no account, no ads, no analytics and no tracking. It runs on your own computer, and your settings, logs and frames stay there.</p></div>
 
 <h2>What it does with your frames</h2>
@@ -308,6 +308,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
 
 <h2>What stays on your computer</h2>
 <p>Your settings, its logs and history, and the frames it copies are kept on your computer only. Nothing is sent to the project.</p>
+<p>Frame quality (star count, star size and shape, sky brightness) is worked out on your computer too. The Frame quality page it saves after each download goes in your own download folder.</p>
 
 <h2>Your location, only if you ask</h2>
 <p>To work out dawn, the settings page has a <b>Use this computer's location</b> button. Only when you press it does the app ask your computer for its approximate location, through the browser, Windows' location service or, in the Mac app, macOS's Location Services. It fills in the latitude and longitude, which are saved only in the settings file on your computer and never sent anywhere. You can type the numbers in yourself instead.</p>
@@ -317,7 +318,7 @@ h3.sub { font-size: 21px; margin: 40px 0 6px; }
   <li><b>Your imaging devices,</b> on your home network.</li>
   <li><b>Astro Rig Monitor,</b> if you run it on the same network. It asks the monitor which port to listen on, to hear when each plan ends. This stays on your home network.</li>
   <li><b>GitHub, once a day,</b> to see whether a newer version is out. Only the app's version number goes with the request, nothing about you or your settings, though like any website GitHub sees the address the request comes from. You can turn this off with <code style="white-space:nowrap;word-break:normal">check_updates = false</code>. The Microsoft Store version doesn't check, because the Store keeps it up to date.</li>
-  <li><b>ntfy or Discord, only if you set them up:</b> the morning summary of what arrived goes to your own ntfy topic or Discord webhook.</li>
+  <li><b>ntfy or Discord, only if you set them up:</b> the morning summary of what arrived goes to your own ntfy topic or Discord webhook. If you also turn on attaching the Frame quality page (off by default), that page goes with it, including small previews of your frames, so it passes through ntfy’s or Discord’s servers.</li>
 </ul>
 
 <h2>Its settings page</h2>
