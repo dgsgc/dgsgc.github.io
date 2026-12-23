@@ -7,7 +7,7 @@
 <meta name="description" content="How to set up and use the Solar Finder &amp; Tracker (SFT): setting it up from your phone, the first time on the mount, every session, the status light and what to do if something's wrong.">
 <meta property="og:title" content="User guide: Solar Finder &amp; Tracker (SFT)">
 <meta property="og:description" content="Setting up and using the Solar Finder &amp; Tracker, bought ready to use or built yourself.">
-<meta property="og:image" content="https://astroimagingtools.com/solar-finder-tracker/img/og.jpg?v=3">
+<meta property="og:image" content="https://astroimagingtools.com/solar-finder-tracker/img/og.jpg?v=5">
 <meta property="og:url" content="https://astroimagingtools.com/solar-finder-tracker/guide/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Astro imaging tools">
@@ -418,9 +418,10 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
       <li>Fit the solar filters, then power the finder from USB-C. The light flashes red slowly: setup needed.</li>
       <li>On your phone, join the Wi-Fi network <b>SolarFinder</b> (password <b>solarfinder</b>), then open <b>http://sft.local</b> in your phone's browser.</li>
       <li>A <b>Solar safety</b> notice appears each time the finder is switched on. Read it, then press <b>I understand: my filters are on</b>.</li>
-      <li>Setup has three steps (connect to your Wi-Fi, find the Sun, check with your main camera). Each shows <b>Done</b>, <b>Now</b> or <b>Next</b> with a sentence saying where it stands, and the top bar says which step you're on.</li>
-      <li>Step 1, <b>Connect to your Wi-Fi</b>: at home, your home Wi-Fi; in the field, the ASIAIR's or rig's hotspot. Tap yours in the list of networks the finder can see, enter its password, then press <b>Save and join</b>.</li>
-      <li>Once it's on that Wi-Fi, the finder looks for the mount by itself: an ASIAIR, an INDI rig (StellarMate, Astroberry, Ekos) or a PC running ASCOM Remote. It only lists something that really answers as one of those. The type and address can still be set by hand under the fold.</li>
+      <li>Setup then takes a screen per step. First, how you look at the Sun: <b>With a camera</b> or <b>With an eyepiece</b>.</li>
+      <li><b>Which Wi-Fi is your mount on?</b> At home, your home Wi-Fi; in the field, the ASIAIR's or rig's hotspot. Tap yours in the list of networks the finder can see, enter its password, then press <b>Join</b>. Not in the list? <b>Set it by hand</b>.</li>
+      <li>Once it's on that Wi-Fi, the finder looks for the mount by itself: an ASIAIR, an INDI rig (StellarMate, Astroberry, Ekos) or a PC running ASCOM Remote. It only lists something that really answers as one of those. The type and address can still be set by hand in <b>Settings → Mount and WiFi</b>.</li>
+      <li>Fit both solar filters and tick the two boxes (it asks once a day), then press <b>Find the Sun</b>.</li>
       <li>When the mount link works, the page shows the finder's address on that Wi-Fi, then turns the SolarFinder network off after a 30-second countdown (or press <b>Keep it on</b>). Your phone goes back to its usual Wi-Fi, with the internet and the ASIAIR app, and you carry on at <b>http://sft.local</b>. With no phone on SolarFinder, it turns off by itself once the mount link works, also while the finder holds the Sun.</li>
     </ol>
     <p class="tip"><b>Tip:</b> SolarFinder's own Wi-Fi comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 seconds, so you can always reach it.</p>
@@ -432,13 +433,13 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
       <li>Put the solar filters on the main scope and the finder: the slews and the search sweep the scope round the Sun. Mount the finder on the scope.</li>
       <li>Level the mount and point it roughly north (a phone compass is fine), and start from the home position: counterweight down, scope at the pole.</li>
       <li>Press <b>Find the Sun</b> (it appears once the mount is connected). It slews there, searches if needed (up to about 4 minutes), learns how the mount moves with two short test slews (the first time), then centres and holds.</li>
-      <li>The first time only: <b>Check with your main camera</b>, choosing <b>Imaging</b> or <b>Visual</b> (eyepiece). From then on Find centres the Sun on that spot, so the finder doesn't need to be lined up exactly. How the check works depends on your mount (below).</li>
-      <li>Once the check is done, the light turns <b>green</b>. The finder remembers all of this for every session.</li>
+      <li>While it holds the Sun, check it against your main camera or eyepiece: <b>Settings → Main camera → Check it now</b>. From then on Find centres the Sun on that spot, so the finder doesn't need to be lined up exactly. How the check works depends on your mount (below).</li>
+      <li>The light is <b>green</b> while it holds the Sun. The finder remembers all of this for every session.</li>
     </ol>
     <div class="routes two">
-      <div class="route"><b>Check with an ASIAIR</b><p>The finder checks by itself: take a <b>Preview</b> in the ASIAIR app and press <b>Save</b>. The finder reads the saved Preview from the ASIAIR and decides: if the Sun isn't in it, it searches round the spot and asks for another Preview at each step; if it is, it saves the spot and centres the Sun. If it can't read the ASIAIR's files, it asks Yes or No instead.</p></div>
+      <div class="route"><b>Check with an ASIAIR</b><p>The finder can check by itself after every Find, and again now and then while it holds the Sun: turn on <b>Settings → Main camera → Centre it after every Find</b>. Otherwise it asks you to take a <b>Preview</b> in the ASIAIR app and press <b>Save</b>. The finder reads the saved Preview from the ASIAIR and decides: if the Sun isn't in it, it searches round the spot and asks for another Preview at each step; if it is, it saves the spot and centres the Sun. If it can't read the ASIAIR's files, it asks Yes or No instead.</p></div>
       <div class="route"><b>Check with every other mount</b><p>PC, INDI or visual: the finder asks <b>Is the Sun in your main camera's picture?</b> (or <b>in the eyepiece?</b>). Answer <b>Yes</b> or <b>No</b>.</p>
-        <ul><li><b>No:</b> the finder searches round the spot, asking again at each step.</li><li><b>Yes, with a camera:</b> that's it. If you want the Sun somewhere else in the picture, move it later with <b>Frame your shot</b>.</li><li><b>Yes, at the eyepiece:</b> centre it with the page's arrows and press <b>Done</b>.</li></ul></div>
+        <ul><li><b>No:</b> the finder searches round the spot, asking again at each step.</li><li><b>Yes, with a camera:</b> that's it. If you want the Sun somewhere else in the picture, move it later with <b>Move the Sun in the picture</b>.</li><li><b>Yes, at the eyepiece:</b> centre it with <b>Settings → Advanced → Nudge the mount</b> and press <b>Done</b>.</li></ul></div>
     </div>
     <figure class="gshot"><a href="../img/feat-calibrating.jpg"><img src="../img/feat-calibrating.jpg" width="1600" height="1000" alt="The finder's page learning how the mount moves, with the Sun just in view" loading="lazy"></a><figcaption>The first Find: learning how the mount moves.</figcaption></figure>
     <p class="tip"><b>Good to know:</b> After a meridian flip it notices and calibrates again by itself. It won't move the mount while the ASIAIR is guiding, at night, or if the site has never been set: it says why on the page.</p>
@@ -446,7 +447,7 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
 
 <section class="gsec" id="auto">
   <h2><span class="n">3</span>Start by itself</h2>
-    <p>Once setup is done, you can turn on <b>Start by itself</b>, the switch under Find the Sun (it shows a short safety note to confirm first).</p>
+    <p>Once setup is done, you can turn on <b>Start by itself</b>, the switch above Find the Sun or in Settings (it shows a short safety note to confirm first).</p>
     <p>With it on, the finder starts Find by itself once the mount is connected (with an ASIAIR, when the ASIAIR app connects it) and the Sun is at least 5° up, so you don't need the phone for the session. While it waits, the light is purple and the page says what it's waiting for, such as the ASIAIR app connecting the mount.</p>
     <figure class="gshot"><a href="../img/feat-start-by-itself.jpg"><img src="../img/feat-start-by-itself.jpg" width="1600" height="1000" alt="Start by itself on: waiting for the ASIAIR to connect the mount" loading="lazy"></a><figcaption>Start by itself on, waiting for the ASIAIR app to connect the mount.</figcaption></figure>
     <p>It starts once per connection, and <b>Stop</b> skips it for the rest of that session.</p>
@@ -460,7 +461,9 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
       <li>With <b>Start by itself</b> on, open the ASIAIR app as usual (or connect the mount on your PC or INDI rig): the finder starts once the mount is connected. Otherwise, open <b>http://sft.local</b> and press <b>Find the Sun</b>.</li>
       <li>Image when the light is <b>green</b>.</li>
       <li>When you've finished, press <b>Stop</b>: the mount's tracking goes back from Solar to what it was before (Sidereal if the finder can't tell).</li>
-      <li><b>The voice</b> (if your finder has one) is off at first: on the finder's page, open <b>Settings → Voice</b> and turn it on, set <b>Voice volume</b>, and press <b>Say something</b> to try it. It then says what it's doing and what to do next, for example “Check that your solar filters are on. Finding the Sun.”, “Sun found.”, “Sun centred. Locked on.” and “Lost the Sun.” During the main-camera check it tells you when to take a Preview, so you can stay at the scope.</li>
+      <li><b>The voice</b> (if your finder has one) is off at first: on the finder's page, open <b>Settings → Sound and screen</b>, turn on <b>Voice</b>, set <b>Volume</b>, then <b>Try the voice → Play</b>. It then says what it's doing and what to do next, for example “Check that your solar filters are on. Finding the Sun.”, “Sun found.”, “Sun centred. Locked on.” and “Lost the Sun.” During the main-camera check it tells you when to take a Preview, so you can stay at the scope.</li>
+      <li>Something in front of the Sun, like a branch or the edge of a cloud? It steers by the part of the edge it can see, or waits without moving the mount until it clears. The page keeps answering, and <b>Stop</b> works, even while it's connecting to the mount.</li>
+      <li>The page has a red <b>Night view</b> in Settings, for setting up before dawn.</li>
       <li>If the finder stops by itself (an error, or it loses the Sun), it leaves the mount on Solar so as not to lose the Sun. Set the tracking back to Sidereal yourself (in the ASIAIR app, or your mount's software) before a night's imaging.</li>
     </ol>
 </section>
@@ -471,18 +474,19 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
     <dl>
       <dt><i class="dot" style="--d:#f2f2f2"></i>White</dt><dd>ready</dd>
       <dt><i class="dot" style="--d:#a46cf0"></i>Purple</dt><dd>waiting to start by itself (for the mount or the Sun)</dd>
+      <dt><i class="dot" style="--d:#a46cf0"></i>Purple, slow flash</dt><dd>waiting for its Wi-Fi (not in range yet)</dd>
       <dt><i class="dot" style="--d:#4a8cf0"></i>Blue</dt><dd>working: the mount moves, keep clear</dd>
       <dt><i class="dot" style="--d:var(--ok)"></i>Green</dt><dd>holding the Sun</dd>
       <dt><i class="dot" style="--d:var(--alert)"></i>Red, slow flash</dt><dd>setup needed: see the phone</dd>
-      <dt><i class="dot" style="--d:var(--alert)"></i>Red, fast flash</dt><dd>something's wrong: see the phone</dd>
+      <dt><i class="dot" style="--d:var(--alert)"></i>Red, fast flash</dt><dd>something's wrong, such as a Wi-Fi password it was refused: see the phone</dd>
     </dl>
 </section>
 
 <section class="gsec" id="problems">
   <h2><span class="n">6</span>If something's wrong</h2>
     <dl>
-      <dt>Red, flashing</dt><dd>Open <b>http://sft.local</b>: the bar at the top says why, and what to do.</dd>
-      <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. On the page, open <b>Target and calibration → Check main camera</b>.</dd>
+      <dt>Red, flashing</dt><dd>Open <b>http://sft.local</b>: the page says why, and what to do.</dd>
+      <dt>The Sun drifts off centre in your camera</dt><dd>The finder or its bracket has moved. While it holds the Sun, open <b>Settings → Main camera → Check it now</b>.</dd>
       <dt>Didn't start by itself</dt><dd>The mount may have lost power. Check it's at home, then press <b>Find the Sun</b>.</dd>
       <dt>Can't reach the page</dt><dd>Join the <b>SolarFinder</b> Wi-Fi: it comes back for 2 minutes at every power-up, and whenever the finder loses its Wi-Fi for 30 seconds. If <b>http://sft.local</b> doesn't load, use <b>http://192.168.4.1</b>. Phone won't join, or the page hangs? Turn mobile data off for a moment; on an iPhone, open <b>Settings → Wi-Fi → ⓘ</b> next to SolarFinder → <b>Forget This Network</b>, then join it again (password <code style="white-space:nowrap">solarfinder</code>).</dd>
       <dt>It can't join your Wi-Fi</dt><dd>After 3 failed tries it tries again every 5 minutes, so it joins by itself once the Wi-Fi is back.</dd>
@@ -493,13 +497,13 @@ nav.stoc.open{background:#0f1216}nav.stoc.open .stoclist{display:flex}
 
 <section class="gsec" id="feedback">
   <h2><span class="n">7</span>Send feedback</h2>
-    <p>Trying it out? Tell me how it went, good or bad. Say which mount and route you used, and the firmware version (on the finder's page, <b>Tools → Firmware</b>, "Installed"), so I know which build you had.</p>
+    <p>Trying it out? Tell me how it went, good or bad. Say which mount and route you used, and the firmware version (on the finder's page, <b>Settings → Advanced → About → Version</b>), so I know which build you had.</p>
     <form class="iform fb" id="fform" action="https://astro-interest-form.dgsgc.workers.dev/" method="post" novalidate>
       <input type="hidden" name="tool" value="sft"><input type="hidden" name="kind" value="feedback">
       <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
       <label><em class="lt">Email <span>(optional, if you'd like a reply)</span></em><input name="email" type="email" autocomplete="email" maxlength="320"></label>
       <label><em class="lt">Mount and route <span>(e.g. ZWO AM5 through an ASIAIR)</span></em><input name="setup" maxlength="200"></label>
-      <label><em class="lt">Firmware version <span>(Tools → Firmware, e.g. 0.9.4)</span></em><input name="firmware" maxlength="40"></label>
+      <label><em class="lt">Firmware version <span>(Settings → Advanced → About, e.g. 0.9.5)</span></em><input name="firmware" maxlength="40"></label>
       <label>What happened<textarea name="message" required maxlength="5000"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
       <button class="ibtn" type="submit">Send feedback</button>
