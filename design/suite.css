@@ -1,40 +1,62 @@
 /* Astro imaging tools: shared design (master copy).
    Each tool copies this block into its own stylesheet, because every tool has to work offline
-   (the monitor on a home network, the Mac apps with their own copy of the page). Change it
-   here first, then copy it on. Version: 1 (27 Nov 2026). */
+   (the monitor on a home network, the Mac apps with their own copy of the page, the boxes' own
+   phone pages). Change it here first, then copy it on.
+   Version: 2 (23 Dec 2026): the phone-page look that Solar Finder & Tracker, Star Tracker Controller
+   and Automatic Dew Controller share. Version 1 (27 Nov 2026) had 12/8 px corners, 15 px text and
+   small-capital labels. See README.md for the layout rules. */
 :root {
   color-scheme: dark;
 
   /* surfaces */
   --bg: #0f1216;        /* page */
-  --panel: #171b21;     /* cards, rows */
-  --panel-2: #1d2229;   /* tiles inside a card */
+  --panel: #171b21;     /* cards, rows, normal buttons */
+  --panel-2: #1d2229;   /* raised: tiles, the chosen side of a switch, progress tracks */
   --field: #12161b;     /* inputs */
-  --line: #2a3038;      /* borders, rules */
+  --line: #2a3038;      /* hairlines between rows, outlines */
   --text: #e6e9ee;
-  --text-2: #a9b2bf;    /* secondary text */
-  --muted: #8a94a3;     /* hints, captions */
+  --text-2: #a9b2bf;    /* secondary text, captions */
+  --muted: #8a94a3;     /* hints, small print */
 
-  /* each tool's own colour: icon, title, main buttons, focus */
+  /* each tool's own colour: icon, name, main button, progress, focus */
   --monitor: #4fb06d;  --on-monitor: #08130c;
   --planner: #3bb3a1;  --on-planner: #04201b;
-  --tracker: #5b8ff0;  --on-tracker: #0b0e12;   /* Star Tracker Controller (its own page's blue; #2f6fdf in light mode) */
+  --tracker: #5b8ff0;  --on-tracker: #0b0e12;   /* Star Tracker Controller */
+  --dew: #62c3e6;      --on-dew: #04161d;       /* Automatic Dew Controller */
+  --downloader: #a98bf0; --on-downloader: #140d26; /* Astro Session Downloader */
+  --solar: #f2802e;    --on-solar: #1a0c02;     /* Solar Finder & Tracker */
   --accent: var(--monitor); --on-accent: var(--on-monitor);   /* set per tool */
+  --sel: rgba(79,176,109,.14);   /* the accent at 14 %: pressed pads, picked rows */
 
-  /* guiding levels (monitor, report, ESP32) */
-  --ok: #4fb06d;    --ok-lt: #6fcf87;
-  --warn: #f0a530;  --warn-lt: #fac775;
-  --alert: #e5534b; --alert-lt: #f7c1c1; --alert-bg: #4a1716;
+  /* states: the headline's colour */
+  --ok: #4fb06d;
+  --warn: #f0a530;
+  --alert: #ef6a62;     /* Stop, problems (v1: #e5534b, still the monitor's guiding level) */
+
+  /* guiding levels (monitor, report, ESP32 display) */
+  --ok-lt: #6fcf87; --warn-lt: #fac775;
+  --level-alert: #e5534b; --alert-lt: #f7c1c1; --alert-bg: #4a1716;
   --idle: #3a3f47;
   --ra: #4b95e3;    --dec: #e0693d;
 
   /* type, shape */
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --size: 15px;          /* app screens; web pages use 17px */
-  --r-card: 12px;        /* cards, panels, screenshots */
-  --r-ctl: 8px;          /* buttons, fields, small tiles */
+  --size: 16px;          /* app and phone screens; project web pages use 17px */
+  --r-card: 14px;        /* cards, row groups, pictures */
+  --r-btn: 12px;         /* buttons, big fields */
+  --r-ctl: 8px;          /* small fields inside rows */
 }
+
+/* Night view, for tools used at the telescope: everything red on black, pictures included */
+:root[data-theme="night"] {
+  --bg: #000; --panel: #140504; --panel-2: #220806; --field: #0c0302; --line: #43110c;
+  --text: #ee5545; --text-2: #c9402f; --muted: #a8362b;
+  --accent: #d93a2b; --on-accent: #000; --sel: rgba(217,58,43,.2);
+  --ok: #ee5545; --warn: #ee5545; --alert: #ee5545;
+}
+:root[data-theme="night"] .view::after { content: ""; position: absolute; inset: 0; background: #d0281a; mix-blend-mode: multiply; pointer-events: none; }
+:root[data-theme="night"] .sw::after { background: #000; }
 
 /* light version, for the planner when the computer is in light mode */
 :root[data-theme="light"] {
@@ -44,20 +66,72 @@
   --planner: #1f8a7a; --on-planner: #ffffff;
 }
 
-/* buttons: one main, one normal, one quiet */
-.btn { font: inherit; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 8px 14px; border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--panel-2);
-  color: var(--text); cursor: pointer; text-decoration: none; }
-.btn:hover { border-color: var(--text-2); }
-.btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn.main:hover { filter: brightness(1.08); }
-.btn.quiet { background: none; border-color: transparent; color: var(--text-2); font-weight: 500; }
-.btn:disabled { opacity: .5; cursor: default; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--size)/1.45 var(--font); -webkit-tap-highlight-color: transparent; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* card and section labels: small capitals */
+/* header: the tool's icon and name in its colour, one Settings (or Back) button */
+header { display: flex; align-items: center; height: 48px; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 700; color: var(--accent); }
+.brand svg { width: 23px; height: 23px; flex: none; }
+header h1 { font-size: 18px; font-weight: 650; margin: 0; }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; color: var(--text-2); border-radius: 10px; flex: none; }
+.icon svg { width: 24px; height: 24px; }
+
+/* the state: one headline and one sentence; a problem replaces the headline */
+.status { padding: 18px 2px 4px; }
+.status h2 { font-size: 30px; line-height: 1.12; font-weight: 750; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.status p { margin: 7px 0 0; color: var(--text-2); max-width: 42ch; text-wrap: pretty; }
+.ok h2 { color: var(--ok); } .warn h2 { color: var(--warn); } .bad h2 { color: var(--alert); }
+.track { height: 4px; border-radius: 2px; background: var(--panel-2); margin-top: 14px; overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
+
+/* buttons: one main (filled, 58 px), Stop (red outline, 58 px), normal (50 px), quiet */
+.actions { margin-top: auto; padding-top: 16px; display: grid; gap: 10px; }
+.btn { min-height: 50px; border-radius: var(--r-btn); font-size: 17px; font-weight: 650; padding: 0 18px; width: 100%;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.main { min-height: 58px; font-size: 18px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.stop { min-height: 58px; font-size: 18px; background: none; border: 2px solid var(--alert); color: var(--alert); }
+.btn.quiet { background: none; border-color: transparent; color: var(--text-2); }
+.btn:disabled { opacity: .42; cursor: default; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); font-size: 15px; font-weight: 600; flex: none; }
+
+/* rows: a card with no border, hairlines between rows, a caption in sentence case above it */
+.cap { font-size: 14px; font-weight: 650; color: var(--text-2); margin: 22px 4px 8px; }
+.rows { background: var(--panel); border-radius: var(--r-card); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 9px 14px; text-align: left; }
+.row + .row { box-shadow: inset 0 1px 0 var(--line); }
+.row > div { flex: 1; min-width: 0; }
+.row b { font-weight: 600; display: block; }
+.row small { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+.row .val { color: var(--text-2); font-size: 15px; flex: none; }
+.row .chev { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.row.danger b { color: var(--alert); }
+.row select, .row input { background: var(--field); border: 1px solid var(--line); border-radius: var(--r-ctl); min-height: 40px; padding: 0 10px; max-width: 150px; }
+
+/* switch, and the segmented control for a two-way choice (no tabs, no bottom bar) */
+.sw { appearance: none; width: 50px; height: 30px; border-radius: 15px; background: var(--line); position: relative; flex: none; margin: 0; cursor: pointer; }
+.sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.sw:checked { background: var(--ok); } .sw:checked::after { transform: translateX(20px); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--panel); border-radius: 10px; padding: 3px; }
+.seg button { min-height: 42px; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* first-time setup: one question a screen, with a step bar */
+.steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 6px 0 26px; }
+.steps i { height: 4px; border-radius: 2px; background: var(--panel-2); } .steps i.on { background: var(--accent); }
+.lead-in h2 { font-size: 28px; line-height: 1.15; font-weight: 750; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.lead-in p { margin: 9px 0 22px; color: var(--text-2); max-width: 42ch; text-wrap: pretty; }
+.field { display: block; font-weight: 600; }
+.field input { display: block; width: 100%; margin-top: 8px; min-height: 52px; border-radius: var(--r-btn); border: 1px solid var(--line); background: var(--field); padding: 0 14px; font-size: 17px; }
+.note { font-size: 14px; color: var(--muted); }
+
+/* project web pages still use these (version 1) */
 .label { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
-
-/* title with the tool's icon */
 .title { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
 .title svg { width: 22px; height: 22px; flex: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

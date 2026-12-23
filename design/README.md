@@ -1,20 +1,58 @@
 # Shared design
 
 One look for every tool: [suite.css](suite.css) is the master copy of the colours, font, corners,
-buttons, labels and title style. Each tool copies it into its own stylesheet (they all have to
-work without the internet), so change it here first and then copy it on.
+buttons, rows and Night view. Each tool copies it into its own stylesheet (they all have to work
+without the internet), so change it here first and then copy it on.
+
+**Version 2 (23 December 2026)** is the phone-page look that Solar Finder & Tracker, Star Tracker
+Controller and Automatic Dew Controller share (owner: "use the new look for all the tools"). The tools
+already have it; these notes caught up. The project web pages at astroimagingtools.com keep their own
+layout and were not restyled.
+
+## Layout rules
+
+- **One job per screen.** The state picks what Home shows: setting up, ready, running, a problem.
+- **One headline and one sentence** say what is happening (30 px headline, coloured by the state).
+  A problem replaces the headline and says what happens next.
+- **One main button** per screen. **Stop is always in reach** while something runs.
+- **Occasional things live behind Settings** (one icon at the top right). No tabs or bottom navigation;
+  a two-way choice is a segmented control.
+- **First-time setup** asks one question a screen, with a step bar.
+- **Night view** (red on black, pictures included) on every tool used at the telescope.
+
+## Colours, type and shape
 
 - **Dark** everywhere; the planner also has the light version when the computer is in light mode.
-  The monitor's screens stay dark, with their red Night mode.
 - **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (the blue its own phone page already uses), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), and Solar Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). It's used for
-  the tool's icon, its title, its main buttons and focus rings. Everything else is neutral.
-- **Guiding levels** (OK, warn, alert, RA, Dec) are the same on the web page, the morning report
-  and the ESP32 display.
-- **Font:** the computer's own. 15 px on app screens, 17 px on web pages.
-- **Corners:** 12 px for cards, 8 px for buttons and fields, round for chips.
-- **Buttons:** `.btn.main` (filled, the tool's colour), `.btn` (dark with an outline), `.btn.quiet`.
-- **Labels:** small capitals (`.label`) for card and section headings.
+  the tool's icon and name, its main button, progress bars and focus rings. Everything else is neutral.
+- **States:** OK `#4fb06d`, warning `#f0a530`, problem and Stop `#ef6a62`.
+- **Guiding levels** (OK, warn, alert, RA, Dec) are the same on the monitor's web page, the morning
+  report and the ESP32 display (alert stays `#e5534b` there).
+- **Font:** the computer's own. 16 px on app and phone screens, 17 px on web pages. Headline 30 px,
+  setup questions 28 px, captions 14 px.
+- **Corners:** 14 px for cards and pictures, 12 px for buttons and big fields, 8 px for small fields in rows.
+- **Cards:** no border; hairlines between rows; rows at least 54 px high.
+- **Buttons:** `.btn.main` (filled in the tool's colour, 58 px), `.btn.stop` (red outline, 58 px),
+  `.btn` (dark, 50 px), `.btn.quiet`; `.mini` (40 px) inside rows.
+- **Captions** (`.cap`) above each group of rows, in sentence case. The small capitals of version 1
+  (`.label`) are now only for the project web pages.
 - **Title icons:** simple line icons in the tool's colour, next to its name.
+
+Where the three tools differ, version 2 takes the value two of them share:
+
+| | Star Tracker Controller | Solar Finder & Tracker | Automatic Dew Controller | Version 2 |
+|---|---|---|---|---|
+| Problem and Stop red | `#e5534b` | `#ef6a62` | `#ef6a62` | `#ef6a62` |
+| Segmented control, chosen side | raised, outlined | raised, outlined | filled in the tool's colour | raised, outlined |
+| Segmented control height | 38 px | 42 px | 48 px | 42 px |
+| Night view hint text | `#a8362b` | `#a8362b` | `#b63b2e` | `#a8362b` |
+| Small fields and `.mini` | 40 px | 40 px | 42 px | 40 px |
+| Stop button | 58 px | 58 px | 50 px | 58 px |
+| Night view switch | `data-theme="night"` | `data-theme="night"` | `data-view="night"` | `data-theme="night"` |
+| Picture red at night | yes | yes | no picture | yes |
+
+The dew controller also names its variables differently (`--raised`, `--text2`, `--on`) and uses
+shorter class names (`.b`, `.r`); the values are the same.
 
 ## Icons
 
