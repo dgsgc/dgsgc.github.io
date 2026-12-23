@@ -21,10 +21,10 @@
   /* each tool's own colour: icon, name, main button, progress, focus */
   --monitor: #4fb06d;  --on-monitor: #08130c;
   --planner: #3bb3a1;  --on-planner: #04201b;
-  --tracker: #5b8ff0;  --on-tracker: #0b0e12;   /* Star Tracker Controller */
+  --tracker: #5b8ff0;  --on-tracker: #0b0e12;   /* Star Tracker Controller (#2f6fdf on light backgrounds) */
   --dew: #62c3e6;      --on-dew: #04161d;       /* Automatic Dew Controller */
   --downloader: #a98bf0; --on-downloader: #140d26; /* Astro Session Downloader */
-  --solar: #f2802e;    --on-solar: #1a0c02;     /* Solar Finder & Tracker */
+  --solar: #f2802e;    --on-solar: #1a0c02;     /* Solar Finder & Tracker (#c4560e on light backgrounds, white text on it) */
   --accent: var(--monitor); --on-accent: var(--on-monitor);   /* set per tool */
   --sel: rgba(79,176,109,.14);   /* the accent at 14 %: pressed pads, picked rows */
 
@@ -44,8 +44,9 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --size: 16px;          /* app and phone screens; project web pages use 17px */
   --r-card: 14px;        /* cards, row groups, pictures */
+  --r-tile: 12px;        /* small figure tiles inside a screen */
   --r-btn: 12px;         /* buttons, big fields */
-  --r-ctl: 8px;          /* small fields inside rows */
+  --r-ctl: 8px;          /* small fields inside rows; compact buttons on wide desktop tools */
 }
 
 /* Night view, for tools used at the telescope: everything red on black, pictures included */
@@ -119,6 +120,19 @@ header h1 { font-size: 18px; font-weight: 650; margin: 0; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--panel); border-radius: 10px; padding: 3px; }
 .seg button { min-height: 42px; border-radius: 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* a bar fixed to the bottom while something runs: what it is, and Stop */
+.bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg); box-shadow: 0 -1px 0 var(--line); }
+.bar div { flex: 1; min-width: 0; font-weight: 600; } .bar small { display: block; color: var(--muted); font-weight: 400; font-size: 14px; }
+.bar .btn { width: auto; min-height: 48px; font-size: 16px; }
+
+/* figure tiles */
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.figs div { background: var(--panel); border-radius: var(--r-tile); padding: 10px 12px; min-width: 0; }
+.figs small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; } .figs b { font-size: 24px; font-weight: 750; display: block; }
+
+/* wide desktop tools (the planner, the monitor's web page): compact buttons */
+.compact .btn { min-height: 0; width: auto; padding: 8px 14px; border-radius: var(--r-ctl); font-size: inherit; font-weight: 600; }
 
 /* first-time setup: one question a screen, with a step bar */
 .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 6px 0 26px; }

@@ -18,22 +18,28 @@ layout and were not restyled.
 - **Occasional things live behind Settings** (one icon at the top right). No tabs or bottom navigation;
   a two-way choice is a segmented control.
 - **First-time setup** asks one question a screen, with a step bar.
-- **Night view** (red on black, pictures included) on every tool used at the telescope.
+- **Night view** (red on black, pictures included) on every tool used at the telescope: today the
+  monitor, the planner, Star Tracker Controller, Solar Finder & Tracker and Automatic Dew Controller.
+- **Wide map or dashboard tools** (the planner, the monitor's web page) take the colours, cards,
+  captions and Night view but not the one-job layout, and keep compact 8 px buttons (`.compact`).
+  The planner also keeps its own light version, teal outline buttons, dashed add rows and the
+  night-sky Suggest a target button.
 
 ## Colours, type and shape
 
 - **Dark** everywhere; the planner also has the light version when the computer is in light mode.
-- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (the blue its own phone page already uses), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), and Solar Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). It's used for
+- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (`#2f6fdf` on light backgrounds), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), and Solar Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). All of them are variables in suite.css. It's used for
   the tool's icon and name, its main button, progress bars and focus rings. Everything else is neutral.
 - **States:** OK `#4fb06d`, warning `#f0a530`, problem and Stop `#ef6a62`.
 - **Guiding levels** (OK, warn, alert, RA, Dec) are the same on the monitor's web page, the morning
   report and the ESP32 display (alert stays `#e5534b` there).
 - **Font:** the computer's own. 16 px on app and phone screens, 17 px on web pages. Headline 30 px,
   setup questions 28 px, captions 14 px.
-- **Corners:** 14 px for cards and pictures, 12 px for buttons and big fields, 8 px for small fields in rows.
+- **Corners:** 14 px for cards and pictures, 12 px for buttons, big fields and small figure tiles, 9 px for `.mini`, 8 px for small fields in rows.
 - **Cards:** no border; hairlines between rows; rows at least 54 px high.
 - **Buttons:** `.btn.main` (filled in the tool's colour, 58 px), `.btn.stop` (red outline, 58 px),
-  `.btn` (dark, 50 px), `.btn.quiet`; `.mini` (40 px) inside rows.
+  `.btn` (dark, 50 px), `.btn.quiet`; `.mini` (40 px) inside rows. While something runs, a sticky
+  `.bar` at the bottom says what and holds Stop.
 - **Captions** (`.cap`) above each group of rows, in sentence case. The small capitals of version 1
   (`.label`) are now only for the project web pages.
 - **Title icons:** simple line icons in the tool's colour, next to its name.
