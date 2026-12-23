@@ -478,15 +478,13 @@ footer .fbottom p:last-child { margin-bottom: 0; }
             <span slot="unsupported" class="ires small">This browser can't reach USB devices: use Chrome or Edge on a computer.</span>
             <span slot="not-allowed" class="ires small">Installing needs the page opened from its https web address.</span></esp-web-install-button><span class="ires small" id="instres" aria-live="polite"></span></li>
         <li><b>It restarts.</b> The board restarts by itself and this page says when it's running. If it doesn't within a few seconds, press RESET once.<span class="ires small" id="rstres" aria-live="polite"></span></li>
-        <li><b>Unplug it.</b> Once it's installed, unplug the board, wait 30 seconds and plug it in again (into the computer, a USB charger or the rig). A fresh start makes the first connection from your phone much more reliable.</li>
-        <li><b>Finish on your phone.</b>
-          <ol class="sub">
-            <li>Fit the solar filter and power the finder. Its light flashes red slowly: setup needed. (A fast flash means it sees bright light with no filter: fit the solar film.)</li>
-            <li>In your phone's Wi-Fi list, join <b class="key">SolarFinder</b>, password <code class="key">solarfinder</code>.</li>
-            <li>Open <code class="key">http://sft.local</code> in your phone's browser. If it doesn't load, use <code class="key">http://192.168.4.1</code>.</li>
-            <li>The setup page walks you through the rest. <a href="../guide/#setup">How setting it up goes</a></li>
-          </ol>
-          <p class="small" style="margin:8px 0 0">Phone won't join SolarFinder, or the page hangs? Turn mobile data off for a moment. On an iPhone, open <b>Settings → Wi-Fi → ⓘ</b> next to SolarFinder → <b>Forget This Network</b>, then join it again (password <code style="white-space:nowrap">solarfinder</code>).</p></li>
+        <li><b>Choose its Wi-Fi.</b> Still plugged in: the finder looks for networks, you pick one and type its password here, so your phone never has to change networks. Use the Wi-Fi your mount is on: at home, your home Wi-Fi; in the field, the hotspot of your ASIAIR or rig (type its name if it isn't in range now; it's then saved without checking the password). It needs a 2.4 GHz network. The password goes down the USB lead to the finder and nowhere else.
+          <div id="wifiusb"></div></li>
+        <li><b>Unplug it</b>, wait 10 seconds, fit the solar filter and power the finder from the rig or a USB charger. Its light flashes red slowly: setup needed. (A fast flash means it sees bright light with no filter: fit the solar film.)</li>
+        <li><b>Finish on your phone.</b> With your phone on that same Wi-Fi, open <code class="key">http://sft.local</code>. The setup page walks you through the rest. <a href="../guide/#setup">How setting it up goes</a>
+          <details class="small" style="margin-top:8px"><summary>No computer to hand, or http://sft.local doesn't open?</summary>
+          <p style="margin:8px 0 0">The finder also has its own Wi-Fi for the first 2 minutes after power-up, and whenever it can't reach yours. On your phone, join <b class="key">SolarFinder</b>, password <code class="key">solarfinder</code>, then open <code class="key">http://192.168.4.1</code> and choose the Wi-Fi there.</p>
+          <p style="margin:8px 0 0">Phone won't join SolarFinder, or the page hangs? Turn mobile data off for a moment. On an iPhone, open <b>Settings → Wi-Fi → ⓘ</b> next to SolarFinder → <b>Forget This Network</b>, then join it again.</p></details></li>
       </ol>
       <p class="small muted"><b>Updating later:</b> use the same button and don't erase: your settings are kept. Or on the finder's page, open <b>Settings → Advanced → About → Update</b> and install <a href="../firmware/sft-0.9.5-esp32s3-app.bin" download id="appbin">sft-0.9.5-esp32s3-app.bin</a>.</p>
       <p class="small muted">All the files are also on GitHub: <a href="https://github.com/dgsgc/solar-finder-tracker/releases/tag/v0.9.5">release 0.9.5</a>.</p>
@@ -562,6 +560,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 </footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<script src="../wifi-usb.js"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -652,7 +651,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   }, true);
   // after an install, listen (read-only) for the finder's start-up line once the board is reset. Only the port used
   // for the install, or one that appears after it (a native-USB S3 re-enumerates on RESET), is ever opened.
-  let NEWPORTS = [];
+  let NEWPORTS = [], HEARSTOP = false, HEARING = null, HEARREADER = null;
   // a native-USB S3 comes back as a new port after RESET: follow it if it's the same kind of USB device as the picked one
   if ("serial" in navigator) navigator.serial.addEventListener("connect", async e => {
     NEWPORTS.push(e.target);
@@ -665,7 +664,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   async function hearStart(port, out, want) {
     NEWPORTS = [];
     const until = Date.now() + 120000, dec = new TextDecoder();
-    while (Date.now() < until) {
+    while (Date.now() < until && !HEARSTOP) {
       const known = await navigator.serial.getPorts().catch(() => []);
       for (const p of [port, ...NEWPORTS]) {
         if (!p || !known.includes(p) || p.readable) continue;
@@ -673,7 +672,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
         try { await p.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch (e) {}
         let text = "", reader;
         try {
-          reader = p.readable.getReader();
+          reader = HEARREADER = p.readable.getReader();
           const stop = Date.now() + Math.min(25000, until - Date.now());
           while (Date.now() < stop) {
             const r = await Promise.race([reader.read(), new Promise(res => setTimeout(() => res({ timeout: true }), stop - Date.now()))]);
@@ -681,21 +680,32 @@ footer .fbottom p:last-child { margin-bottom: 0; }
             text = (text + dec.decode(r.value, { stream: true })).slice(-4000);
             const m = text.match(/Solar Finder starting \(build ([^\s),]+)/);
             if (m) {
-              verdict(out, "ok", "SFT " + m[1] + " is running", "Unplug it for 30 seconds, plug it in again, then join the SolarFinder Wi-Fi and open http://sft.local"); istepDone(0, 1, 2);
+              verdict(out, "ok", "SFT " + m[1] + " is running", "Leave it plugged in and choose its Wi-Fi in the next step."); istepDone(0, 1, 2);
               return;
             }
           }
         } catch (e) {
         } finally {
           try { await reader.cancel(); } catch (e) {}
+          HEARREADER = null;
           try { reader.releaseLock(); } catch (e) {}
           try { await p.close(); } catch (e) {}
         }
       }
       await new Promise(r => setTimeout(r, 250));
     }
+    if (HEARSTOP) { out.textContent = ""; return; }
     verdict(out, "info", "Didn't hear from the board", "Press RESET once, or unplug it and plug it back in. If it still doesn't start, install again with Erase ticked.");
   }
+  // Wi-Fi over the USB lead (wifi-usb.js): stop listening first, as only one of them can have the port
+  WifiUsb($("wifiusb"), {
+    name: "finder", getPort,
+    before: async () => { HEARSTOP = true; try { if (HEARREADER) await HEARREADER.cancel(); } catch (e) {} await HEARING; HEARING = null; },
+    onFail: () => { PICKANY = true; },
+    text: { joined: url => "The finder is on your Wi-Fi: http://sft.local (or " + url + ").",
+            saved: ssid => ssid + " isn't in range here, so its password can't be checked. It's saved: the finder joins it when it's in range." },
+    onDone: () => istepDone(0, 1, 2, 3)
+  });
   // after a finished install, its "Next" opens a menu: make it "Done", closing the window instead
   function ewtDone(n) {
     const t = setInterval(() => {
@@ -712,7 +722,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     n.addEventListener("closed", () => {
       remPorts();
       const st = n._installState && n._installState.state, out = $("instres");
-      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, ""); istepDone(0, 1); const rs = $("rstres"); rs.className = "ires small"; rs.textContent = "Listening for the board…"; hearStart(n.port, rs, $("fwver").textContent); }
+      if (st === "finished") { verdict(out, "ok", "Installed SFT " + $("fwver").textContent, ""); istepDone(0, 1); const rs = $("rstres"); rs.className = "ires small"; rs.textContent = "Listening for the board…"; HEARSTOP = false; HEARING = hearStart(n.port, rs, $("fwver").textContent); }
       else if (st === "error") { verdict(out, "bad", "The install didn't finish", (n._installState.message || "It stopped with an error") + ". Unplug the board, plug it back in and try again."); }
     }, { once: true });
   } }).observe(document.body, { childList: true });
