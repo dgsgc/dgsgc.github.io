@@ -115,3 +115,24 @@ Styles and script are shared: `design/feedback.css` and `design/feedback.js`, lo
 tool's colour) and `--fbt` (text on it). The form posts `kind=feedback` and the tool's id (`arm`, `atp`,
 `stc`, `adc`, `asd`, `sft`) to the interest-form Worker (`tools/interest-form/` in the private
 astro-guiding-monitor repo), which emails the owner. A new tool needs its id added to the Worker's `TOOLS`.
+
+## Project page footer (23 Dec 2026)
+
+Every project page ends with the same footer: the suite name and the maker's note with the coffee button on the left; plain link columns on the right (`.fside`, each a small-capital `.flabel` over a `.fbtns.fstack` list: "On GitHub", plus "Help" where a tool has help pages; the suite home uses "Links"); and a `.fbottom` bar under a thin line for the small print (licence, "not made by or connected with…", data sources). No boxed buttons. On phones the columns stack. The CSS each page carries (after its older footer rules):
+
+```css
+/* footer v2 (23 Dec 2026): plain link columns, small print in a bottom bar */
+footer { padding: 44px 0 40px; }
+footer .fgrid { grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; }
+footer .fside { display: grid; grid-auto-flow: column; grid-template-rows: auto 1fr; gap: 10px 48px; align-content: start; }
+footer .fside .flabel, footer .fside > .flabel:first-child { margin: 6px 0 0; }
+footer .fside .flabel + .fbtns { margin-top: 0; }
+footer .fstack { gap: 2px; margin: 0; }
+footer a.fbtn, footer a.fbtn.gh { padding: 5px 0; border: 0; background: none; color: var(--text2); font-weight: 500; font-size: 14.5px; }
+footer a.fbtn:hover, footer a.fbtn.gh:hover { background: none; border: 0; color: var(--text); }
+footer a.fbtn.gh { color: var(--text); }
+footer .fbottom { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
+footer .fbottom p { margin: 0 0 6px; max-width: none; font-size: 13.5px; color: var(--muted, #8a94a3); }
+footer .fbottom p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) { footer .fgrid { grid-template-columns: 1fr; } footer .fside { display: block; } footer .fside .flabel + .fbtns { margin-top: 8px; } footer .fside .fbtns + .flabel { margin-top: 20px; } footer .fstack { align-items: flex-start; } }
+```
