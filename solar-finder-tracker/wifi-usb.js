@@ -106,7 +106,9 @@
   function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
   const CSS = ".wusb{margin-top:8px;max-width:420px}.wusb label{display:block;margin:10px 0 4px;font-size:14px}" +
     ".wusb select,.wusb input[type=text],.wusb input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:6px;border:1px solid var(--line,#2a3038);background:var(--bg,#0f1216);color:var(--text,#e6e9ee)}" +
-    ".wusb .wshow{display:flex;align-items:center;gap:8px;margin:8px 0 12px}.wusb .wshow input{width:18px;height:18px}.wusb .wmsg{margin:8px 0}.wusb .wmsg.bad{color:var(--alert,#ef6a62)}.wusb .wmsg.ok{color:var(--ok,#4fb06d)}.wusb .wbtns{display:flex;flex-wrap:wrap;gap:10px}";
+    ".wusb .wshow{display:flex;align-items:center;gap:8px;margin:8px 0 12px}.wusb .wshow input{width:18px;height:18px}.wusb .wmsg{margin:8px 0}.wusb .wmsg.bad{color:var(--alert,#ef6a62)}.wusb .wmsg.ok{color:var(--ok,#4fb06d)}.wusb .wbtns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}" +
+    ".wusb .wspin{display:inline-flex;align-items:center;gap:8px}.wusb .wspin[hidden]{display:none}.wusb .wring{width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2.5px solid var(--line,#2a3038);border-top-color:currentColor;animation:wusbspin .8s linear infinite}" +
+    "@keyframes wusbspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.wusb .wring{animation:none;border-color:currentColor;opacity:.5}}";
 
   window.WifiUsb = function (box, o) {
     if (!document.getElementById("wusb-css")) document.head.append(el("style", { id: "wusb-css", textContent: CSS }));
@@ -141,10 +143,12 @@
       const typed = el("input", { type: "text", id: "wusb-name", maxLength: 32, autocomplete: "off", spellcheck: false }); typed.setAttribute("autocapitalize", "off");
       const pass = el("input", { type: "password", id: "wusb-pass", maxLength: 63, autocomplete: "off" });
       const see = el("input", { type: "checkbox" }); see.addEventListener("change", () => { pass.type = see.checked ? "text" : "password"; });
-      const nameRow = el("div", {}, el("label", { htmlFor: "wusb-name", textContent: "Its name, exactly as it's written (capitals matter)" }), typed);
-      const passRow = el("div", {}, el("label", { htmlFor: "wusb-pass", textContent: "Its password" }), pass, el("label", { className: "wshow" }, see, "Show the password"));
+      const nameRow = el("div", {}, el("label", { htmlFor: "wusb-name", textContent: "Wi-Fi name, exactly as it's written (capitals matter)" }), typed);
+      const passRow = el("div", {}, el("label", { htmlFor: "wusb-pass", textContent: "Wi-Fi password" }), pass, el("label", { className: "wshow" }, see, "Show the password"));
       const go = el("button", { type: "submit", className: "ibtn", textContent: "Join" });
-      const f = el("form", {}, el("label", { htmlFor: "wusb-net", textContent: "Wi-Fi network" }), pick, nameRow, passRow, el("div", { className: "wbtns" }, go));
+      const spin = el("span", { className: "wspin small", hidden: true }, el("span", { className: "wring" }), "Joining…");
+      spin.firstChild.setAttribute("aria-hidden", "true");
+      const f = el("form", {}, el("label", { htmlFor: "wusb-net", textContent: "Wi-Fi network" }), pick, nameRow, passRow, el("div", { className: "wbtns" }, go, spin));
       const sync = () => { const n = nets.find(x => x.ssid === pick.value); nameRow.hidden = pick.value !== other; passRow.hidden = !!n && !n.lock; };
       pick.addEventListener("change", sync); sync();
       say((url ? "It's already on a Wi-Fi network, at " + url + ". To change it, pick another. " : "") + (nets.length ? "Pick the network it will use. 5 GHz-only networks aren't listed: it can't use them." : "It can't see any networks here. You can still type a name."));
@@ -153,7 +157,7 @@
         const n = nets.find(x => x.ssid === pick.value), ssid = n ? n.ssid : typed.value, pw = passRow.hidden ? "" : pass.value;
         if (!ssid || enc.encode(ssid).length > 32) { say("Type the network's name (32 characters at most).", "bad"); return; }
         if (n && n.lock || pw) if (enc.encode(pw).length < 8 || enc.encode(pw).length > 63) { say("A Wi-Fi password has 8 to 63 characters.", "bad"); return; }
-        go.disabled = start.disabled = true; say("Joining " + ssid + ", up to 40 seconds…");
+        go.disabled = start.disabled = true; spin.hidden = false; say("Joining " + ssid + ", up to 40 seconds…");
         try {
           const at = await board.join(ssid, pw);
           await sleep(200);  // the log line that says which kind of "no" it was
@@ -166,7 +170,7 @@
           start.textContent = "Change its Wi-Fi";
           if (o.onDone) o.onDone({ url: at, ssid, joined: !saved });
         } catch (err) { await end(); form.replaceChildren(); say((err && err.message || err) + ".", "bad"); }
-        finally { start.disabled = false; }
+        finally { start.disabled = false; spin.hidden = true; }
       });
       form.replaceChildren(f); (nets.length ? pick : typed).focus();
     }

@@ -480,7 +480,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
         <li><b>It restarts.</b> The board restarts by itself and this page says when it's running. If it doesn't within a few seconds, press RESET once.<span class="ires small" id="rstres" aria-live="polite"></span></li>
         <li><b>Choose its Wi-Fi.</b> Still plugged in: the finder looks for networks, you pick one and type its password here, so your phone never has to change networks. Use the Wi-Fi your mount is on: at home, your home Wi-Fi; in the field, the hotspot of your ASIAIR or rig (type its name if it isn't in range now; it's then saved without checking the password). It needs a 2.4 GHz network. The password goes down the USB lead to the finder and nowhere else.
           <div id="wifiusb"></div></li>
-        <li><b>Unplug it</b>, wait 10 seconds, fit the solar filter and power the finder from the rig or a USB charger. Its light flashes red slowly: setup needed. (A fast flash means it sees bright light with no filter: fit the solar film.)</li>
+        <li><b>Unplug it</b> from the computer, wait 10 seconds, fit the solar filter and power the finder from the rig or a USB charger. Its light flashes red slowly. That's normal: the Wi-Fi is done, and the rest of the first-time setup is on your phone, in the next step. (A fast flash means something's wrong. The usual cause is bright light with no solar filter: fit the solar film.)</li>
         <li><b>Finish on your phone.</b> With your phone on that same Wi-Fi, open <a href="http://sft.local" target="_blank" rel="noopener">http://sft.local</a>. The setup page walks you through the rest. <a href="../guide/#setup">How setting it up goes</a>
           <details class="small" style="margin-top:8px"><summary>No computer to hand, or http://sft.local doesn't open?</summary>
           <p style="margin:8px 0 0">The finder also has its own Wi-Fi for the first 2 minutes after power-up, and whenever it can't reach yours. On your phone, join <b class="key">SolarFinder</b>, password <code class="key">solarfinder</code>, then open <code class="key">http://192.168.4.1</code> and choose the Wi-Fi there.</p>
@@ -560,7 +560,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 </footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-<script src="../wifi-usb.js?v=2"></script>
+<script src="../wifi-usb.js?v=3"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
