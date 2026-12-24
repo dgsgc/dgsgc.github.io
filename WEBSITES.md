@@ -61,7 +61,7 @@ Things to keep in step when they change:
 | Astro Session Downloader | ASD | `#a98bf0` | `#140d26` | arrow into a tray, with a star |
 | Solar Finder & Tracker | SFT | `#f2802e` (`#c4560e` on light) | `#1a0c02` | finder brackets and the Sun |
 
-Menu order of short names: ARM · ATP · STC · ADC · ASD · SFT. The icons' SVG and the rest of the
+Menu order of short names (owner, 24 Dec 2026: apps, then hardware builds, as on the home page): ARM · ATP · ASD · STC · ADC · SFT. Footer GitHub lists follow it too. The icons' SVG and the rest of the
 look are in [design/README.md](design/README.md) and [design/suite.css](design/suite.css), the
 master copy. Each tool keeps its own copy of the colours (they must work offline): change the
 master first, then copy on.
