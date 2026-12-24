@@ -481,7 +481,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
         <li><b>Choose its Wi-Fi.</b> Still plugged in: the finder looks for networks, you pick one and type its password here, so your phone never has to change networks. Use the Wi-Fi your mount is on: at home, your home Wi-Fi; in the field, the hotspot of your ASIAIR or rig (type its name if it isn't in range now; it's then saved without checking the password). It needs a 2.4 GHz network. The password goes down the USB lead to the finder and nowhere else.
           <div id="wifiusb"></div></li>
         <li><b>Unplug it</b>, wait 10 seconds, fit the solar filter and power the finder from the rig or a USB charger. Its light flashes red slowly: setup needed. (A fast flash means it sees bright light with no filter: fit the solar film.)</li>
-        <li><b>Finish on your phone.</b> With your phone on that same Wi-Fi, open <code class="key">http://sft.local</code>. The setup page walks you through the rest. <a href="../guide/#setup">How setting it up goes</a>
+        <li><b>Finish on your phone.</b> With your phone on that same Wi-Fi, open <a href="http://sft.local" target="_blank" rel="noopener">http://sft.local</a>. The setup page walks you through the rest. <a href="../guide/#setup">How setting it up goes</a>
           <details class="small" style="margin-top:8px"><summary>No computer to hand, or http://sft.local doesn't open?</summary>
           <p style="margin:8px 0 0">The finder also has its own Wi-Fi for the first 2 minutes after power-up, and whenever it can't reach yours. On your phone, join <b class="key">SolarFinder</b>, password <code class="key">solarfinder</code>, then open <code class="key">http://192.168.4.1</code> and choose the Wi-Fi there.</p>
           <p style="margin:8px 0 0">Phone won't join SolarFinder, or the page hangs? Turn mobile data off for a moment. On an iPhone, open <b>Settings → Wi-Fi → ⓘ</b> next to SolarFinder → <b>Forget This Network</b>, then join it again.</p></details></li>
@@ -560,7 +560,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 </footer>
 
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-<script src="../wifi-usb.js"></script>
+<script src="../wifi-usb.js?v=2"></script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
@@ -702,7 +702,13 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     name: "finder", getPort,
     before: async () => { HEARSTOP = true; try { if (HEARREADER) await HEARREADER.cancel(); } catch (e) {} await HEARING; HEARING = null; },
     onFail: () => { PICKANY = true; },
-    text: { joined: url => "The finder is on your Wi-Fi: http://sft.local (or " + url + ").",
+    text: { joined: url => {
+              const a = h => Object.assign(document.createElement("a"), { href: h, target: "_blank", rel: "noopener", textContent: h });
+              const f = document.createDocumentFragment();
+              f.append("The finder is on your Wi-Fi: ", a("http://sft.local"));
+              if (url) f.append(" (or ", /^https?:\/\//.test(url) ? a(url) : url, ")");
+              f.append(".");
+              return f; },
             saved: ssid => ssid + " isn't in range here, so its password can't be checked. It's saved: the finder joins it when it's in range." },
     onDone: () => istepDone(0, 1, 2, 3)
   });

@@ -9,7 +9,7 @@
 //     before   optional async () => {}: let go of the port if the page is listening on it
 //     name     what to call the board in the messages
 //     onFail   optional: the board didn't answer (ask for the port again next time)
-//     text     optional { joined(url), saved(ssid) }: the closing messages, as plain text
+//     text     optional { joined(url), saved(ssid) }: the closing messages, as plain text or a DOM node (for links)
 //     onDone   ({ url, ssid, joined }) after it joined, or saved a network that isn't in range here
 (() => {
   const TYPE = { STATE: 1, ERROR: 2, RPC: 3, RESULT: 4 }, CMD = { WIFI: 1, STATE: 2, INFO: 3, SCAN: 4 };
@@ -115,7 +115,7 @@
     const msg = el("p", { className: "wmsg small" }), form = el("div");
     msg.setAttribute("aria-live", "polite");
     box.classList.add("wusb"); box.replaceChildren(start, msg, form);
-    const say = (t, kind = "") => { msg.textContent = t; msg.className = "wmsg small " + kind; };
+    const say = (t, kind = "") => { if (t instanceof Node) msg.replaceChildren(t); else msg.textContent = t; msg.className = "wmsg small " + kind; };
     const end = async () => { const b = board; board = null; if (b) await b.close(); };
 
     start.addEventListener("click", async () => {
