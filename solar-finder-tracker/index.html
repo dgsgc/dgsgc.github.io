@@ -6,7 +6,7 @@
 <title>Solar Finder &amp; Tracker (SFT): keeps the Sun centred</title>
 <meta name="description" content="An ESP32 camera that slews your mount to the Sun and keeps it centred, over Wi-Fi through your ASIAIR, INDI rig or PC's ASCOM driver.">
 <meta property="og:title" content="Solar Finder &amp; Tracker (SFT)">
-<meta property="og:description" content="Finds the Sun, centres it and holds it there, over Wi-Fi through your ASIAIR, INDI rig or PC. Run from your phone.">
+<meta property="og:description" content="Finds the Sun and centres it, over Wi-Fi through your ASIAIR, INDI rig or PC. Run from your phone.">
 <meta property="og:image" content="https://astroimagingtools.com/solar-finder-tracker/img/og.jpg?v=5">
 <script type="application/ld+json">
 {
@@ -285,6 +285,9 @@ header .wrap { min-height: 72px; }
 .status { display: inline-flex; align-items: flex-start; gap: 8px; margin: 18px 0 0; padding: 6px 14px 6px 12px; border-radius: 16px; font-size: 15px;
   background: rgba(224,164,58,.14); color: var(--warn); border: 1px solid rgba(224,164,58,.35); }
 .status::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--warn); }
+.hero { position: relative; }
+.hero > .status { position: absolute; top: 18px; right: 0; margin: 0; }
+@media (max-width: 1080px) { .hero > .status { position: static; margin: 0 0 14px; } }
 .grid2.phones { max-width: 620px; }
 /* Buy one ready to use */
 .buy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; max-width: 1000px; }
@@ -405,8 +408,9 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 
 <main>
 <div class="wrap hero">
+  <p class="status">In development.</p>
   <h1>Finds the Sun, centres it,<br>and keeps it there.</h1>
-  <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, centres it and holds it there all session. It steers the mount over Wi-Fi, through the ASIAIR, INDI rig or Windows PC already on your rig: no cables to the finder but power.</p>
+  <p class="lead">Press <b>Find the Sun</b> on your phone. A small camera on your scope slews the mount to the Sun, searches if it isn't in view, and centres it. Small corrections then keep it from drifting away. It steers the mount over Wi-Fi, through the ASIAIR, INDI rig or Windows PC already on your rig: no cables to the finder but power.</p>
   <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Keep certified ISO 12312-2 solar film over the front of the finder's lens at all times, and a proper solar filter on the main scope. Never look at the Sun through the rig.</p><p>The finder only steers the mount. It doesn't make anything safe to look through. Its page shows a safety notice at every start-up.</p></div></div>
   <div class="devices">
     <div class="tablet"><div class="screen sft"><img src="img/tablet-holding.jpg" width="1600" height="1112" alt="The finder's page on a tablet: holding the Sun, for 21 minutes, never more than 2.3′ out, with the live view and the Stop button"></div></div>
@@ -419,10 +423,10 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     <h2>Features</h2>
     <div class="feats">
       <article class="feat"><a class="shot zoom" href="img/feat-finding.jpg" aria-label="Show larger: The finder's page while it finds the Sun: the mount is moving, nothing to do"><img src="img/feat-finding.jpg" width="1600" height="1000" alt="The finder's page while it finds the Sun: the mount is moving, nothing to do" loading="lazy"></a><div><h3>Goes to the Sun by itself</h3><p>It reads the site and the time from the mount's driver or the ASIAIR, works out where the Sun is and slews there. If the Sun isn't in view, it searches around it. No GPS, compass or plate solving needed.</p></div></article>
-      <article class="feat"><a class="shot zoom" href="img/feat-calibrating.jpg" aria-label="Show larger: The finder's page learning how the mount moves, with the Sun just in view"><img src="img/feat-calibrating.jpg" width="1600" height="1000" alt="The finder's page learning how the mount moves, with the Sun just in view" loading="lazy"></a><div><h3>Learns your mount</h3><p>Two short test slews show which way the Sun moves in the picture, so it works however the camera sits on the scope. After a meridian flip it notices and learns again.</p></div></article>
-      <article class="feat"><a class="shot zoom" href="img/feat-centring.jpg" aria-label="Show larger: The finder's page lining the Sun up on its target, zoomed in"><img src="img/feat-centring.jpg" width="1600" height="1000" alt="The finder's page lining the Sun up on its target, zoomed in" loading="lazy"></a><div><h3>Centres it, then holds it</h3><p>It brings the Sun to the spot you chose in your main camera, then keeps it there all session with small corrections.</p></div></article>
+      <article class="feat"><a class="shot zoom" href="img/feat-calibrating.jpg" aria-label="Show larger: The finder's page learning how the mount moves, with the Sun just in view"><img src="img/feat-calibrating.jpg" width="1600" height="1000" alt="The finder's page learning how the mount moves, with the Sun just in view" loading="lazy"></a><div><h3>Learns your mount</h3><p>Two short test slews show which way the Sun moves in the picture, so it works however the camera sits on the scope. It's built to notice a meridian flip and learn again (tried in a simulator so far).</p></div></article>
+      <article class="feat"><a class="shot zoom" href="img/feat-centring.jpg" aria-label="Show larger: The finder's page lining the Sun up on its target, zoomed in"><img src="img/feat-centring.jpg" width="1600" height="1000" alt="The finder's page lining the Sun up on its target, zoomed in" loading="lazy"></a><div><h3>Centres it, and keeps it centred</h3><p>It brings the Sun to the spot you chose in your main camera, then makes small corrections as it drifts. It isn't a fine guider: expect the Sun to wander a little, and line your frames up when you stack them, as usual.</p></div></article>
       <article class="feat"><a class="shot zoom" href="img/feat-start-by-itself.jpg" aria-label="Show larger: Waiting to start: open the ASIAIR app and connect the mount"><img src="img/feat-start-by-itself.jpg" width="1600" height="1000" alt="Waiting to start: open the ASIAIR app and connect the mount" loading="lazy"></a><div><h3>Run from your phone, or not at all</h3><p>The camera serves its own page: the live view, what it's doing and one button, with everything else in Settings, and a red Night view. After its first-time calibration, turn on Start by itself and it runs on its own once the mount connects and the Sun is up. With the optional voice, it says what it's doing and what to do next, so you can leave the phone in your pocket.</p></div></article>
-      <article class="feat wide"><a class="shot zoom" href="img/feat-mount.jpg" aria-label="Show larger: The finder's Mount and WiFi settings: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)"><img src="img/feat-mount.jpg" width="1600" height="1000" alt="The finder's Mount and WiFi settings: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)" loading="lazy"></a><div><h3>Made for your GoTo mount</h3><p>Designed for any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi: ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver. On a Windows PC it's made to work alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder holds the Sun. So far it has driven a real mount through an ASIAIR (a ZWO AM mount); the other routes have been tried in a simulator.</p></div></article>
+      <article class="feat wide"><a class="shot zoom" href="img/feat-mount.jpg" aria-label="Show larger: The finder's Mount and WiFi settings: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)"><img src="img/feat-mount.jpg" width="1600" height="1000" alt="The finder's Mount and WiFi settings: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)" loading="lazy"></a><div><h3>Made for your GoTo mount</h3><p>Designed for any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi: ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver. On a Windows PC it's made to work alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder keeps the Sun centred. Tried so far on the real Sun: a ZWO AM3N through an ASIAIR. Everything else here should work but hasn't been tried on a real mount yet.</p></div></article>
     </div>
   </div>
 </section>
@@ -434,7 +438,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     <ol class="steps">
       <li><h3>Set it up once</h3><p>A screen per step on your phone: how you look at the Sun, which Wi-Fi, and the solar filters. (The Wi-Fi can be chosen while it's plugged into the computer for the install.) It finds the mount by itself. Then a check with your main camera teaches it where the Sun should sit.</p></li>
       <li><h3>Press Find the Sun</h3><p>It slews to the Sun, searches if it isn't in view, and centres it on that spot.</p></li>
-      <li><h3>It holds it there</h3><p>It keeps the Sun centred all session, and the light on the finder turns green. That's when you image.</p></li>
+      <li><h3>It keeps it centred</h3><p>The light on the finder turns green when the Sun is centred. That's when you image.</p></li>
       <li><h3>Next time, hands off</h3><p>Turn on Start by itself and it begins as soon as the mount connects and the Sun is up, with no phone needed.</p></li>
     </ol>
     <div class="btns" style="margin:26px 0 0"><a class="btn primary" href="guide/">Read the user guide</a></div>
@@ -522,9 +526,10 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <details><summary>Does it make looking at the Sun safe?</summary><p>No. The finder only steers the mount. Keep certified ISO 12312-2 solar film over the finder's lens at all times and a proper solar filter on the main scope, and never look at the Sun through the rig. Its page shows a safety notice each time it's powered up.</p></details>
       <details><summary>Which mounts does it work with?</summary><p>It's designed for any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi. So far it has driven a real mount through an ASIAIR; the other routes have been tried in a simulator.</p></details>
       <details><summary>Can I still use N.I.N.A. or SharpCap?</summary><p>It's designed for that: on a Windows PC they share the same ASCOM mount driver with the finder. This route hasn't been tried on a real mount yet.</p></details>
+      <details><summary>How accurate is it?</summary><p>It keeps the Sun near the middle of your picture. It isn't a fine guider, and it doesn't correct the small, quick movements that a guide camera does. If the finder is loose on the scope, the Sun will slowly drift in your main camera, so fix it on firmly.</p></details>
       <details><summary>What if the Sun isn't in view?</summary><p>It searches around where the Sun should be, then centres it.</p></details>
       <details><summary>Do I need my phone every session?</summary><p>No. Once it's set up, turn on <b>Start by itself</b> and it starts as soon as the mount connects and the Sun is up.</p></details>
-      <details><summary>What about a meridian flip?</summary><p>It notices the flip and learns the mount's directions again by itself.</p></details>
+      <details><summary>What about a meridian flip?</summary><p>It's built to notice the flip and learn the mount's directions again by itself. So far that has been tried in a simulator, not on a real mount.</p></details>
       <details><summary>How much is a ready-made one?</summary><p>The price is to be confirmed. <a href="#buy">Register your interest</a> and you'll get an email once the first batch is ready, with no payment until then. Or <a href="#build">build your own</a>.</p></details>
     </div>
     <p class="small" style="margin-top:18px">More in the <a href="guide/">user guide</a>.</p>
