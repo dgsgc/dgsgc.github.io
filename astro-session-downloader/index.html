@@ -361,8 +361,8 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 
 <main>
 <div class="wrap hero">
-  <h1>Last night's frames, copied and checked<br>before you've had breakfast.</h1>
-  <p class="lead">As soon as imaging is over, or each morning, it copies the new light frames off every ASIAIR and Air camera on your network to your own drive, sorts them into a folder per target and night, checks every copy, and tells you what arrived: on your computer, and on your phone if you like.</p>
+  <h1>Last night's frames, copied off your ASIAIRs<br>and checked, before you've had breakfast.</h1>
+  <p class="lead">As soon as imaging is over, or each morning, it copies the new light frames off your ASIAIRs to your own drive, sorts them into a folder per target and night, checks every copy, and tells you what arrived: on your computer, and on your phone if you like.</p>
   <div class="devices asd-devices">
     <div class="tablet"><div class="screen"><img src="../img/asd-folders.jpg" width="1600" height="1000" alt="Last night's frames on your drive, in a folder per target, mosaic panel, night and filter, with the morning alert: 214 frames from 2 rigs, all checked"></div></div>
     <div class="window"><img src="../img/asd-when.jpg" width="800" height="1080" alt="The downloader's When tab: download every morning, or as soon as each plan ends through Astro Rig Monitor"></div>
@@ -383,13 +383,13 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 
     <div class="spot">
       <div class="spottext">
-        <p class="kick">Frame quality</p>
-        <h3>Flags the frames to check</h3>
-        <p>It measures every light frame it copies (stars, star size and shape, sky brightness) and flags the ones unlike the rest of the night:</p>
+        <p class="kick">An optional extra</p>
+        <h3>Grading</h3>
+        <p>Tick <b>Also grade the frames</b> and each one is measured, and any spoilt by cloud, wind or soft focus are flagged for you to check. It's off until you ask for it, and nothing is deleted.</p>
         <ul class="flags"><li>Cloud</li><li>A bright sky</li><li>Trailed stars</li><li>Soft stars</li></ul>
-        <p>After each download, the <b>Frame quality</b> page shows every night and filter: a chart of the stars and their size through the night, and a preview of each frame that stands out, with why. Here cloud came in after 3 a.m. and five SII frames lost most of their stars.</p>
-        <p>The same page is saved as one file in your download folder. Frames you already have can be checked with <b>Grade a folder</b>. Nothing is ever deleted or moved: you decide what to stack.</p>
-        <p class="small">In version 1.1.0 and later, on every download. Real frames of NGC 281.</p>
+        <p>After each graded download, the <b>Frame quality</b> page shows every night and filter: a chart of the stars and their size through the night, and a preview of each frame that stands out, with why. Here cloud came in after 3 a.m. and five SII frames lost most of their stars.</p>
+        <p>The same page is saved as one file in your download folder. Open it from <b>More</b> → <b>Frame Quality…</b> in the menu. Frames you already have can be checked with <b>Grade a folder</b>. Nothing is ever deleted or moved: you decide what to stack.</p>
+        <p class="small">Off for new installs from version 1.1.2; updating keeps your setting. The Microsoft Store copy follows once Microsoft approves it. Real frames of NGC 281.</p>
       </div>
       <a class="fqshot zoom" href="img/frame-quality.jpg" aria-label="Show larger: the Frame quality page"><img src="img/frame-quality.jpg" width="784" height="1000" alt="The Frame quality page for one night's SII frames: five frames flagged for few stars, with previews, and the star count and HFR charts showing where cloud came in after 03:00" loading="lazy"></a>
     </div>
@@ -540,8 +540,8 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <details><summary>What if my computer is asleep in the morning?</summary><p>It catches up when it wakes. On a NAS, nothing else has to be on.</p></details>
       <details><summary>What if a file of the same name is already there?</summary><p>If it's the same size, it's skipped as already copied. If not, both are left untouched and the alert says “Needs a look”. Nothing on your drive is ever overwritten.</p></details>
       <details><summary>Does it work with other devices?</summary><p>ASIAIRs are the main use. Seestar, StellarMate, Astroberry and any shared folder can be added too, marked “Testing”. N.I.N.A. isn't included: it already saves wherever you choose.</p></details>
-      <details><summary>How does it pick out bad frames?</summary><p>It measures each light frame (star count, star size and shape, sky brightness) and compares it with the rest of the same night, filter and exposure. Frames unlike the others are flagged on the <b>Frame quality</b> page, with charts and a preview of each, and the same page is saved in your download folder. It only flags them: nothing is deleted or moved. It's on by default and can be turned off. Each frame is compared with the others of its night, filter and exposure, so a night that's hazy from start to finish isn't flagged, and groups of fewer than 5 frames are measured but not flagged.</p></details>
-      <details><summary>Can it check frames I already have?</summary><p>Yes. <b>Grade a folder</b> on the Frame quality page does the same for any folder of frames, or run <code>asd grade &lt;folder&gt;</code>.</p></details>
+      <details><summary>How does it pick out bad frames?</summary><p>It measures each light frame (star count, star size and shape, sky brightness) and compares it with the rest of the same night, filter and exposure. Frames unlike the others are flagged on the <b>Frame quality</b> page, with charts and a preview of each, and the same page is saved in your download folder. It only flags them: nothing is deleted or moved. It's off for new installs: tick <b>Also grade the frames</b> to turn it on. Updating keeps your setting, and updating from 1.0.5 or older, which had no grading, turns it on. Each frame is compared with the others of its night, filter and exposure, so a night that's hazy from start to finish isn't flagged, and groups of fewer than 5 frames are measured but not flagged.</p></details>
+      <details><summary>Can it check frames I already have?</summary><p>Yes. <b>Grade a folder</b> on the Frame quality page (<b>More</b> → <b>Frame Quality…</b>) does the same for any folder of frames, or run <code>asd grade &lt;folder&gt;</code>.</p></details>
       <details><summary>Something not working?</summary><p><a href="https://github.com/dgsgc/astro-session-downloader/issues">Open an issue on GitHub</a> with what you expected and what happened. The Status tab's <b>Show log</b> has the details.</p></details>
     </div>
   </div>
