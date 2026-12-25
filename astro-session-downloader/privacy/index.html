@@ -331,12 +331,12 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 <ul>
   <li><b>Your imaging devices,</b> on your home network.</li>
   <li><b>Astro Rig Monitor,</b> if you run it on the same network. It asks the monitor which port to listen on, to hear when each plan ends. This stays on your home network.</li>
-  <li><b>GitHub, once a day,</b> to see whether a newer version is out. Only the app's version number goes with the request, nothing about you or your settings, though like any website GitHub sees the address the request comes from. You can turn this off with <code style="white-space:nowrap;word-break:normal">check_updates = false</code>. The Microsoft Store version doesn't check, because the Store keeps it up to date.</li>
+  <li><b>GitHub, once a day,</b> to see whether a newer version is out. Only the app's version number goes with the request, nothing about you or your settings, though like any website GitHub sees the address the request comes from. You can turn this off in the Alerts tab (<b>Tell me when a new version is out</b>) or with <code style="white-space:nowrap;word-break:normal">check_updates = false</code>. The Microsoft Store version doesn't check, because the Store keeps it up to date.</li>
   <li><b>ntfy or Discord, only if you set them up:</b> the morning summary of what arrived goes to your own ntfy topic or Discord webhook. If you also turn on attaching the Frame quality page (off by default), that page goes with it, including small previews of your frames, so it passes through ntfy’s or Discord’s servers.</li>
 </ul>
 
 <h2>Its settings page</h2>
-<p>The settings page is served only to the computer it runs on, unless you choose to open it to your network.</p>
+<p>On a Mac or Windows PC the settings page is served only to that computer, unless you open it to your network in the settings file; others can then see the settings but not change them. In Docker or on a NAS it's open to your home network from the start, because a NAS has no screen of its own, and the Linux and Raspberry Pi installer asks (it suggests yes when there's no screen). Where it's open like that there's no password: anyone on your home network can open it, change settings and see the alert links and your location. Saved device passwords stay hidden.</p>
 
 <h2>The code</h2>
 <p>Astro Session Downloader is free and open source (MIT licence). You can read all of its code <a href="https://github.com/dgsgc/astro-session-downloader">on GitHub</a>.</p>
