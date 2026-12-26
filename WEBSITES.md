@@ -152,8 +152,8 @@ master first, then copy on.
   later with its relay on, and finds the monitor by itself. Windows: live in the Microsoft Store
   since 14 Dec 2026 (9P1SQ57SFX3H), the main Windows install on the page; the GitHub installer is the alternative with its warning steps. No version number beside the Store badge. ToupTek StellaVita was dropped in 1.0.1 (owner, 7 Dec 2026): don't list it.
 - STC: hero shows "In development." (amber pill at the top right of the hero, above the heading below 1080 px; owner 13 Dec 2026); remove it only when the owner says.
-- STC: the website shows only the no-solder build (soldered builds are on GitHub); call
-  something tested only once the project's README says so. Not yet tried on hardware (12 Dec 2026, marked on the page): Canon bodies with Bulb in M, the ST-4 Dec drive, the installer, Go to with a Dec stepper (not on the page). Never quote the test count, and keep the personal rig's narrowband features off.
+- STC: two ways since 26 Dec 2026: Full control (the original Star Adventurer) and Camera only (any other star tracker; never "no tracker"); ST-4 is removed. Call
+  something tested only once the project's README says so. Not yet tried on hardware (12 Dec 2026, marked on the page): Canon bodies with Bulb in M, the installer, Go to with a Dec stepper (not on the page). Never quote the test count, and keep the personal rig's narrowband features off.
 - ATP: no exposure advice.
 - Facts about a tool come from its project; when unsure, ask rather than guess.
 
