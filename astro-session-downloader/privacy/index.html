@@ -314,7 +314,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 <main>
 <div class="wrap doc">
 <h1>Privacy</h1>
-<p class="updated">Astro Session Downloader for Mac, Windows, Linux and Docker. Last updated 25 December 2026.</p>
+<p class="updated">Astro Session Downloader for Mac, Windows, Linux and Docker. Last updated 26 December 2026.</p>
 <div class="box"><p><b>In short:</b> it collects no data. There's no account, no ads, no analytics and no tracking. It runs on your own computer, and your settings, logs and frames stay there.</p></div>
 
 <h2>What it does with your frames</h2>
@@ -336,7 +336,9 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 </ul>
 
 <h2>Its settings page</h2>
-<p>On a Mac or Windows PC the settings page is served only to that computer, unless you open it to your network in the settings file; others can then see the settings but not change them. In Docker or on a NAS it's open to your home network from the start, because a NAS has no screen of its own, and the Linux and Raspberry Pi installer asks (it suggests yes when there's no screen). Where it's open like that there's no password: anyone on your home network can open it, change settings and see the alert links and your location. Saved device passwords stay hidden.</p>
+<p>On a Mac or Windows PC the settings page is served only to that computer. If you turn on <b>Let other devices on this network see the status page</b> (Alerts tab), or set <code>host = "0.0.0.0"</code> in the settings file, others on your network get only a small status page: device names, targets, frame counts, space left and past results. It has no password, so anyone on the same Wi-Fi can open it, but it never shows frames, folders, passwords, alert links, your location or device addresses, and it can't start, stop or change anything.</p>
+<p>With <code>changes_from_lan = true</code>, in Docker or on a NAS (open to your home network from the start, because a NAS has no screen of its own), or if you said yes in the Linux and Raspberry Pi installer, others on your network get the whole settings page with no password: they can change settings and see the alert links and your location. Saved device passwords stay hidden.</p>
+<p>The Microsoft Store copy works the earlier way until its next update: opening it to your network there lets others see the settings, but not change them.</p>
 
 <h2>The code</h2>
 <p>Astro Session Downloader is free and open source (MIT licence). You can read all of its code <a href="https://github.com/dgsgc/astro-session-downloader">on GitHub</a>.</p>

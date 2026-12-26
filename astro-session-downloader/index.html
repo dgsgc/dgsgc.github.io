@@ -378,7 +378,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <div class="f6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13a9 9 0 0 0 18 0"/><path d="M12 4v4M5.6 7.6l1.4 1.4M18.4 7.6L17 9M2 17h20"/></svg><h4>Starts when imaging ends</h4><p>Copying starts at dawn once the frames stop (Testing), or the moment each plan ends if you also run <a href="https://astroimagingtools.com/astro-rig-monitor/">Astro Rig Monitor</a>.</p></div>
       <div class="f6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg><h4>Flats too, if you like</h4><p>Light frames by default. Turn on flats and dark flats and it copies those as well, checked the same way. Flats are marked Testing.</p></div>
       <div class="f6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><h4>Nights off are normal</h4><p>Rigs switched off give a calm “nothing to download”, not an error. If the computer is asleep, it catches up when it wakes.</p></div>
-      <div class="f6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><h4>Tells you what arrived</h4><p>One alert each morning, with a count per rig and target: on your computer, and on your phone through the free ntfy app, or Discord (both Testing). It also reminds you when an ASIAIR is running out of space.</p></div>
+      <div class="f6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><h4>Tells you what arrived</h4><p>One alert each morning, with a count per rig and target: on your computer, and on your phone through the free ntfy app, or Discord (both Testing). It also reminds you when an ASIAIR is running out of space, and can show a status page on your phone (Testing).</p></div>
     </div>
 
     <div class="spot">
@@ -416,7 +416,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     <p class="small" style="margin-top:14px">Only ASIAIRs (through Astro Rig Monitor) say when their plan has ended; other devices go by dawn. N.I.N.A. isn't included: it already saves wherever you choose.</p>
     <div class="minis two" style="margin-top:22px">
       <div class="mini"><h4>Proven</h4><p>ASIAIR mini, ZWO ASI2600MC Air, Mac with Apple Silicon, Windows 10, Docker on Linux, Raspberry Pi (installing and running).</p></div>
-      <div class="mini"><h4>Testing</h4><p>Other ASIAIR models, Seestar S50 and S30, StellarMate, Astroberry, other shared folders, Intel Macs, Windows 11, Docker on a NAS, flats, starting at dawn, ntfy and Discord alerts. Tried one? <a href="#feedback">Tell us how it went.</a></p></div>
+      <div class="mini"><h4>Testing</h4><p>Other ASIAIR models, Seestar S50 and S30, StellarMate, Astroberry, other shared folders, Intel Macs, Windows 11, Docker on a NAS, flats, starting at dawn, ntfy and Discord alerts, the three-step setup, the phone status page. Tried one? <a href="#feedback">Tell us how it went.</a></p></div>
     </div>
   </div>
 </section>
@@ -425,7 +425,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <div class="wrap">
     <h2>How you use it</h2>
     <ol class="steps">
-      <li><h3>Set it up once</h3><p>Pick where the frames go, add your ASIAIRs (or other devices) and choose when it runs. <a href="#setup">Get started</a> shows how.</p></li>
+      <li><h3>Set it up once</h3><p>Three steps: it finds your ASIAIRs, you choose a folder, and it copies last night's frames. <a href="#setup">Get started</a> shows how.</p></li>
       <li><h3>Image as usual</h3><p>Nothing to do during the night. It never sends a rig anything.</p></li>
       <li><h3>It downloads when imaging ends</h3><p>At dawn once the frames have gone quiet (Testing), or as soon as every plan has ended if you run Astro Rig Monitor, it copies the night's frames, checks every one and files them by target and night.</p></li>
       <li><h3>Read the morning alert</h3><p>One alert on your computer or phone says what arrived, with a count per rig and target.</p></li>
@@ -463,12 +463,12 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <div><h3><span>3</span>Somewhere to keep the frames</h3><p>A folder or external drive with room for a night's frames. It checks there's space before it copies anything.</p></div>
     </div>
     <h3 class="sub">Setting up</h3>
-    <p class="muted">Everything is set in one settings page, with tabs for Status, Frames, Devices, When, Alerts and History. The Mac and Windows apps open it in their own window, with no Terminal needed. On a NAS or a Pi, you open the same page in your browser.</p>
+    <p class="muted">The first time, it sets itself up in three steps (Testing). After that, everything is in one settings page, with tabs for Status, Frames, Devices, When, Alerts and History. The Mac and Windows apps open it in their own window, with no Terminal needed. On a NAS or a Pi, you open the same page in your browser.</p>
     <ol class="steps">
-      <li><h3>Where the frames go</h3><p>Pick your download folder. On an external drive, it waits until the drive is plugged in.</p></li>
-      <li><h3>Your ASIAIRs</h3><p>Add each one with a short telescope name for the folders. <b>Find shares</b> finds the storage holding your images.</p></li>
-      <li><h3>When and how to tell you</h3><p>At dawn if you give it your location (Testing), sooner with Astro Rig Monitor (with its relay on), or at a morning time you choose. Alerts on your computer, and on your phone with ntfy or Discord (Testing) if you like.</p><p class="small" style="margin-top:8px">To turn on the monitor's relay: on its setup page, for each rig, <b>More</b> → <b>Let other tools reach this ASIAIR through this computer</b> (<a href="https://github.com/dgsgc/astro-rig-monitor/blob/main/docs/configuration.md#other-tools-through-the-monitor-optional-relay_port">how it works</a>).</p></li>
-      <li><h3>Check, then download</h3><p><b>Check</b> shows where every frame will go before anything is copied. Then <b>Download now</b> for the first run.</p></li>
+      <li><h3>It finds your ASIAIRs</h3><p>It looks for ASIAIRs on your network and lists the ones it finds. You can still add any device by hand, and <b>Find shares</b> finds the storage holding your images.</p></li>
+      <li><h3>Choose where the frames go</h3><p>Pick your download folder. On an external drive, it waits until the drive is plugged in.</p></li>
+      <li><h3>It copies last night</h3><p>Before copying anything it shows how many frames it found, of which target. Older nights stay on the ASIAIR until you ask for them.</p></li>
+      <li><h3>Then: when and how to tell you</h3><p>At dawn if you give it your location (Testing), sooner with Astro Rig Monitor (with its relay on), or at a morning time you choose. Alerts on your computer, and on your phone with ntfy or Discord (Testing) if you like.</p><p class="small" style="margin-top:8px">To turn on the monitor's relay: on its setup page, for each rig, <b>More</b> → <b>Let other tools reach this ASIAIR through this computer</b> (<a href="https://github.com/dgsgc/astro-rig-monitor/blob/main/docs/configuration.md#other-tools-through-the-monitor-optional-relay_port">how it works</a>).</p></li>
     </ol>
     <p class="small" style="text-align:center;margin-top:18px">Step-by-step setup and every option: <a href="https://github.com/dgsgc/astro-session-downloader#setting-up">the full guide</a>.</p>
     <div class="install two" style="margin-top:34px">
@@ -541,6 +541,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <details><summary>Does it work with other devices?</summary><p>ASIAIRs are the main use. Seestar, StellarMate, Astroberry and any shared folder can be added too, marked “Testing”. N.I.N.A. isn't included: it already saves wherever you choose.</p></details>
       <details><summary>How does it pick out bad frames?</summary><p>It measures each light frame (star count, star size and shape, sky brightness) and compares it with the rest of the same night, filter and exposure. Frames unlike the others are flagged on the <b>Frame quality</b> page, with charts and a preview of each, and the same page is saved in your download folder. It only flags them: nothing is deleted or moved. It's off until you tick <b>Also grade the frames</b>. Each frame is compared with the others of its night, filter and exposure, so a night that's hazy from start to finish isn't flagged, and groups of fewer than 5 frames are measured but not flagged.</p></details>
       <details><summary>Can it check frames I already have?</summary><p>Yes. <b>Grade a folder</b> on the Frame quality page (<b>More</b> → <b>Frame Quality…</b>) does the same for any folder of frames, or run <code>asd grade &lt;folder&gt;</code>.</p></details>
+      <details><summary>Can I check it from my phone?</summary><p>Yes (Testing). Turn on <b>Let other devices on this network see the status page</b> in the Alerts tab, and it shows the address to open. The page shows device names, targets, frame counts, space left and past results, to anyone on the same Wi-Fi, with no password. It never shows frames, folders, passwords, alert links, your location or device addresses, and it can't start, stop or change anything. It's off unless you turn it on.</p></details>
       <details><summary>Something not working?</summary><p><a href="https://github.com/dgsgc/astro-session-downloader/issues">Open an issue on GitHub</a> with what you expected and what happened. The Status tab's <b>Show log</b> has the details.</p></details>
     </div>
   </div>
