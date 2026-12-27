@@ -154,7 +154,7 @@ master first, then copy on.
 - STC: hero shows "In development." (amber pill at the top right of the hero, above the heading below 1080 px; owner 13 Dec 2026); remove it only when the owner says.
 - STC: no "not tested yet" notes on its page (owner, 27 Dec 2026), and nothing claimed as tested or proven in their place.
 - STC: two ways since 26 Dec 2026: Full control (the original Star Adventurer) and Camera only (any other star tracker; never "no tracker"); ST-4 is removed. Call
-  something tested only once the project's README says so. Not yet tried on hardware (12 Dec 2026; for our own reference, not marked on the page): Canon bodies with Bulb in M, the installer, Go to with a Dec stepper (not on the page). Never quote the test count, and keep the personal rig's narrowband features off.
+  something tested only once the project's README says so. Not yet tried on hardware (12 Dec 2026; for our own reference, not marked on the page): Canon bodies with Bulb in M, the installer, Go to with a Dec stepper (not on the page). Never quote the test count, and keep the personal rig's narrowband features off (the page does say that focus, alignment and Go to photos can be set up to 30 s for narrowband filters: that's in the public code, 27 Dec 2026).
 - ATP: no exposure advice.
 - Facts about a tool come from its project; when unsure, ask rather than guess.
 
