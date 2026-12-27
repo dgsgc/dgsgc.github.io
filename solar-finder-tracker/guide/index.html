@@ -482,10 +482,10 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <li>On the finder's page, choose <b>Moon</b>, or <b>Planets</b> and then Venus, Mars, Jupiter or Saturn. It needs to be at least 10° up and 20° from the Sun, and planets need a darker sky than the Moon does: the page says so if it's too early.</li>
       <li>Press <b>Find</b>, tick the two boxes to confirm that both filters are off, then press <b>Both are off</b>. The mount moves, so keep the cables clear.</li>
       <li><b>The Moon:</b> it centres the Moon in your main camera and holds it there, and the light is green. Press <b>Stop</b> when you've finished.</li>
-      <li><b>A planet:</b> it centres the planet in your main camera, then stops, and your mount's own tracking carries on. If the planet drifts off later, press <b>Find</b> again.</li>
+      <li><b>A planet:</b> it centres the planet in your main camera, then leaves the mount to its own tracking and watches. It moves the planet back only if it drifts more than 10′ (not tested yet). For small videos, choose a closer <b>3′</b> under <b>Settings → Advanced → Watch a planet once centred</b>. With <b>Off</b>, it stops once the planet is centred. Press <b>Stop</b> when you've finished.</li>
       <li><b>Before you pack up, put the film cap back on the finder and the solar filter back on the scope.</b> When you next choose the Sun, the finder asks you to confirm both before it moves the mount, even if it has been switched off in between. It can't check them for you.</li>
     </ol>
-    <p class="tip"><b>What works:</b> the Moon, Jupiter and Mars, through an ASIAIR. Not tested yet: Venus and Saturn, close-ups through a long scope, and pressing Stop while the ASIAIR is taking a Preview.</p>
+    <p class="tip"><b>What works:</b> the Moon, Jupiter and Mars, through an ASIAIR. Not tested yet: Venus and Saturn, watching a planet once it's centred, close-ups through a long scope, and pressing Stop while the ASIAIR is taking a Preview.</p>
 </section>
 
 <section class="gsec" id="light">
@@ -495,7 +495,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <dt><i class="dot" style="--d:#f2f2f2"></i>White</dt><dd>ready</dd>
       <dt><i class="dot" style="--d:#a46cf0"></i>Purple, slow flash</dt><dd>waiting for its Wi-Fi (not in range yet)</dd>
       <dt><i class="dot" style="--d:#4a8cf0"></i>Blue</dt><dd>working: the mount moves, keep clear</dd>
-      <dt><i class="dot" style="--d:var(--ok)"></i>Green</dt><dd>holding the Sun or the Moon</dd>
+      <dt><i class="dot" style="--d:var(--ok)"></i>Green</dt><dd>holding the Sun or the Moon, or watching a planet</dd>
       <dt><i class="dot" style="--d:var(--alert)"></i>Red, slow flash</dt><dd>setup needed: see the phone</dd>
       <dt><i class="dot" style="--d:var(--alert)"></i>Red, fast flash</dt><dd>something's wrong, such as a Wi-Fi password it was refused: see the phone</dd>
     </dl>
@@ -524,7 +524,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
       <label><em class="lt">Email <span>(optional, if you'd like a reply)</span></em><input name="email" type="email" autocomplete="email" maxlength="320"></label>
       <label><em class="lt">Mount and route <span>(e.g. ZWO AM5 through an ASIAIR)</span></em><input name="setup" maxlength="200"></label>
-      <label><em class="lt">Firmware version <span>(Settings → Advanced → About, e.g. 0.9.7)</span></em><input name="firmware" maxlength="40"></label>
+      <label><em class="lt">Firmware version <span>(Settings → Advanced → About, e.g. 0.9.8)</span></em><input name="firmware" maxlength="40"></label>
       <label>What happened<textarea name="message" required maxlength="5000"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
       <button class="ibtn" type="submit">Send feedback</button>
