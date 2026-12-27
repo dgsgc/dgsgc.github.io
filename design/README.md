@@ -71,7 +71,7 @@ Astro Rig Monitor, a crosshair:
 Astro Target Planner, two overlapping frames:
 
 ```html
-<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="14" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="14" y="15" width="14" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4.8" width="15.2" height="12.4" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="13.8" y="14.8" width="15.2" height="12.4" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
 ```
 
 Star Tracker Controller, a camera with a star:
@@ -95,7 +95,7 @@ Astro Session Downloader, a down arrow into a tray, with a star:
 Solar system Finder & Tracker, the Sun in a finder's corner brackets:
 
 ```html
-<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5"/><path stroke-width="1.8" d="M12.9 23.7L12.4 24.9M9.1 20.6L8.0 21.4M7.7 16.0L6.4 16.0M9.1 11.4L8.0 10.6M12.9 8.3L12.4 7.1"/><path fill="currentColor" stroke="none" d="M15.6 9.8a6.2 6.2 0 0 0 0 12.4z"/><path fill="currentColor" stroke="none" d="M16.4 9.8a6.2 6.2 0 0 1 0 12.4z"/></g></svg>
+<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5"/><path stroke-width="1.8" d="M12.9 23.7L12.4 24.9M9.1 20.6L8.0 21.4M7.7 16.0L6.4 16.0M9.1 11.4L8.0 10.6M12.9 8.3L12.4 7.1"/><path fill="currentColor" stroke="none" d="M15.6 9.8a6.2 6.2 0 0 0 0 12.4z"/><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M16.4 9.8a6.2 6.2 0 0 1 0 12.4zM17.25 13.6a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0zM18.85 17.2a0.75 0.75 0 1 0 1.5 0a0.75 0.75 0 1 0 -1.5 0zM16.85 19.2a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0z"/></g></svg>
 ```
 
 The suite home, three stars in the tools' colours with a green target on an SFT-orange star (owner, 2 Dec 2026; it was white), so all four tools' colours are in it (the tab icon drops the crosshair ticks):
@@ -104,7 +104,7 @@ The suite home, three stars in the tools' colours with a green target on an SFT-
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24L14 9L26 20" fill="none" stroke="#c9d1ff" stroke-width="1.6" stroke-opacity=".55"/><circle cx="14" cy="9" r="6.2" fill="none" stroke="#4fb06d" stroke-width="1.6"/><path d="M14 1v3.2M14 13.8V17M6 9h3.2M18.8 9H22" stroke="#4fb06d" stroke-width="1.6"/><circle cx="6" cy="24" r="3.2" fill="#3bb3a1"/><circle cx="14" cy="9" r="2.4" fill="#f2802e"/><circle cx="26" cy="20" r="3.2" fill="#5b8ff0"/></svg>
 ```
 
-Set `color` to the tool's colour (`color: var(--accent)`); the suite home icon keeps its own colours. Astro Rig Monitor's app icons (iPhone, Mac, Windows) and its web page icon are the green crosshair on a dark `#171b21` tile; Astro Plan Sender's icon (1.0.1 on) is the Target Planner's two frames in teal on a dark tile, with a send badge. Other tools' app icons stay as they are.
+Set `color` to the tool's colour (`color: var(--accent)`); the suite home icon keeps its own colours. Every app icon is the tool's symbol in its colour on a `#171b21` tile, with the 32-unit grid over 70 % of the tile (iPhone, Mac, Windows and Android alike). Astro Plan Sender's is the Target Planner's two frames with a send badge.
 
 ## Feedback form
 
