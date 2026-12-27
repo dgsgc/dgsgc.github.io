@@ -314,6 +314,13 @@ footer a.fbtn.gh:hover { background: #fff; border-color: #fff; }
 footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 
 /* user guide page */
+.card.partbox { margin: 16px 0; }
+.card ul.blist { list-style: none; margin: 0; padding: 0; }
+.card ul.blist li { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+.card ul.blist li:first-child { border-top: 0; padding-top: 0; }
+.card ul.blist li:last-child { padding-bottom: 0; }
+.bprice { float: right; margin-left: 16px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.btotal b { color: var(--text); }
 .toc { margin: 26px 0 0; }
 .toc ol { margin: 8px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
 .toc li { margin-bottom: 6px; break-inside: avoid; }
@@ -410,15 +417,36 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 
 <div class="layout">
 <nav class="stoc" id="stoc" aria-label="Sections">
- <button type="button" class="stocbtn" aria-expanded="false" aria-controls="stoclist"><span class="slabel">Sections</span><b id="stocnow">1. Print the case</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
- <div class="stoclist" id="stoclist"><p class="slabel">On this page</p><a href="#print">1. Print the case</a><a href="#filter">2. The solar filter</a><a href="#board">3. Camera and board</a><a href="#focus">4. Focus</a><a href="#bench">5. Checks on the bench</a><a href="#sunfocus">6. Final focus, on the Sun</a><a href="#next">7. Next: set it up</a></div>
+ <button type="button" class="stocbtn" aria-expanded="false" aria-controls="stoclist"><span class="slabel">Sections</span><b id="stocnow">What to buy</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <div class="stoclist" id="stoclist"><p class="slabel">On this page</p><a href="#buy">What to buy</a><a href="#print">1. Print the case</a><a href="#filter">2. The solar filter</a><a href="#board">3. Camera and board</a><a href="#focus">4. Focus</a><a href="#bench">5. Checks on the bench</a><a href="#sunfocus">6. Final focus, on the Sun</a><a href="#next">7. Next: set it up</a></div>
 </nav>
 <main>
 <div class="wrap guide">
   <p class="crumbs"><a href="../">Solar system Finder &amp; Tracker</a><span aria-hidden="true">›</span><span aria-current="page">Build guide</span></p>
   <h1>Build guide</h1>
-  <p class="lead">Building your own Solar system Finder &amp; Tracker: print the case, fit the solar filter, put the firmware on and focus it. A finder you bought comes ready: go straight to the <a href="../guide/">user guide</a>. The parts list is under <a href="../#build">Build it yourself</a>.</p>
+  <p class="lead">Building your own Solar system Finder &amp; Tracker: buy the parts, print the case, fit the solar filter, put the firmware on and focus it. A finder you bought comes ready: go straight to the <a href="../guide/">user guide</a>.</p>
   <div class="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>For the Sun, the solar film goes on first, every time</b>, and the main scope needs its own proper solar filter. Never look at the Sun through the rig.</p><p>The filters come off only for the Moon and planets, once the Sun has set. Put both back on before the Sun: the finder asks, but it can't check.</p></div></div>
+
+<section class="gsec" id="buy">
+  <h2>What to buy</h2>
+  <p>These exact parts work together. Each listing sells several versions, so pick the option named here.</p>
+  <div class="card partbox">
+    <ul class="blist">
+        <li><span class="bprice">about £6</span><a href="https://www.aliexpress.com/item/1005013270673960.html" target="_blank" rel="noopener"><b>ESP32-S3 N16R8 camera board</b></a><br>Pick the option <b>ESP32-S3 N16R8 CAM</b>: the board only, without a camera.</li>
+        <li><span class="bprice">about £13</span><a href="https://www.aliexpress.com/item/1005007287121994.html" target="_blank" rel="noopener"><b>OV2640 camera module</b></a><br>Pick the option <b>24 degrees M12</b>: it has the M12 mount. The 16 mm lens goes in place of its own.</li>
+        <li><span class="bprice">about £4</span><a href="https://www.aliexpress.com/item/1005012202121283.html" target="_blank" rel="noopener"><b>16 mm M12 lens</b></a><br>Pick the option <b>16mm lens 1pcs</b>.</li>
+        <li class="btotal"><span class="bprice">about £23</span><b>The three together</b>, before any delivery</li>
+    </ul>
+  </div>
+  <p class="small">Prices are only a guide, from December 2026. Prices and listings change. These are the parts I use, on AliExpress; the links aren't adverts and earn me nothing.</p>
+  <p>You also need:</p>
+  <ul>
+    <li><b>Solar film,</b> certified to ISO 12312-2: a 32–34 mm square.</li>
+    <li><b>A USB-C to USB-A cable</b> that carries data, not only power.</li>
+    <li><b>Screws:</b> 4 × M3 × 6 mm, 2 × M3 × 20 mm, 2 × M1.5 × 6 mm, and an M3 hex bolt or thumbscrew for each cap.</li>
+    <li><b>The printed parts:</b> the case, a riser and the caps, in the next step.</li>
+  </ul>
+</section>
 
 <section class="gsec" id="print">
   <h2><span class="n">1</span>Print the case</h2>
