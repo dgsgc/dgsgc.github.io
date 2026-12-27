@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- One store picture. make.py fills in the /*…*/ parts and takes the picture; see README.md.
+     Every position is in the size's own CSS pixels and is the same for every tool. -->
+<meta charset="utf-8">
+<style>
+  :root { --tool: /*COLOUR*/; }
+  html { zoom: /*SCALE*/; }
+  html, body { margin: 0; overflow: hidden; }
+  body {
+    position: relative; width: /*W*/px; height: /*H*/px; color: #e8ecf1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(65% 45% at 82% -5%, color-mix(in srgb, var(--tool) 18%, transparent), transparent 70%),
+      radial-gradient(50% 40% at 6% 106%, color-mix(in srgb, var(--tool) 7%, transparent), transparent 70%),
+      #0f1216;
+  }
+  .label, h1, p { position: absolute; left: 0; right: 0; margin: 0 auto; text-align: center; }
+  .label { display: flex; justify-content: center; align-items: center; gap: .6em; line-height: 1.5; white-space: nowrap;
+           font-weight: 700; letter-spacing: .14em; color: var(--tool); text-transform: uppercase; }
+  .label svg { width: 1.5em; height: 1.5em; flex: none; }
+  h1 { font-weight: 700; letter-spacing: -.01em; line-height: 1.08; white-space: nowrap; }
+  p { color: #9aa4b1; line-height: 1.35; text-wrap: balance; }
+  .dev { position: absolute; left: 50%; transform: translateX(-50%); box-sizing: border-box; background: #1b2027;
+         box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 30px 80px rgba(0, 0, 0, .6); }
+  .scr { position: relative; overflow: hidden; }
+  .scr img { display: block; width: 100%; }
+  .bar { display: none; }
+
+  /* iPhone 6.9 inch */
+  .iphone .label { top: 40px; font-size: 11px; }
+  .iphone h1 { top: 64px; font-size: 36px; }
+  .iphone p { top: 152px; font-size: 15px; width: 380px; }
+  .iphone .dev { top: 220px; width: 360px; padding: 9px; border-radius: 57px; }
+  .iphone .scr { border-radius: 48px; }
+  .iphone.island .scr::after { content: ""; position: absolute; left: 50%; transform: translate(-50%, 0);
+    top: 11px; width: 97px; height: 28px; border-radius: 14px; background: #000; }
+
+  /* iPad 13 inch, upright and sideways */
+  .ipad .label { top: 56px; font-size: 16px; }
+  .ipad h1 { top: 92px; font-size: 56px; }
+  .ipad p { top: 168px; font-size: 24px; width: 900px; }
+  .ipad .dev { top: 240px; width: 880px; padding: 16px; border-radius: 44px; }
+  .ipad .scr { border-radius: 28px; }
+  .ipad-wide .label { top: 48px; font-size: 16px; }
+  .ipad-wide h1 { top: 84px; font-size: 56px; }
+  .ipad-wide p { top: 160px; font-size: 24px; width: 1100px; }
+  .ipad-wide .dev { top: 232px; width: 1160px; padding: 16px; border-radius: 44px; }
+  .ipad-wide .scr { border-radius: 28px; }
+
+  /* Mac */
+  .mac .label { top: 46px; font-size: 15px; }
+  .mac h1 { top: 78px; font-size: 56px; }
+  .mac p { top: 154px; font-size: 24px; width: 1200px; }
+  .mac .dev { top: 226px; width: 1200px; border-radius: 12px; overflow: hidden; }
+  .mac.bar-on .bar { display: flex; height: 28px; align-items: center; gap: 8px; padding-left: 12px; }
+  .mac .bar i { width: 12px; height: 12px; border-radius: 50%; }
+  .mac .bar svg, .mac .bar span { display: none; }
+
+  /* Microsoft Store */
+  .windows .label { top: 61px; font-size: 20px; }
+  .windows h1 { top: 104px; font-size: 74px; }
+  .windows p { top: 205px; font-size: 32px; width: 1600px; }
+  .windows .dev { top: 301px; width: 1600px; border-radius: 8px; overflow: hidden; }
+  .windows.bar-on .bar { display: flex; height: 40px; align-items: center; gap: 10px; padding-left: 14px; font-size: 15px; color: #cfd6de; }
+  .windows .bar i { display: none; }
+  .windows .bar > svg:first-child { width: 18px; height: 18px; color: var(--tool); }
+  .windows .bar span { flex: 1; }
+  .windows .bar .ctl { width: 12px; height: 12px; padding: 0 23px; stroke: #cfd6de; fill: none; stroke-width: 1.2; }
+
+  /* Apple TV: the screen itself, no frame */
+  .tv .label { top: 52px; font-size: 20px; }
+  .tv h1 { top: 94px; font-size: 74px; }
+  .tv p { top: 193px; font-size: 32px; width: 1600px; }
+  .tv .dev { top: 288px; width: 1520px; border-radius: 28px; overflow: hidden; background: none; }
+
+  /* Google Play phone, tablet and feature graphic */
+  .play-phone .label { top: 28px; font-size: 9px; }
+  .play-phone h1 { top: 47px; font-size: 28px; }
+  .play-phone p { top: 114px; font-size: 12px; width: 310px; }
+  .play-phone .dev { top: 164px; width: 280px; padding: 7px; border-radius: 32px; }
+  .play-phone .scr { border-radius: 25px; }
+  .play-tablet .label { top: 36px; font-size: 14px; }
+  .play-tablet h1 { top: 66px; font-size: 48px; }
+  .play-tablet p { top: 131px; font-size: 21px; width: 1060px; }
+  .play-tablet .dev { top: 192px; width: 1000px; padding: 13px; border-radius: 32px; }
+  .play-tablet .scr { border-radius: 19px; }
+  .feature .label, .feature h1, .feature p { left: 64px; right: auto; margin: 0; text-align: left; }
+  .feature .label { top: 132px; font-size: 15px; letter-spacing: .1em; }
+  .feature h1 { top: 172px; font-size: 52px; }
+  .feature p { top: 302px; font-size: 21px; width: 500px; text-wrap: pretty; }
+  .feature .dev { top: 58px; left: 800px; width: 264px; padding: 7px; border-radius: 38px; }
+  .feature .scr { border-radius: 31px; }
+</style>
+<body class="/*CLASS*/">
+<div class="label">/*SYMBOL*/<span id="n">/*NAME*/</span></div>
+<h1><span id="t"></span></h1>
+<p><span id="s">/*TEXT*/</span></p>
+<div class="dev" id="d">
+  <div class="bar">/*SYMBOL*/<i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>/*NAME*/</span><svg class="ctl" viewBox="0 0 12 12"><path d="M1 6h10"/></svg><svg class="ctl" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg><svg class="ctl" viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></div>
+  <div class="scr"><img id="i" src="/*SHOT*/"></div>
+</div>
+<script>
+  const title = /*TITLE*/, lines = /*LINES*/, T = document.getElementById('t'), W = /*W*/, H = /*H*/, z = /*SCALE*/;
+  const box = e => { const r = e.getBoundingClientRect(); return { w: r.width / z, h: r.height / z, b: r.bottom / z }; };
+  const show = parts => T.replaceChildren(...parts.flatMap((x, i) => i ? [document.createElement('br'), x] : [x]));
+  // On the narrow sizes the headline is always two lines, so everything under it starts at the same height in every picture.
+  if (title.includes('|')) show(title.split('|').map(x => x.trim()));
+  else if (lines === 2) {
+    const w = title.split(' ');
+    let best = null;
+    for (let i = 1; i < w.length; i++) { const p = [w.slice(0, i).join(' '), w.slice(i).join(' ')]; show(p); const n = box(T).w; if (!best || n < best.n) best = { n, p }; }
+    show(best ? best.p : w);
+  } else show([title]);
+  onload = () => {
+    const bad = [], im = document.getElementById('i'), max = /*MAXW*/;
+    if (!im.naturalWidth) bad.push('the screenshot could not be opened');
+    if (box(T).w > max) bad.push(`the headline is too long by about ${Math.ceil((box(T).w / max - 1) * 100)} %`);
+    if (T.querySelectorAll('br').length + 1 !== lines) bad.push(`the headline needs ${lines === 2 ? 'two lines' : 'one line'} at this size`);
+    if (box(document.querySelector('p')).h > /*PMAX*/) bad.push('the sentence is too long');
+    if (box(document.getElementById('d')).b < H + 2 && im.naturalWidth) bad.push('the screenshot is too short to reach the bottom of the picture');
+    document.title = 'checked:' + JSON.stringify(bad);
+    console.log('PICTURE ' + JSON.stringify(bad) + ' END');
+  };
+</script>

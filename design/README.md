@@ -106,6 +106,11 @@ The suite home, three stars in the tools' colours with a green target on an SFT-
 
 Set `color` to the tool's colour (`color: var(--accent)`); the suite home icon keeps its own colours. Every app icon is the tool's symbol in its colour on a `#171b21` tile, with the 32-unit grid over 70 % of the tile (iPhone, Mac, Windows and Android alike). Astro Plan Sender's is the Target Planner's two frames with a send badge.
 
+## Store pictures
+
+Every picture in the App Store, the Microsoft Store and Google Play is made with
+[store-pictures/](store-pictures/README.md): one layout and one script for all the tools.
+
 ## Feedback form
 
 Every project page has a **Feedback** section straight after Questions: one sentence above the private form that,
