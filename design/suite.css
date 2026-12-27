@@ -2,7 +2,7 @@
    Each tool copies this block into its own stylesheet, because every tool has to work offline
    (the monitor on a home network, the Mac apps with their own copy of the page, the boxes' own
    phone pages). Change it here first, then copy it on.
-   Version: 2 (23 Dec 2026): the phone-page look that Solar Finder & Tracker, Star Tracker Controller
+   Version: 2 (23 Dec 2026): the phone-page look that Solar system Finder & Tracker, Star Tracker Controller
    and Automatic Dew Controller share. Version 1 (27 Nov 2026) had 12/8 px corners, 15 px text and
    small-capital labels. See README.md for the layout rules. */
 :root {
@@ -24,7 +24,7 @@
   --tracker: #5b8ff0;  --on-tracker: #0b0e12;   /* Star Tracker Controller (#2f6fdf on light backgrounds) */
   --dew: #62c3e6;      --on-dew: #04161d;       /* Automatic Dew Controller */
   --downloader: #a98bf0; --on-downloader: #140d26; /* Astro Session Downloader */
-  --solar: #f2802e;    --on-solar: #1a0c02;     /* Solar Finder & Tracker (#c4560e on light backgrounds, white text on it) */
+  --solar: #f2802e;    --on-solar: #1a0c02;     /* Solar system Finder & Tracker (#c4560e on light backgrounds, white text on it) */
   --accent: var(--monitor); --on-accent: var(--on-monitor);   /* set per tool */
   --sel: rgba(79,176,109,.14);   /* the accent at 14 %: pressed pads, picked rows */
 

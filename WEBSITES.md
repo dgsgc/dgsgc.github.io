@@ -11,7 +11,7 @@ facts and requests for their pages. This file is the map.
 | Suite home `/`, plus `robots.txt`, `sitemap.xml`, `img/og.jpg`, `404.html` | this repo | push to `main` (GitHub Pages, custom domain in `CNAME`) | all tool projects |
 | Old-address forwards: `astro-mosaic-planner/`, `asiair-mosaic-planner/` (and `404.html` for any page under them), `tracker-pilot/`; short link `arm/` → `astro-rig-monitor/` (10 Dec 2026) | this repo | push to `main` | — |
 | Astro Session Downloader (ASD) `/astro-session-downloader/` | this repo | push to `main` | ASD project |
-| Solar Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
+| Solar system Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
 | SFT user guide `/solar-finder-tracker/guide/` | this repo | push to `main` | Solar Finder project; the full setup and use guide (the project page only has a short How you use it) |
 | SFT build guide `/solar-finder-tracker/build/` | this repo | push to `main` | Solar Finder project; split from the user guide (owner, 13 Dec 2026): print files, solar filter, firmware installer (a copy of the project page's), focus |
 | SFT 3D view `/solar-finder-tracker/build/3d/` | this repo | push to `main` | Solar Finder project: `models.js` and the viewer come from astro-controllers `solar-finder/cad/print/viewer/` (made by its `build_viewer.py`); copy a new `models.js` in when the project sends one (the riser is coming) |
@@ -59,7 +59,7 @@ Things to keep in step when they change:
 | Star Tracker Controller | STC | `#5b8ff0` | | camera with a star |
 | Automatic Dew Controller | ADC | `#62c3e6` | `#04161d` | drop in a circle |
 | Astro Session Downloader | ASD | `#a98bf0` | `#140d26` | arrow into a tray, with a star |
-| Solar Finder & Tracker | SFT | `#f2802e` (`#c4560e` on light) | `#1a0c02` | finder brackets and the Sun |
+| Solar system Finder & Tracker | SFT | `#f2802e` (`#c4560e` on light) | `#1a0c02` | finder brackets, half Sun and half Moon |
 
 Menu order of short names (owner, 24 Dec 2026: apps, then hardware builds, as on the home page): ARM · ATP · ASD · STC · ADC · SFT. Footer GitHub lists follow it too. The icons' SVG and the rest of the
 look are in [design/README.md](design/README.md) and [design/suite.css](design/suite.css), the
@@ -76,7 +76,7 @@ master first, then copy on.
 
 - **House style (wording review, 9 Dec 2026):** British spelling; sentence-case headings; no serial comma; curly quotes “ ”;
   menu paths with → (breadcrumbs may use ›); "Dec" in prose (DEC+/DEC− only for pins and buttons); autofocus, all-sky camera,
-  slews (GoTo only for the mount type); SFT's mode is "Start by itself"; 12V / 2A with no space, 16 mm / 400 mA / 7 °C with one;
+  slews (GoTo only for the mount type); 12V / 2A with no space, 16 mm / 400 mA / 7 °C with one;
   times in words in sentences ("20 seconds"), s / min only in tables and settings lists; "(MIT licence)"; "such as", not e.g.;
   the pages speak as "I" (the footer's Dave), except SFT's "We'll email you" (owner kept it). Review notes: astro-guiding-monitor `ideas/websites/review/language-2026-12-09.md`.
 - **All web changes are made here (owner, 9 Dec 2026):** anything that shows on the website, including pictures
@@ -130,7 +130,7 @@ master first, then copy on.
 - No "works from firmware x.y" notes.
 - ASD: no "Where it's at" section and no "untested" or "not yet tried" wording (nothing is
   published until it's finished); no fixed download time.
-- SFT: keep the Sun-safety box current ("hasn't been tested on the Sun yet" removed 13 Dec 2026: it found the Sun on 11 Dec, owner); no status line under the hero
+- SFT: solar filters come off only for the Moon and planets, once the Sun has set (owner, 27 Dec 2026); never say the finder can check them. Keep the Sun-safety box current ("hasn't been tested on the Sun yet" removed 13 Dec 2026: it found the Sun on 11 Dec, owner); no status line under the hero
   (owner removed "In development." on 13 Dec 2026, and the suite home card's tag the same day); only the ASIAIR route has
   driven a real mount, so other mount routes are "designed for", and no "few minutes" centring figure (SFT chat, 13 Dec); case renders and print files are public (owner, 13 Dec 2026: CC BY-NC 4.0; files in `solar-finder-tracker/files/`, from astro-controllers `solar-finder/cad/print/`); the full printed case block (photos, part pictures, download) is in the build guide (`build/#print`), the page keeps a short pointer; the close-up photo is the hero inset (owner, 13 Dec 2026; photo location data stripped); the page describes the basic phone-controlled build, wireless (PC through ASCOM
   Remote, the ASIAIR, or an INDI rig since 8 Dec 2026), with ST-4 relays only as an optional add-on.

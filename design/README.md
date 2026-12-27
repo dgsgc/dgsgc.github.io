@@ -4,7 +4,7 @@ One look for every tool: [suite.css](suite.css) is the master copy of the colour
 buttons, rows and Night view. Each tool copies it into its own stylesheet (they all have to work
 without the internet), so change it here first and then copy it on.
 
-**Version 2 (23 December 2026)** is the phone-page look that Solar Finder & Tracker, Star Tracker
+**Version 2 (23 December 2026)** is the phone-page look that Solar system Finder & Tracker, Star Tracker
 Controller and Automatic Dew Controller share (owner: "use the new look for all the tools"). The tools
 already have it; these notes caught up. The project web pages at astroimagingtools.com keep their own
 layout and were not restyled.
@@ -19,7 +19,7 @@ layout and were not restyled.
   a two-way choice is a segmented control.
 - **First-time setup** asks one question a screen, with a step bar.
 - **Night view** (red on black, pictures included) on every tool used at the telescope: today the
-  monitor, the planner, Star Tracker Controller, Solar Finder & Tracker and Automatic Dew Controller.
+  monitor, the planner, Star Tracker Controller, Solar system Finder & Tracker and Automatic Dew Controller.
 - **Wide map or dashboard tools** (the planner, the monitor's web page) take the colours, cards,
   captions and Night view but not the one-job layout, and keep compact 8 px buttons (`.compact`).
   The planner also keeps its own light version, teal outline buttons, dashed add rows and the
@@ -28,7 +28,7 @@ layout and were not restyled.
 ## Colours, type and shape
 
 - **Dark** everywhere; the planner also has the light version when the computer is in light mode.
-- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (`#2f6fdf` on light backgrounds), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), and Solar Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). All of them are variables in suite.css. It's used for
+- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (`#2f6fdf` on light backgrounds), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), and Solar system Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). All of them are variables in suite.css. It's used for
   the tool's icon and name, its main button, progress bars and focus rings. Everything else is neutral.
 - **States:** OK `#4fb06d`, warning `#f0a530`, problem and Stop `#ef6a62`.
 - **Guiding levels** (OK, warn, alert, RA, Dec) are the same on the monitor's web page, the morning
@@ -46,7 +46,7 @@ layout and were not restyled.
 
 Where the three tools differ, version 2 takes the value two of them share:
 
-| | Star Tracker Controller | Solar Finder & Tracker | Automatic Dew Controller | Version 2 |
+| | Star Tracker Controller | Solar system Finder & Tracker | Automatic Dew Controller | Version 2 |
 |---|---|---|---|---|
 | Problem and Stop red | `#e5534b` | `#ef6a62` | `#ef6a62` | `#ef6a62` |
 | Segmented control, chosen side | raised, outlined | raised, outlined | filled in the tool's colour | raised, outlined |
@@ -92,10 +92,10 @@ Astro Session Downloader, a down arrow into a tray, with a star:
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 4v15M10 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 2.2l1.06 2.74 2.74 1.06-2.74 1.06-1.06 2.74-1.06-2.74-2.74-1.06 2.74-1.06z" fill="currentColor"/></svg>
 ```
 
-Solar Finder & Tracker, the Sun in a finder's corner brackets:
+Solar system Finder & Tracker, the Sun in a finder's corner brackets:
 
 ```html
-<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 7.5v1.5M16 23v1.5M7.5 16h1.5M23 16h1.5M10 10l1 1M21 21l1 1M22 10l-1 1M11 21l-1 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V5a2 2 0 0 1 2-2h5M22 3h5a2 2 0 0 1 2 2v5M29 22v5a2 2 0 0 1-2 2h-5M10 29H5a2 2 0 0 1-2-2v-5"/><path stroke-width="1.8" d="M12.9 23.7L12.4 24.9M9.1 20.6L8.0 21.4M7.7 16.0L6.4 16.0M9.1 11.4L8.0 10.6M12.9 8.3L12.4 7.1"/><path fill="currentColor" stroke="none" d="M15.6 9.8a6.2 6.2 0 0 0 0 12.4z"/><path fill="currentColor" stroke="none" d="M16.4 9.8a6.2 6.2 0 0 1 0 12.4z"/></g></svg>
 ```
 
 The suite home, three stars in the tools' colours with a green target on an SFT-orange star (owner, 2 Dec 2026; it was white), so all four tools' colours are in it (the tab icon drops the crosshair ticks):
