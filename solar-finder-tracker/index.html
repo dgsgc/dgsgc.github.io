@@ -220,15 +220,6 @@ table.spec { width: 100%; border-collapse: collapse; font-size: 16px; margin-top
 figure.diag { margin: 22px 0 0; }
 figure.diag img { width: 100%; height: auto; display: block; border-radius: var(--r); border: 1px solid var(--line); background: #0f1216; }
 figure.diag figcaption { font-size: 14px; color: var(--text2); margin-top: 8px; }
-a.zoom { display: block; cursor: zoom-in; position: relative; }
-a.zoom::after { content: "⤢"; position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 8px;
-  display: grid; place-items: center; font-size: 17px; color: var(--text); background: rgba(15,18,22,.75); border: 1px solid var(--line); opacity: .85; }
-dialog#zoom { width: min(96vw, 1500px); max-height: 94vh; padding: 0; border: 1px solid var(--line); border-radius: var(--r);
-  background: #0f1216; color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.7); overflow: auto; }
-dialog#zoom::backdrop { background: rgba(5,7,9,.82); }
-dialog#zoom img { display: block; width: 100%; height: auto; cursor: zoom-out; }
-dialog#zoom .zbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; font-size: 14.5px; color: var(--text2); position: sticky; bottom: 0; background: #0f1216; }
-dialog#zoom .zbar button { background: none; border: 1px solid var(--line); color: var(--text2); border-radius: 8px; width: 34px; height: 34px; font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
 
 /* the tool's short name above the headline, as on the suite home */
 .short { display: flex; align-items: center; gap: 16px; margin: 0; text-decoration: none; }
@@ -423,12 +414,12 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <div class="wrap">
     <h2>Features</h2>
     <div class="feats">
-      <article class="feat"><a class="shot zoom" href="img/feat-finding.jpg?v=2" aria-label="Show larger: The finder's page while it finds the Sun: the mount is moving, nothing to do"><img src="img/feat-finding.jpg?v=2" width="1600" height="1000" alt="The finder's page while it finds the Sun: the mount is moving, nothing to do" loading="lazy"></a><div><h3>Goes there by itself</h3><p>It reads the site and the time from the mount's driver or the ASIAIR, works out where the Sun, the Moon or the planet is and slews there. If it isn't in view, it searches around it. No GPS, compass or plate solving needed.</p></div></article>
-      <article class="feat"><a class="shot zoom" href="img/feat-calibrating.jpg?v=2" aria-label="Show larger: The finder's page learning how the mount moves, with the Sun just in view"><img src="img/feat-calibrating.jpg?v=2" width="1600" height="1000" alt="The finder's page learning how the mount moves, with the Sun just in view" loading="lazy"></a><div><h3>Learns your mount</h3><p>Two short test slews show which way the Sun or the Moon moves in the picture, so it works however the camera sits on the scope. If the scope has changed sides since, it notices and learns again. A meridian flip while it's holding: not tested yet.</p></div></article>
-      <article class="feat"><a class="shot zoom" href="img/feat-centring.jpg?v=2" aria-label="Show larger: The finder's page lining the Sun up on its target, zoomed in"><img src="img/feat-centring.jpg?v=2" width="1600" height="1000" alt="The finder's page lining the Sun up on its target, zoomed in" loading="lazy"></a><div><h3>Centres it, and keeps it centred</h3><p>It brings the Sun or the Moon to the spot you chose in your main camera, then leaves the mount alone until it has drifted about 5′, and brings it back. If a branch or cloud gets in the way, it waits and carries on by itself. It isn't a fine guider: line your frames up when you stack them, as usual.</p></div></article>
-      <article class="feat"><a class="shot zoom" href="img/feat-ready.jpg?v=2" aria-label="Show larger: Ready, with the Sun, Moon and Planets buttons and Find the Sun"><img src="img/feat-ready.jpg?v=2" width="1600" height="1000" alt="Ready, with the Sun, Moon and Planets buttons and Find the Sun" loading="lazy"></a><div><h3>Run from your phone</h3><p>The camera serves its own page: the live view, what it's doing and one button, with everything else in Settings, and a red Night view. Press Find once, and it does the rest.</p></div></article>
-      <article class="feat wide" id="night"><a class="shot zoom" href="img/feat-moon.jpg?v=2" aria-label="Show larger: The finder's page at night, with the Moon centred"><img src="img/feat-moon.jpg?v=2" width="1600" height="1000" alt="The finder's page at night, with the Moon centred" loading="lazy"></a><div><h3>The Moon and planets too</h3><p>After sunset, take the solar film cap off the finder and the solar filter off the main scope, then choose <b>Moon</b> or <b>Planets</b>. It centres the Moon and holds it. It centres a planet in your main camera, then leaves the mount to its own tracking, and moves the planet back only if it drifts more than 10′ (not tested yet). The Moon, Jupiter and Mars work through an ASIAIR. Venus, Saturn and close-ups through a long scope: not tested yet.</p></div></article>
-      <article class="feat wide"><a class="shot zoom" href="img/feat-mount.jpg?v=2" aria-label="Show larger: The finder's Mount and Wi-Fi settings: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)"><img src="img/feat-mount.jpg?v=2" width="1600" height="1000" alt="The finder's Mount and Wi-Fi settings: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)" loading="lazy"></a><div><h3>Made for your GoTo mount</h3><p>Designed for any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi: ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver. On a Windows PC it's made to work alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder keeps the Sun centred. Works with a ZWO AM3N through an ASIAIR. Everything else here: not tested yet on a real mount.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-finding.jpg?v=2" width="1600" height="1000" alt="The finder's page while it finds the Sun: the mount is moving, nothing to do" loading="lazy"></div><div><h3>Goes there by itself</h3><p>It reads the site and the time from the mount's driver or the ASIAIR, works out where the Sun, the Moon or the planet is and slews there. If it isn't in view, it searches around it. No GPS, compass or plate solving needed.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-calibrating.jpg?v=2" width="1600" height="1000" alt="The finder's page learning how the mount moves, with the Sun just in view" loading="lazy"></div><div><h3>Learns your mount</h3><p>Two short test slews show which way the Sun or the Moon moves in the picture, so it works however the camera sits on the scope. If the scope has changed sides since, it notices and learns again. A meridian flip while it's holding: not tested yet.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-centring.jpg?v=2" width="1600" height="1000" alt="The finder's page lining the Sun up on its target, zoomed in" loading="lazy"></div><div><h3>Centres it, and keeps it centred</h3><p>It brings the Sun or the Moon to the spot you chose in your main camera, then leaves the mount alone until it has drifted about 5′, and brings it back. If a branch or cloud gets in the way, it waits and carries on by itself. It isn't a fine guider: line your frames up when you stack them, as usual.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-ready.jpg?v=2" width="1600" height="1000" alt="Ready, with the Sun, Moon and Planets buttons and Find the Sun" loading="lazy"></div><div><h3>Run from your phone</h3><p>The camera serves its own page: the live view, what it's doing and one button, with everything else in Settings, and a red Night view. Press Find once, and it does the rest.</p></div></article>
+      <article class="feat wide" id="night"><div class="shot"><img src="img/feat-moon.jpg?v=2" width="1600" height="1000" alt="The finder's page at night, with the Moon centred" loading="lazy"></div><div><h3>The Moon and planets too</h3><p>After sunset, take the solar film cap off the finder and the solar filter off the main scope, then choose <b>Moon</b> or <b>Planets</b>. It centres the Moon and holds it. It centres a planet in your main camera, then leaves the mount to its own tracking, and moves the planet back only if it drifts more than 10′ (not tested yet). The Moon, Jupiter and Mars work through an ASIAIR. Venus, Saturn and close-ups through a long scope: not tested yet.</p></div></article>
+      <article class="feat wide"><div class="shot"><img src="img/feat-mount.jpg?v=2" width="1600" height="1000" alt="The finder's Mount and Wi-Fi settings: moves the mount with an ASIAIR, a PC (ASCOM Alpaca) or INDI (StellarMate, Astroberry, Ekos)" loading="lazy"></div><div><h3>Made for your GoTo mount</h3><p>Designed for any equatorial GoTo mount that your ASIAIR, INDI rig (StellarMate, Astroberry, Ekos) or Windows ASCOM driver can control, over Wi-Fi: ZWO AM mounts, Sky-Watcher (EQMOD or GSServer), iOptron, Celestron and others with an ASCOM or INDI driver. On a Windows PC it's made to work alongside N.I.N.A. (or SharpCap): they share the same ASCOM mount driver, so you image in N.I.N.A. while the finder keeps the Sun centred. Works with a ZWO AM3N through an ASIAIR. Everything else here: not tested yet on a real mount.</p></div></article>
     </div>
   </div>
 </section>
@@ -520,7 +511,6 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 
 </main>
 
-<dialog id="zoom" aria-label="Larger drawing"><img alt=""><div class="zbar"><span id="zoomCap"></span><button type="button" id="zoomClose" aria-label="Close">×</button></div></dialog>
 
 <section id="faq">
   <div class="wrap">
@@ -583,19 +573,6 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     st.querySelector(".dlg-x").addEventListener("click", () => st.close());
     st.addEventListener("click", e => { if (e.target === st) st.close(); });
   }
-  const d = document.getElementById("zoom");
-  if (!d || typeof d.showModal !== "function") return;
-  const img = d.querySelector("img"), cap = document.getElementById("zoomCap");
-  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
-    e.preventDefault();
-    img.src = a.href; img.alt = a.querySelector("img").alt;
-    const fc = a.closest("figure"); cap.textContent = fc ? fc.querySelector("figcaption").textContent : "";
-    d.showModal(); d.scrollTop = 0;
-  }));
-  const close = () => d.close();
-  document.getElementById("zoomClose").addEventListener("click", close);
-  img.addEventListener("click", close);
-  d.addEventListener("click", e => { if (e.target === d) close(); });
 })();
 </script>
 <script>
