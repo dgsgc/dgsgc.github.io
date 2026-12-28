@@ -121,6 +121,12 @@ tool's colour) and `--fbt` (text on it). The form posts `kind=feedback` and the 
 `stc`, `adc`, `asd`, `sft`) to the interest-form Worker (`tools/interest-form/` in the private
 astro-guiding-monitor repo), which emails the owner. A new tool needs its id added to the Worker's `TOOLS`.
 
+## Pictures and zoom (28 Dec 2026)
+
+Feature pictures never zoom, and nor do the cropped step pictures in "A night with it": no button, no tap to enlarge.
+Crop each one so it makes sense by itself at phone width. Wiring drawings, diagrams, checklists and the
+step pictures in the guides keep their zoom.
+
 ## Install tabs (28 Dec 2026)
 
 Where a page offers the same thing for several systems (Mac, Windows, NAS…), show one at a time in tabs, with the
