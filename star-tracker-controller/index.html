@@ -412,7 +412,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 <section id="sa" class="route">
   <div class="wrap" id="build"><span id="build-sa"></span><span id="usb"></span>
     <h2>Full control: the original Star Adventurer</h2>
-    <p class="muted">The build used under the stars. The Pi talks to the mount through its own mini-USB port. Do it in two steps: USB first, then add the Dec motor when you're ready.</p>
+    <p class="muted">The Pi talks to the mount through its own mini-USB port. Do it in two steps: USB first, then add the Dec motor when you're ready.</p>
     <div class="opts">
       <div class="card"><span class="step">Step 1</span><h3>USB only</h3><ul><li>A USB hub, or a USB hub HAT (any make for the Zero 2 W), for the camera and the mount, and a mini-USB <b>data</b> lead (a charge-only lead won't work).</li><li>Sky-Watcher's Advanced firmware 3.130 on the mount, put on once from a Windows PC.</li><li>The rig turns RA for polar alignment and Go to, dithers in RA and parks. It tells you how far to turn Dec by hand.</li></ul></div>
       <div class="card"><span class="step">Step 2</span><h3>Add the Dec motor</h3><ul><li>A 28BYJ-48 motor (5 V) with a ULN2003 driver board, a 200 mm GT2 belt, a 20-tooth pulley on the motor and a printed 60-tooth pulley on the Dec slow-motion shaft.</li><li>Full Go to on both axes, and Dec dithers.</li><li><b>Shoot the whole plan</b> goes to each mosaic panel in turn and shoots it.</li></ul></div>
@@ -476,7 +476,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 ~/star-tracker-controller/venv/bin/python ~/star-tracker-controller/tools/camera_check.py
 sudo systemctl start star-tracker-controller</code></pre>
     <p class="small">It tells you what works, ready to paste into a <a href="https://github.com/dgsgc/star-tracker-controller/issues/new?template=camera-report.yml">camera report</a>. On a camera that isn't a Canon, add <code>--try-bulb</code> to the middle line to try one real 2-second exposure.</p>
-    <p class="small">Running the installer again updates it and keeps your settings. Want to try it first? It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p>
+    <p class="small">Running the installer again updates it and keeps your settings: <a href="https://github.com/dgsgc/star-tracker-controller/releases/latest">what's new in the latest version</a>. Want to try it first? It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p>
     <figure class="diag"><a class="zoom" href="img/checklist.svg"><img src="img/checklist.svg" width="1120" height="470" alt="Checklist for the camera and the tracker before a night" loading="lazy"></a><figcaption>Before each night: the camera and tracker settings that matter.</figcaption></figure>
   </div>
 </section>
