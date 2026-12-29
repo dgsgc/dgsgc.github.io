@@ -1,7 +1,7 @@
 // The pages. Everything they show comes from live.mjs: seven nights (N), the hours, the moons, the Sun now and what's coming up.
 import { H, differ } from './engine.mjs';
 import { live, start, setPlace, dropPlace, starPlace, follow, setModel, usePlace, saveNight, inApp } from './live.mjs';
-import { findPlace, MODELS, REGIONS, regionOf } from './forecast.mjs';
+import { findPlace, listFor, MODELS, REGIONS, regionOf } from './forecast.mjs';
 import { covered, newest, failed, frames, paint } from './clouds.mjs';
 let N, PREV, HOURS, NOW, MADE, MOONS, SOON, SUN;
 const take = () => ({ N, PREV, HOURS, NOW, MADE, MOONS, SOON, SUN } = live);
@@ -267,7 +267,7 @@ function table(n, now, day) {
   return `<table class="hours"><thead><tr>${COLS.map(([name, unit, d]) => `<th scope="col"><button class="tip" aria-haspopup="dialog" aria-label="${name}, ${unit}. Show the key">${icon(d)}</button></th>`).join('')}</tr></thead><tbody>${hs.map((h, i) => {
     const isNow = now >= h.t && now < h.t + H, on = opened === h.t, k = d(Math.max(h.t, now || 0));
     return date(h, i) + `<tr class="h${isNow ? ' now' : ''}${on ? ' on' : ''}${k}" data-h="${h.t}"><td><button aria-expanded="${on}">${isNow ? 'Now' : hm(h.t)}</button></td>${cell(cover(h), h.cloud)}${cell(wet(h), h.chance ?? '–')}${cell(windy(h), h.wind)}${cell(dewy(h), h.hum)}${!inApp ? '' : h.see ? cell(steady(h), stars(h)) : cell('na', '–')}<td>${deg(h.air)}</td></tr>`
-      + (on ? `<tr class="more${k}"><td colspan="${COLS.length}"><dl>${[['Low cloud', per(h.low)], ['Mid cloud', per(h.mid)], ['High cloud', per(h.high)], ['Gusts', h.gust === null ? '–' : h.gust + '<small> mph</small>'], ['Dew point', deg(h.air - h.gap)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></td></tr>` : '')
+      + (on ? `<tr class="more${k}"><td colspan="${COLS.length}"><dl>${[...h.low === null ? [] : [['Low cloud', per(h.low)], ['Mid cloud', per(h.mid)], ['High cloud', per(h.high)]], ['Gusts', h.gust === null ? '–' : h.gust + '<small> mph</small>'], ['Dew point', deg(h.air - h.gap)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></td></tr>` : '')
       + evs.filter((e) => e[0] >= h.t && e[0] < h.t + H).map((e) => `<tr class="ev${d(e[0])}"><td colspan="${COLS.length}"><b>${hm(e[0])}</b> ${e[1]}</td></tr>`).join('');
   }).join('')}</tbody></table>`;
 }
@@ -292,7 +292,7 @@ function play(on) { clearInterval(playing); playing = 0; const b = app.querySele
 // Settings: the Night view (red on black) and which forecast to use.
 const isRed = () => document.documentElement.dataset.theme === 'night';
 const gear = '<button class="icon gear" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM9 14.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';     // the suite's settings icon
-const settings = () => `<div class="rows"><label class="row"><div><b>Night view</b><small>Red on black, to keep your night vision</small></div><input class="sw" type="checkbox" role="switch" data-red ${isRed() ? 'checked' : ''}></label></div><h3 class="cap" id="fm">Forecast model for ${REGIONS[regionOf(live.place)][0]}</h3><div class="rows models" role="group" aria-labelledby="fm">${REGIONS[regionOf(live.place)][1].map((k) => { const [name, from, nights] = MODELS[k]; return `<button class="row" data-model="${k}" aria-pressed="${k === live.model}"><div><b>${name}</b><small>${from}, ${nights} nights</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button>`; }).join('')}</div>`;
+const settings = () => `<div class="rows"><label class="row"><div><b>Night view</b><small>Red on black, to keep your night vision</small></div><input class="sw" type="checkbox" role="switch" data-red ${isRed() ? 'checked' : ''}></label></div><h3 class="cap" id="fm">Forecast model for ${REGIONS[regionOf(live.place)][0]}</h3><div class="rows models" role="group" aria-labelledby="fm">${listFor(live.place).map((k) => { const [name, from, nights] = MODELS[k]; return `<button class="row" data-model="${k}" aria-pressed="${k === live.model}"><div><b>${name}</b><small>${from}, ${nights} nights</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button>`; }).join('')}</div>`;
 // Where everything comes from, as each licence asks, and what leaves the phone. The links open in the browser.
 const SITE = 'https://astroimagingtools.com/astro-weather-forecast/', out = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 const SOURCES = [

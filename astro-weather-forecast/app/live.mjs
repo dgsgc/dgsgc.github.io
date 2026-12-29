@@ -1,7 +1,7 @@
 // Keeps everything the pages show up to date: the place, the forecast (kept on the device, so the last one still shows without a connection) and the sums made from them.
 import { work, moons, clockFor } from './engine.mjs';
 import { coming } from './coming.mjs';
-import { forecast, cacheKey, REGIONS, regionOf } from './forecast.mjs';
+import { forecast, cacheKey, listFor, regionOf } from './forecast.mjs';
 import { sunNow } from './sun.mjs';
 import { widgetFeed } from './widget.mjs';
 import * as clouds from './clouds.mjs';
@@ -12,7 +12,7 @@ const MIN = 60e3, load = (k) => { try { return JSON.parse(localStorage.getItem(k
 const PLACES = load('places') ?? [load('place')].filter(Boolean).map((p) => ({ ...p, fav: true }));
 // The model chosen for each region; its default until one is.
 let picked = load('models') ?? (load('model') ? { europe: load('model') } : {});
-const modelFor = (p) => { const r = regionOf(p), list = REGIONS[r][1]; return list.includes(picked[r]) ? picked[r] : list[0]; };
+const modelFor = (p) => { const r = regionOf(p), list = listFor(p); return list.includes(picked[r]) ? picked[r] : list[0]; };
 export const live = { places: PLACES, place: PLACES.find((p) => p.fav) ?? PLACES[0] ?? null, get model() { return modelFor(this.place); }, SOON: [], SUN: null, busy: false, wantSun: () => sun(), wantClouds: () => sky() };
 let wx = load('forecast'), changed = () => {}, tried = 0, sunAt = 0, sunBusy = false, night = null;
 const key = (p) => `${p.lat},${p.lon}`, wanted = () => cacheKey(live.place, live.model), seen = {};     // seen: each model's latest, so going back to one is instant
