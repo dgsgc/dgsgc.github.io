@@ -11,6 +11,7 @@ facts and requests for their pages. This file is the map.
 | Suite home `/`, plus `robots.txt`, `sitemap.xml`, `img/og.jpg`, `404.html` | this repo | push to `main` (GitHub Pages, custom domain in `CNAME`) | all tool projects |
 | Old-address forwards: `astro-mosaic-planner/`, `asiair-mosaic-planner/` (and `404.html` for any page under them), `tracker-pilot/`; short link `arm/` → `astro-rig-monitor/` (10 Dec 2026) | this repo | push to `main` | — |
 | Astro Session Downloader (ASD) `/astro-session-downloader/` | this repo | push to `main` | ASD project |
+| Astro Weather Forecast (AWF) `/astro-weather-forecast/`, with `app/` (browser version), `support/`, `privacy/` | this repo | push to `main` | Weather Forecast project; `app/` is a copy of the folder it sends, never edited here |
 | Solar system Finder & Tracker (SFT) `/solar-finder-tracker/` | this repo | push to `main` | Solar Finder project |
 | SFT user guide `/solar-finder-tracker/guide/` | this repo | push to `main` | Solar Finder project; the full setup and use guide (the project page only has a short How you use it) |
 | SFT build guide `/solar-finder-tracker/build/` | this repo | push to `main` | Solar Finder project; split from the user guide (owner, 13 Dec 2026): print files, solar filter, firmware installer (a copy of the project page's), focus |
@@ -45,7 +46,7 @@ Things to keep in step when they change:
   Windows) is the main ASIAIR route, and the pages say the planner only ever adds plans.
   When Mac signing lands and when the N.I.N.A. plugin joins N.I.N.A.'s plugin list, the
   first-open and install wording on both pages changes (the ATP project has the list).
-- **Sitemap** lists 20 pages (ARM and ATP help pages added 12 Dec 2026, ADC case mockup, SFT build guide and SFT 3D view 13 Dec); add any new page to it.
+- **Sitemap** listed 20 pages on 13 Dec 2026 (ARM and ATP help pages added 12 Dec 2026, ADC case mockup, SFT build guide and SFT 3D view 13 Dec); add any new page to it (SFT and AWF help and privacy pages added 29 Dec).
 - **Google Search Console** (7 Dec 2026): Domain property for astroimagingtools.com, verified by a `google-site-verification` TXT record at Cloudflare (keep it), sitemap submitted as the full address. No analytics or cookies on any page (owner: no cookie banners).
 - **Structured data** (7 Dec 2026): a JSON-LD `SoftwareApplication` block after the canonical link on the ARM, ATP, STC, ADC and ASD pages, and `WebSite` on the home page; its description copies the page's meta description, so update both together.
 - **404 page** lists the tools: keep it in step with the home page's tools.
@@ -59,9 +60,10 @@ Things to keep in step when they change:
 | Star Tracker Controller | STC | `#5b8ff0` | | camera with a star |
 | Automatic Dew Controller | ADC | `#62c3e6` | `#04161d` | drop in a circle |
 | Astro Session Downloader | ASD | `#a98bf0` | `#140d26` | arrow into a tray, with a star |
+| Astro Weather Forecast | AWF | `#9db0f2` | `#10142a` | cloud and telescope |
 | Solar system Finder & Tracker | SFT | `#f2802e` (`#c4560e` on light) | `#1a0c02` | finder brackets, half Sun and half Moon |
 
-Menu order of short names (owner, 24 Dec 2026: apps, then hardware builds, as on the home page): ARM · ATP · ASD · STC · ADC · SFT. Footer GitHub lists follow it too. The icons' SVG and the rest of the
+Menu order of short names (owner, 24 Dec 2026: apps, then hardware builds, as on the home page): ARM · ATP · ASD · AWF · STC · ADC · SFT. Footer GitHub lists follow it too. The icons' SVG and the rest of the
 look are in [design/README.md](design/README.md) and [design/suite.css](design/suite.css), the
 master copy. Each tool keeps its own copy of the colours (they must work offline): change the
 master first, then copy on.
@@ -163,3 +165,4 @@ master first, then copy on.
 - After a push, wait until the live file has changed, then check the live page.
 
 - **Unlisted downloads** (`/downloads/`, owner, 16 Dec 2026): files for testers, linked from no page or sitemap (still visible in the public repo). `tracker-probe.zip` from the Star Tracker Controller chat (Windows USB probe, read-only); replace it when that chat sends a new copy. `wifi-probe.zip` (26 Dec 2026, same chat): the same for Wi-Fi mounts.
+- AWF (on the home page since 29 Dec 2026, owner; marked In development): not open source, so no GitHub link, and the home page says "all but the forecast". The home page shows the four apps two by two, then the three builds. When the App Store app is out: store link and badge, and ask about the In development mark.

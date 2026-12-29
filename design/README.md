@@ -28,7 +28,7 @@ layout and were not restyled.
 ## Colours, type and shape
 
 - **Dark** everywhere; the planner also has the light version when the computer is in light mode.
-- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (`#2f6fdf` on light backgrounds), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), and Solar system Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). All of them are variables in suite.css. It's used for
+- **Each tool has its own colour:** the monitor green `#4fb06d`, the planner teal `#3bb3a1`, Star Tracker Controller blue `#5b8ff0` (`#2f6fdf` on light backgrounds), Automatic Dew Controller sky blue `#62c3e6` (text on it `#04161d`), Astro Session Downloader violet `#a98bf0` (text on it `#140d26`), Astro Weather Forecast periwinkle `#9db0f2` (text on it `#10142a`), and Solar system Finder & Tracker orange `#f2802e` (`#c4560e` on light backgrounds; text on it `#1a0c02` on dark, white on light). All of them are variables in suite.css. It's used for
   the tool's icon and name, its main button, progress bars and focus rings. Everything else is neutral.
 - **States:** OK `#4fb06d`, warning `#f0a530`, problem and Stop `#ef6a62`.
 - **Guiding levels** (OK, warn, alert, RA, Dec) are the same on the monitor's web page, the morning
@@ -90,6 +90,12 @@ Astro Session Downloader, a down arrow into a tray, with a star:
 
 ```html
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 19v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 4v15M10 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 2.2l1.06 2.74 2.74 1.06-2.74 1.06-1.06 2.74-1.06-2.74-2.74-1.06 2.74-1.06z" fill="currentColor"/></svg>
+```
+
+Astro Weather Forecast, a cloud and a telescope:
+
+```html
+<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(-1.200 -5.300) scale(.62)" stroke-width="4.100" d="M9.5 27.5a5.8 5.8 0 0 1-.6-11.5 7.8 7.8 0 0 1 15 1.7A5 5 0 0 1 23.5 27.5z"/><g transform="translate(18.6 17.2) rotate(-28) scale(1.08)" fill="currentColor" stroke="none"><rect x="-7.600" y="-3.100" width="9.200" height="6.200" rx="1.100"/><rect x="2.300" y="-4.500" width="6.300" height="9" rx="1.300"/><rect x="-10.800" y="-1.500" width="4" height="3" rx=".900"/></g><path d="M17.300 21.500L12.800 29.700M18.900 21.500L23.400 29.700"/></svg>
 ```
 
 Solar system Finder & Tracker, the Sun in a finder's corner brackets:

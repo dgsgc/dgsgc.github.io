@@ -24,6 +24,7 @@
   --tracker: #5b8ff0;  --on-tracker: #0b0e12;   /* Star Tracker Controller (#2f6fdf on light backgrounds) */
   --dew: #62c3e6;      --on-dew: #04161d;       /* Automatic Dew Controller */
   --downloader: #a98bf0; --on-downloader: #140d26; /* Astro Session Downloader */
+  --forecast: #9db0f2; --on-forecast: #10142a;  /* Astro Weather Forecast */
   --solar: #f2802e;    --on-solar: #1a0c02;     /* Solar system Finder & Tracker (#c4560e on light backgrounds, white text on it) */
   --accent: var(--monitor); --on-accent: var(--on-monitor);   /* set per tool */
   --sel: rgba(79,176,109,.14);   /* the accent at 14 %: pressed pads, picked rows */
