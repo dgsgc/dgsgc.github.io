@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta property="og:title" content="AWF: Astro Weather Forecast">
 <meta property="og:description" content="A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.">
-<meta property="og:image" content="https://astroimagingtools.com/astro-weather-forecast/img/og.jpg">
+<meta property="og:image" content="https://astroimagingtools.com/astro-weather-forecast/img/og.jpg?v=2">
 <meta property="og:url" content="https://astroimagingtools.com/astro-weather-forecast/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Astro imaging tools">
@@ -24,7 +24,7 @@
  "alternateName": "AWF",
  "description": "A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.",
  "url": "https://astroimagingtools.com/astro-weather-forecast/",
- "image": "https://astroimagingtools.com/astro-weather-forecast/img/og.jpg",
+ "image": "https://astroimagingtools.com/astro-weather-forecast/img/og.jpg?v=2",
  "applicationCategory": "WeatherApplication",
  "operatingSystem": "Web browser, Android, iOS 17, iPadOS 17",
  "isAccessibleForFree": true,
@@ -386,15 +386,14 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 .awf-hero .handset { width: 36%; }
 .awf-hero .handset .screen { aspect-ratio: 1320 / 2868; }
 @media (max-width: 900px) { .awf-hero { grid-template-columns: minmax(0, 1fr); gap: 34px; } .awf-hero .devices { max-width: 500px; width: 100%; margin: 0 auto; } }
-.feats.three { grid-template-columns: repeat(3, 1fr); }
+.feats.three { grid-template-columns: repeat(4, 1fr); gap: 30px 20px; }
 .feats.three .feat .shot { aspect-ratio: 1320 / 1265; }
 @media (max-width: 900px) { .feats.three { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .feats.three { grid-template-columns: 1fr; } }
-.minis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 30px; }
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
 .mini { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; }
 .mini h3 { font-size: 16px; } .mini p { margin: 0; color: var(--text2); font-size: 15px; }
-@media (max-width: 1000px) { .minis { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 520px) { .minis { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .minis { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -415,8 +414,8 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <p class="muted">Free, for iPhone, iPad, Android and computers.</p>
   </div>
   <div class="devices">
-    <div class="tablet"><div class="screen"><img src="img/tablet.jpg" width="1100" height="1467" alt="AWF on an iPad: tonight, the clouds, the nights ahead, planets, the Sun and what's coming up"></div></div>
-    <div class="handset"><div class="screen"><img src="img/phone.jpg" width="620" height="1347" alt="AWF on an iPhone: tonight is partly clear, with 5 of 12 hours clear"></div></div>
+    <div class="tablet"><div class="screen"><img src="img/tablet.jpg?v=2" width="1100" height="1467" alt="AWF on an iPad: tonight, the clouds, the nights ahead, planets, the Sun and what's coming up"></div></div>
+    <div class="handset"><div class="screen"><img src="img/phone.jpg?v=2" width="620" height="1347" alt="AWF on an iPhone: tonight is partly clear, with 5 of 12 hours clear"></div></div>
   </div>
 </div>
 
@@ -424,14 +423,16 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <div class="wrap">
     <h2>Features</h2>
     <div class="feats three">
-      <article class="feat"><div class="shot"><img src="img/feat-tonight.jpg" width="1000" height="958" alt="Tonight on AWF: partly clear, 5 of 12 hours, with a coloured bar for each condition" loading="lazy"></div><div><h3>Tonight at a glance</h3><p>How many clear, dark hours you'll get, with a bar each for cloud, rain, the Moon, wind, dew and seeing.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-tonight.jpg?v=2" width="1000" height="958" alt="Tonight on AWF: partly clear, 5 of 12 hours, with a coloured bar for each condition" loading="lazy"></div><div><h3>Tonight at a glance</h3><p>How many clear, dark hours you'll get, with a bar each for cloud, rain, the Moon, wind, dew and seeing.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-hours.jpg" width="1000" height="958" alt="A night hour by hour, with cloud, rain, wind, dew, seeing and temperature figures" loading="lazy"></div><div><h3>Hour by hour</h3><p>Every figure for the next 24 hours, or for any night ahead, coloured good, fair or poor.</p></div></article>
-      <article class="feat"><div class="shot"><img src="img/feat-clouds.jpg" width="1000" height="958" alt="The Clouds page: a satellite cloud picture with a time slider" loading="lazy"></div><div><h3>Watch the clouds</h3><p>The latest satellite picture around you, the last few hours, and the forecast for the rest of the night. For most of Europe, Africa, the Middle East and eastern South America.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-clouds.jpg?v=2" width="1000" height="958" alt="The Clouds page: a satellite cloud picture with a time slider" loading="lazy"></div><div><h3>Watch the clouds</h3><p>The latest satellite picture around you, the last few hours, and the forecast for the rest of the night. For most of Europe, Africa, the Middle East and eastern South America.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-planets.jpg" width="1000" height="958" alt="Planets tonight: when each one is up and how high it gets" loading="lazy"></div><div><h3>Planets</h3><p>When each one is up and how high it gets, with Jupiter's and Saturn's moons.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-sun.jpg" width="1000" height="958" alt="The Sun page: 10 clear hours tomorrow, with the Sun&#x27;s height through the day" loading="lazy"></div><div><h3>The Sun</h3><p>Clear daytime hours, and today's sunspot, H-alpha and flare pictures.</p></div></article>
-      <article class="feat"><div class="shot"><img src="img/feat-night-view.jpg" width="1000" height="958" alt="The same page in Night view, all in red" loading="lazy"></div><div><h3>Night view</h3><p>Turns the whole app red to protect your night vision.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-night-view.jpg?v=2" width="1000" height="958" alt="The same page in Night view, all in red" loading="lazy"></div><div><h3>Night view</h3><p>Turns the whole app red to protect your night vision.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-places.jpg" width="1000" height="958" alt="The Places list: Sierra Nevada starred, with La Palma, Exmoor and Tucson saved" loading="lazy"></div><div><h3>Several places</h3><p>Save the places you observe from and switch between them. Your favourite opens first and, in the app, is on your widgets.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-widgets.jpg" width="1000" height="958" alt="The large widget on an iPhone: tonight is partly clear, with a coloured circle for each of the next 14 nights" loading="lazy"></div><div><h3>Home Screen widgets</h3><p>Tonight and the nights ahead, for iPhone and iPad, in three sizes.</p></div></article>
     </div>
-    <div class="minis"><div class="mini"><h3>The nights ahead</h3><p>Green, amber or red for each one, and the Moon. An outlined circle means the forecasts don't agree yet.</p></div><div class="mini"><h3>Coming up</h3><p>Meteor showers, conjunctions and planets at their best.</p></div><div class="mini"><h3>Home Screen widgets</h3><p>For iPhone and iPad, in three sizes.</p></div><div class="mini"><h3>Six forecast models</h3><p>Including ECMWF, the Met Office and an AI model. Choose the one that suits where you live.</p></div></div>
+    <div class="minis"><div class="mini"><h3>The nights ahead</h3><p>Green, amber or red for each one, and the Moon. An outlined circle means the forecasts don't agree yet.</p></div><div class="mini"><h3>Coming up</h3><p>Meteor showers, conjunctions and planets at their best.</p></div><div class="mini"><h3>Six forecast models</h3><p>The list suits your part of the world, and includes ECMWF, the Met Office and an AI model.</p></div></div>
     <p class="small" style="margin-top:22px">Pictures from the iPhone and iPad app. <a href="#versions">What the browser version leaves out</a>.</p>
     <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Never look at the Sun with your eyes, or through any telescope, finder or viewfinder, without a proper solar filter.</p></div></div>
   </div>
@@ -441,7 +442,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <div class="wrap">
     <h2>How you use it</h2>
     <ol class="steps">
-      <li><h3>Choose your place</h3><p>Use your approximate location, or type a town.</p></li>
+      <li><h3>Choose your place</h3><p>Use your approximate location, or type a town. Tap its name at the top to save more.</p></li>
       <li><h3>Look at tonight</h3><p>The colour tells you at once: green is good, amber is fair and red is poor.</p></li>
       <li><h3>Tap for more</h3><p><b>24h detail</b> shows it hour by hour. Tap a circle under Forecast for another night, or the Planets and Sun cards.</p></li>
       <li><h3>Make it yours</h3><p>Night view and the forecast model are in Settings, at the top right.</p></li>
