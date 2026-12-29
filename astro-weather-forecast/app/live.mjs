@@ -42,9 +42,9 @@ async function fetchNow(p, model) {
 }
 async function sun(force) {     // the Sun's photos and figures, only while its page is open
   if (sunBusy || (!force && Date.now() - sunAt < 15 * MIN)) return; sunBusy = true; const s = await sunNow(force, (p) => { if (!live.SUN) { live.SUN = p; changed(); } }); live.SUN = s; sunAt = Date.now(); sunBusy = false; changed(); }
-// The cloud map: the newest satellite picture for the home page; with the full map open, the three hours before it and the forecast to come.
-async function sky(force) { const v = location.hash.slice(1), p = live.place; if (!p || document.hidden || !['', 'clouds'].includes(v)) return; const full = v === 'clouds';
-  await Promise.all([clouds.look(p, false, force).then((x) => { if (x) changed(); return full && clouds.look(p, true); }).then((x) => { if (x) changed(); }), full && clouds.ahead(p, live.model).then((x) => { if (x) changed(); })]); }
+// The cloud map: the newest satellite picture for the home page; with the full map open, the three hours before it as well.
+async function sky(force) { const v = location.hash.slice(1), p = live.place; if (!p || document.hidden || !['', 'sun', 'clouds'].includes(v)) return; const full = v === 'clouds';
+  await clouds.look(p, false, force).then((x) => { if (x) changed(); return full && clouds.look(p, true); }).then((x) => { if (x) changed(); }); }
 // Pulling down in the app: fetch it all again now. If it can't, the home page says so for a few seconds and keeps the last forecast.
 globalThis.awfRefresh = async () => { const [ok] = await Promise.all([refresh(true), /^#sun\d*$/.test(location.hash) && sun(true), sky(true)]);
   if (!ok) { live.note = 'Couldn’t update'; changed(); setTimeout(() => { live.note = ''; changed(); }, 5000); } return ok; };

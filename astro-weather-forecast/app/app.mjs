@@ -193,7 +193,7 @@ const spots = () => { if (!SUN) return '<h3 class="cap">Sun now</h3><div class="
 const sunFirst = () => NOW > N[0].set ? 1 : 0;     // after sunset, on to tomorrow
 function sunPage(i) {
   const n = N[i], first = sunFirst(), now = NOW >= n.light.rise && NOW <= n.light.set ? NOW : 0, c = sunny(n), name = i > first ? dn(n) : dayName(n);
-  return two(`<div class="card"><div class="tn"><b>${name}</b><span>${new Date(n.noon).toLocaleDateString('en-GB', { ...(i === first && { weekday: 'short' }), day: 'numeric', month: 'long', timeZone: 'UTC' })}</span></div><div class="count ${c && c >= Math.min(3, n.light.hours.filter((h) => ahead(h) && h.t + H / 2 < n.light.set).length) ? 'good' : c ? 'some' : ''}"><h2>${noSun(n) ? 'No forecast yet' : `${c || 'No'} clear hour${c === 1 ? '' : 's'}`}</h2>${i === first ? `<button class="day24" data-go="sunhours" aria-label="${name}, hour by hour">Hourly${chev}</button>` : ''}</div>${sunSky(n, now)}</div>`
+  return two(`<div class="card"><div class="tn"><b>${name}</b><span>${new Date(n.noon).toLocaleDateString('en-GB', { ...(i === first && { weekday: 'short' }), day: 'numeric', month: 'long', timeZone: 'UTC' })}</span></div><div class="count ${c && c >= Math.min(3, n.light.hours.filter((h) => ahead(h) && h.t + H / 2 < n.light.set).length) ? 'good' : c ? 'some' : ''}"><h2>${noSun(n) ? 'No forecast yet' : `${c || 'No'} clear hour${c === 1 ? '' : 's'}`}</h2>${i === first ? `<button class="day24" data-go="sunhours" aria-label="${name}, hour by hour">Hourly${chev}</button>` : ''}</div>${sunSky(n, now)}</div>${i === first && now ? cloudCard() : ''}`
     + (i === first ? `<h3 class="cap">Forecast</h3><div class="slide">${N.map((n, j) => j <= first ? '' : `<button data-go="sun${j}" aria-label="${dn(n)}: ${LOOK[sunKind(n)][1]}${n.light.unsure ? ' (less certain)' : ''}, ${sunny(n)} clear hours of daylight"><b>${dd(n, j)}</b><span class="${LOOK[sunKind(n)][0]}${n.light.unsure ? ' un' : ''}">${icon({ c: SUNNY, few: SOMESUN, windy: col('Wind')[2], no: CROSS, none: DASH }[sunKind(n)])}</span><small>${sunny(n)}h</small></button>`).join('')}</div>` : ''),
     (i === first ? spots() : '<h3 class="cap">Hour by hour</h3>' + table(n, now, light(n))));
 }
@@ -271,18 +271,18 @@ function table(n, now, day) {
       + evs.filter((e) => e[0] >= h.t && e[0] < h.t + H).map((e) => `<tr class="ev${d(e[0])}"><td colspan="${COLS.length}"><b>${hm(e[0])}</b> ${e[1]}</td></tr>`).join('');
   }).join('')}</tbody></table>`;
 }
-// The cloud map. On the home page a strip of the newest satellite picture; a tap opens it all: three hours of pictures, then the forecast to sunrise, on one slider.
+// The cloud map. On the home page a strip of the newest satellite picture; a tap opens it all: three hours of pictures, then the next hour as the clouds are moving, on one slider. Also on the Sun page while the Sun is up.
 const mapTime = (t) => hm(live.toLocal(t)), stale = (t) => NOW - live.toLocal(t) > 1.5 * H;
 const cloudCard = () => { const p = live.place, t = newest(p); return !covered(p) ? '' : `<button class="card cw" data-go="clouds" aria-label="Clouds${t ? `, satellite picture from ${mapTime(t)}` : ''}. Open the map"><span class="cm"><canvas width="686" height="686" data-map></canvas><i></i></span><span class="ft"><b>Clouds</b><small${t && stale(t) ? ' class="old"' : ''}>${t ? mapTime(t) : failed(p) ? 'No picture right now' : ''}</small>${chev}</span></button>`; };
 let mapAt = null, playing = 0;     // the moment shown (none: the newest picture), and the timer while it plays
-const mapFrames = () => frames(live.place, live.model, live.toReal(N[0].rise), Date.now()), mapIndex = (f) => { const t = mapAt ?? newest(live.place), i = f.findLastIndex((x) => x[0] <= t); return Math.max(0, i); };
+const mapFrames = () => frames(live.place, Date.now()), mapIndex = (f) => { const t = mapAt ?? newest(live.place), i = f.findLastIndex((x) => x[0] <= t); return Math.max(0, i); };
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg>';
 function cloudPage() {
   const f = mapFrames(), i = mapIndex(f), last = f.length - 1, real = live.toReal(NOW), k = f.findLastIndex((x) => x[0] <= real), z = f[k + 1], cut = Math.max(0, f.findLastIndex((x) => x[1] === 'Satellite')) / (last || 1);
   const at = k < 0 ? 0 : (k + (z ? (real - f[k][0]) / (z[0] - f[k][0]) : 0)) / (last || 1);     // where Now falls between two pictures
   return `<div class="card mo cl"><div class="tn"><b>${f[i] ? mapTime(f[i][0]) : failed(live.place) ? 'No pictures right now' : ''}</b><span>${f[i]?.[1] ?? ''}</span></div><div class="cm"><canvas width="686" height="686" data-map></canvas><i></i></div>
-  ${last > 0 ? `<div class="pl"><button data-play aria-label="${playing ? 'Pause' : 'Play'}">${playing ? PAUSE : PLAY}</button><div style="--at:${at};--cut:${cut}"><input type="range" min="0" max="${last}" value="${i}" data-clouds aria-label="Time" aria-valuetext="${mapTime(f[i][0])}, ${f[i][1]}"><s></s><div class="me"><span>${mapTime(f[0][0])}</span><b>Now</b><span>${at < .8 ? mapTime(f[last][0]) : ''}</span></div></div></div>` : ''}
-  <p class="pkey"><span><i class="k0"></i>Clear</span><span><i class="k1"></i>Cloud</span></p></div><p class="under">Contains modified EUMETSAT Meteosat data ${new Date().getFullYear()}</p>`;
+  ${last > 0 ? `<div class="pl"><button data-play aria-label="${playing ? 'Pause' : 'Play'}">${playing ? PAUSE : PLAY}</button><div style="--at:${at};--cut:${cut}"><input type="range" min="0" max="${last}" value="${i}" data-clouds aria-label="Time" aria-valuetext="${mapTime(f[i][0])}, ${f[i][1]}"><s></s><div class="me"><span>${mapTime(f[0][0])}</span><b>Now</b><span>${at < .82 ? mapTime(f[last][0]) : ''}</span></div></div></div>` : ''}
+  <p class="pkey"><span><i class="k0"></i>Clear</span><span><i class="k1"></i>Cloud</span></p></div><p class="under">Predicted carries on the last hour’s movement. Experimental.</p><p class="under">Contains modified EUMETSAT Meteosat data ${new Date().getFullYear()}</p>`;
 }
 const paintMaps = () => { for (const c of app.querySelectorAll('[data-map]')) { const f = mapFrames(); paint(c, c.closest('.cl') ? f[mapIndex(f)]?.[2] : f.findLast((x) => x[1] === 'Satellite')?.[2], live.place); } };
 function showMap(i) { const f = mapFrames(), c = app.querySelector('.cl'), x = f[i]; if (!c || !x) return; mapAt = x[0]; c.querySelector('.tn b').textContent = mapTime(x[0]); c.querySelector('.tn span').textContent = x[1]; const r = c.querySelector('input'); r.value = i; r.setAttribute('aria-valuetext', `${mapTime(x[0])}, ${x[1]}`); paintMaps(); }
@@ -306,23 +306,24 @@ const back = (title, to = '') => `<header><button class="icon back" data-go="${t
 // On an iPad or a computer the page's parts sit side by side; on a phone they follow each other.
 const two = (...parts) => `<div class="side">${parts.map((p) => `<div>${p}</div>`).join('')}</div>`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
-let shown = null;
+let shown = null, cloudsFrom = '';     // the Clouds page goes back to where it was opened from
 let stay = false;     // the arrows keep your place on the page
 function draw() {
   if (!live.place) return welcome();
   take(); const v = location.hash.slice(1), slid = app.querySelector('.slide')?.scrollLeft, same = v === shown;
   if (!same) { play(false); mapAt = null; }
+  if (!v || v === 'sun') cloudsFrom = v;
   if (v === 'planets' || /^[1-9]\d?$/.test(v)) cameFrom = v;
   if (!same) opened = v === '0' || v === 'sunhours' ? Math.floor(NOW / H) * H : null;
   app.className = ['0', 'planets', 'sunhours', 'settings', 'about', 'clouds'].includes(v) ? 'one' : '';
   if (v === '0') app.innerHTML = back('Next 24 hours') + table(N[0], NOW);
-  else if (v === 'clouds') { app.innerHTML = back('Clouds') + cloudPage(); live.wantClouds(); }
+  else if (v === 'clouds') { app.innerHTML = back('Clouds', cloudsFrom) + cloudPage(); live.wantClouds(); }
   else if (v === 'settings') app.innerHTML = back('Settings') + settings() + `<div class="rows more"><button class="row" data-go="about"><b>About, privacy and sources</b>${chev}</button></div>`;
   else if (v === 'about') app.innerHTML = back('About', 'settings') + about();
   else if (v === 'planets') { const n = N[0]; app.innerHTML = back('Planets tonight') + planetCards(n, NOW >= n.set && NOW <= n.rise ? NOW : 0); }
   else if (/^[a-z]+[1-6]?$/.test(v) && planetOn(v.replace(/\d/, ''), +v.replace(/\D/g, ''))?.best) { const i = +v.replace(/\D/g, ''), n = N[i], p = planetOn(v.replace(/\d/, ''), i); app.innerHTML = back(p.name, cameFrom) + planetPage(n, p, !i && NOW >= n.set && NOW <= n.rise ? NOW : 0); }
   else if (v === 'sunhours') { const n = N[sunFirst()]; app.innerHTML = back(`Sun, ${dayName(n).toLowerCase()}`, 'sun') + table(n, NOW >= n.light.rise && NOW <= n.light.set ? NOW : 0, light(n)); }
-  else if (/^sun\d*$/.test(v) && N[+v.slice(3)]) { const i = +v.slice(3) || sunFirst(); app.innerHTML = back('Sun', v === 'sun' ? '' : 'sun') + sunPage(i); live.wantSun(); }
+  else if (/^sun\d*$/.test(v) && N[+v.slice(3)]) { const i = +v.slice(3) || sunFirst(); app.innerHTML = back('Sun', v === 'sun' ? '' : 'sun') + sunPage(i); live.wantSun(); if (v === 'sun') live.wantClouds(); }
   else if (N[+v] && v) { const n = N[+v]; app.innerHTML = back('Forecast') + two(`<div class="card">${heading(n, dn(n) + ' night')}${sky(n)}</div>`, `<h3 class="cap">Hour by hour</h3>` + table(n), solar(n)); }
   else { const n = N[0], on = NOW >= n.set && NOW <= n.rise ? NOW : 0;     // by day the clock is all still to come, so no Now line
     const old = !MADE || NOW - MADE > 6 * H, day = Math.floor(NOW / 864e5) === Math.floor(MADE / 864e5) ? '' : short(MADE) + ', ';
