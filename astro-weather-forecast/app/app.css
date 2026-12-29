@@ -174,3 +174,5 @@ header button.mid { display: flex; align-items: center; justify-content: center;
 .where .go.alt { margin-top: 12px; padding: 0; border: 1px solid var(--line); background: none; color: var(--text); text-align: center; }
 .places .st { width: 40px; margin-left: -9px; flex: none; } .places .st svg { margin: 0 9px; stroke: var(--muted); stroke-width: 1.8; } .places .st[aria-pressed=true] svg { stroke: var(--accent); fill: var(--accent); } .where p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .where:has(.found:not(:empty)) :is(.places, .places + p) { display: none; }
+/* The guide */
+.gd .row { justify-content: flex-start; gap: 14px; } .gd .dot { width: 40px; height: 40px; flex: none; } .gd .dot svg { width: 21px; height: 21px; } .gk { padding: 4px 12px; }

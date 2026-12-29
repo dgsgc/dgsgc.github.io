@@ -293,6 +293,18 @@ function play(on) { clearInterval(playing); playing = 0; const b = app.querySele
 const isRed = () => document.documentElement.dataset.theme === 'night';
 const gear = '<button class="icon gear" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM9 14.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';     // the suite's settings icon
 const settings = () => `<div class="rows"><label class="row"><div><b>Night view</b><small>Red on black, to keep your night vision</small></div><input class="sw" type="checkbox" role="switch" data-red ${isRed() ? 'checked' : ''}></label></div><h3 class="cap" id="fm">Forecast model for ${REGIONS[regionOf(live.place)][0]}</h3><div class="rows models" role="group" aria-labelledby="fm">${listFor(live.place).map((k) => { const [name, from, nights] = MODELS[k]; return `<button class="row" data-model="${k}" aria-pressed="${k === live.model}"><div><b>${name}</b><small>${from}, ${nights} nights</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button>`; }).join('')}</div>`;
+// The guide: the real circles and the bars' own key, so they can't drift from what the pages show. Keep the words in step with circle(), word() and differ().
+const gdot = (k, un = '') => `<span class="dot ${LOOK[k][0]}${un}">${nightPic(k)}</span>`;
+const grow = ([pic, name, say]) => `<div class="row">${pic}<div><b>${name}</b><small>${say}</small></div></div>`;
+const guide = () => `<h3 class="cap">Circles</h3><div class="rows gd">${[
+  [gdot('c'), 'Clear', 'More than half the dark hours are clear'],
+  [gdot('few'), 'Partly clear', 'Half the dark hours or fewer are clear'],
+  [gdot('windy'), 'Clear but windy', 'Strong wind for most of the clear hours'],
+  [gdot('no'), 'Cloudy', 'No clear hours']].map(grow).join('')}</div>
+  <h3 class="cap">Solid or shaded</h3><div class="rows gd">${[
+  [gdot('c'), 'Solid', 'The forecast models agree'],
+  [gdot('c', ' un'), 'Shaded with a ring', 'Less certain: they disagree, or it’s too far ahead to compare']].map(grow).join('')}</div>
+  <h3 class="cap">Bars</h3><div class="card gk">${snapKey(N[0])}</div>`;
 // Where everything comes from, as each licence asks, and what leaves the phone. The links open in the browser.
 const SITE = 'https://astroimagingtools.com/astro-weather-forecast/', out = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 const SOURCES = [
@@ -315,10 +327,11 @@ function draw() {
   if (!v || v === 'sun') cloudsFrom = v;
   if (v === 'planets' || /^[1-9]\d?$/.test(v)) cameFrom = v;
   if (!same) opened = v === '0' || v === 'sunhours' ? Math.floor(NOW / H) * H : null;
-  app.className = ['0', 'planets', 'sunhours', 'settings', 'about', 'clouds'].includes(v) ? 'one' : '';
+  app.className = ['0', 'planets', 'sunhours', 'settings', 'guide', 'about', 'clouds'].includes(v) ? 'one' : '';
   if (v === '0') app.innerHTML = back('Next 24 hours') + table(N[0], NOW);
   else if (v === 'clouds') { app.innerHTML = back('Clouds', cloudsFrom) + cloudPage(); live.wantClouds(); }
-  else if (v === 'settings') app.innerHTML = back('Settings') + settings() + `<div class="rows more"><button class="row" data-go="about"><b>About, privacy and sources</b>${chev}</button></div>`;
+  else if (v === 'settings') app.innerHTML = back('Settings') + settings() + `<div class="rows more"><button class="row" data-go="guide"><b>Guide to the circles and bars</b>${chev}</button><button class="row" data-go="about"><b>About, privacy and sources</b>${chev}</button></div>`;
+  else if (v === 'guide') app.innerHTML = back('Guide', 'settings') + guide();
   else if (v === 'about') app.innerHTML = back('About', 'settings') + about();
   else if (v === 'planets') { const n = N[0]; app.innerHTML = back('Planets tonight') + planetCards(n, NOW >= n.set && NOW <= n.rise ? NOW : 0); }
   else if (/^[a-z]+[1-6]?$/.test(v) && planetOn(v.replace(/\d/, ''), +v.replace(/\D/g, ''))?.best) { const i = +v.replace(/\D/g, ''), n = N[i], p = planetOn(v.replace(/\d/, ''), i); app.innerHTML = back(p.name, cameFrom) + planetPage(n, p, !i && NOW >= n.set && NOW <= n.rise ? NOW : 0); }
