@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AWF: Astro Weather Forecast for iPhone and iPad</title>
-<meta name="description" content="A free iPhone and iPad app for astronomers: clear hours tonight, cloud, rain, Moon, wind, dew and seeing at a glance, with the nights ahead. Coming to the App Store.">
+<title>AWF: Astro Weather Forecast</title>
+<meta name="description" content="A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="AWF: Astro Weather Forecast for iPhone and iPad">
-<meta property="og:description" content="A free iPhone and iPad app for astronomers: clear hours tonight, cloud, rain, Moon, wind, dew and seeing at a glance, with the nights ahead. Coming to the App Store.">
+<meta property="og:title" content="AWF: Astro Weather Forecast">
+<meta property="og:description" content="A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.">
 <meta property="og:image" content="https://astroimagingtools.com/astro-weather-forecast/img/og.jpg">
 <meta property="og:url" content="https://astroimagingtools.com/astro-weather-forecast/">
 <meta property="og:type" content="website">
@@ -22,11 +22,11 @@
  "@type": "SoftwareApplication",
  "name": "AWF: Astro Weather Forecast",
  "alternateName": "AWF",
- "description": "A free iPhone and iPad app for astronomers: clear hours tonight, cloud, rain, Moon, wind, dew and seeing at a glance, with the nights ahead. Coming to the App Store.",
+ "description": "A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.",
  "url": "https://astroimagingtools.com/astro-weather-forecast/",
  "image": "https://astroimagingtools.com/astro-weather-forecast/img/og.jpg",
  "applicationCategory": "WeatherApplication",
- "operatingSystem": "iOS 17, iPadOS 17",
+ "operatingSystem": "Web browser, Android, iOS 17, iPadOS 17",
  "isAccessibleForFree": true,
  "isPartOf": { "@type": "WebSite", "name": "Astro imaging tools", "url": "https://astroimagingtools.com/" }
 }
@@ -409,10 +409,10 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 <main>
 <div class="wrap hero awf-hero">
   <div>
-  <p class="status">Coming to the App Store.</p>
+  <p class="status">In your browser now. Coming to the App Store.</p>
   <h1>Can you image or observe tonight?</h1>
   <p class="lead">AWF answers that at a glance: how many clear, dark hours you'll get, with cloud, rain, the Moon, wind, dew and seeing, and the nights ahead below.</p>
-  <p class="muted">A free app for iPhone and iPad.</p>
+  <p class="muted">Free, for iPhone, iPad, Android and computers.</p>
   </div>
   <div class="devices">
     <div class="tablet"><div class="screen"><img src="img/tablet.jpg" width="1100" height="1467" alt="AWF on an iPad: tonight, the clouds, the nights ahead, planets, the Sun and what's coming up"></div></div>
@@ -432,6 +432,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <article class="feat"><div class="shot"><img src="img/feat-night-view.jpg" width="1000" height="958" alt="The same page in Night view, all in red" loading="lazy"></div><div><h3>Night view</h3><p>Turns the whole app red to protect your night vision.</p></div></article>
     </div>
     <div class="minis"><div class="mini"><h3>The nights ahead</h3><p>Green, amber or red for each one, and the Moon. An outlined circle means the forecasts don't agree yet.</p></div><div class="mini"><h3>Coming up</h3><p>Meteor showers, conjunctions and planets at their best.</p></div><div class="mini"><h3>Home Screen widgets</h3><p>For iPhone and iPad, in three sizes.</p></div><div class="mini"><h3>Six forecast models</h3><p>Including ECMWF, the Met Office and an AI model. Choose the one that suits where you live.</p></div></div>
+    <p class="small" style="margin-top:22px">Pictures from the iPhone and iPad app. <a href="#versions">What the browser version leaves out</a>.</p>
     <div class="safety" id="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><p><b>Sun safety.</b> Never look at the Sun with your eyes, or through any telescope, finder or viewfinder, without a proper solar filter.</p></div></div>
   </div>
 </section>
@@ -451,7 +452,10 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 <section id="get">
   <div class="wrap">
     <h2>Get started</h2>
-    <div class="card" style="max-width:620px"><h3>iPhone and iPad</h3><p class="muted" style="margin:0">Coming to the App Store, free. It needs iOS or iPadOS 17 or later.</p></div>
+    <div class="install two">
+      <div class="card"><h3>Android and computers</h3><p class="muted">AWF runs in your browser, with nothing to install. To keep it on an Android home screen, open it in Chrome, then menu → <b>Add to Home screen</b> (or <b>Install app</b>).</p><div class="btns"><a class="btn primary" href="app/">Open AWF</a></div></div>
+      <div class="card"><h3>iPhone and iPad</h3><p class="muted" style="margin:0">The app is coming to the App Store, free. It needs iOS or iPadOS 17 or later.</p></div>
+    </div>
   </div>
 </section>
 </main>
@@ -462,8 +466,9 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     <div class="faq">
       <details><summary>What counts as a clear hour?</summary><p>An hour that's dark, dry and less than a third cloud.</p></details>
       <details><summary>Does it work where I live?</summary><p>The forecast works worldwide. The Clouds card shows only where the satellite can see: most of Europe, Africa, the Middle East and eastern South America.</p></details>
+      <details id="versions"><summary>What does the browser version leave out?</summary><p>Seeing, the H-alpha pictures, the Home Screen widgets and the forecast part of the cloud map, which shows the last few hours of satellite pictures only. The forecasts, planets, Sun, saved places and Night view are the same.</p></details>
       <details><summary>Which forecast model should I choose?</summary><p>It depends on where you live. If the forecast often looks wrong, try another one in Settings.</p></details>
-      <details><summary>Does it need my exact location?</summary><p>No. It asks for your approximate location only, or you can type a town. Either way it's rounded to about a kilometre before it's used. The <a href="privacy/">privacy page</a> lists what goes to each weather service.</p></details>
+      <details><summary>Does it need my exact location?</summary><p>No. The app asks for your approximate location only, or you can type a town. In a browser, <b>Use my location</b> may give an exact position. Whichever you use, it's rounded to about a kilometre before it's kept or sent. The <a href="privacy/">privacy page</a> lists what goes to each weather service.</p></details>
       <details><summary>Is it free?</summary><p>Yes. There's no account, no ads and no tracking.</p></details>
     </div>
     <p class="small" style="margin-top:18px">More in the <a href="support/">app help</a>.</p>
@@ -513,6 +518,13 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   h.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
   document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script>
+(function () { // a link to a question opens it
+  function show() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'center' }); } }
+  addEventListener('hashchange', show); show();
+  document.querySelectorAll('a[href="#versions"]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(show); }); });
 })();
 </script>
 <script src="https://astroimagingtools.com/design/feedback.js?v=2" defer></script>

@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AWF: Astro Weather Forecast</title><meta name="color-scheme" content="dark">
+<meta name="description" content="Can you image or observe tonight? Clear hours, cloud, rain, Moon, wind and dew at a glance."><meta name="theme-color" content="#0f1216"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="app.css">
+<script>try { if (localStorage.night === '1') document.documentElement.dataset.theme = 'night'; } catch {}</script>
+</head><body><main id="app"></main><script type="module" src="app.mjs"></script><script>navigator.serviceWorker?.register('sw.js').catch(() => {});</script></body></html>
