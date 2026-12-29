@@ -371,7 +371,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <div><span class="for sa">Original Star Adventurer</span><h3>Go to and Park</h3><p>With a Dec motor it turns both axes and corrects until it's on target, then parks at the end of the night.</p></div>
       <div><span class="for sa">Original Star Adventurer</span><h3>Shoot the whole plan</h3><p>Goes to each mosaic panel in turn and shoots it, then parks at the end if you like.</p></div>
       <div><span class="for">Every tracker</span><h3>Focus you can trust</h3><p>Autofocus with a Canon STM lens, a star-size watch during runs, and a check on the first frame of each run.</p></div>
-      <div><span class="for">Every tracker</span><h3>Flats and darks</h3><p>Listed on Home after the plan, before anything moves.</p></div>
+      <div><span class="for">Every tracker</span><h3>Flats and darks</h3><p>Listed on Home after the plan, before anything moves. After the last run, it offers darks that match your lights.</p></div>
       <div><span class="for">Every tracker</span><h3>Red Night view</h3><p>The whole phone page turns red on black, the picture included, to keep your eyes dark-adapted.</p></div>
       <div><span class="for">Every tracker</span><h3>Set up in three steps</h3><p>The first time, it asks for your site and your lens and camera, and looks for your tracker over USB by itself. Everything else waits in Settings.</p></div>
       <div><span class="for">Every tracker</span><h3>Made for the field</h3><p>Save a garden or field Wi-Fi while you're still at home (<b>Settings → Wi-Fi and clock → Add a network</b>): it's saved even out of range. Passwords stay on the Pi. With no known network in range, the Pi makes its own Wi-Fi as a backup and takes its clock from your phone. If the Wi-Fi drops in the night it brings up its own network, and restarts the Wi-Fi chip if that stops. When you shut it down, the page says when it's safe to unplug.</p></div>
@@ -471,11 +471,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <li><h3>First night</h3><p>Camera dial on <b>B</b> (or <b>M</b> if it has no B), lens on <b>MF</b>. Home lists the night's steps: polar alignment, focus, then <b>Open the plan</b> or <b>Shoot the plan</b> for a mosaic, or <b>Shoot without a plan</b>.</p></li>
     </ol>
     <div class="cmd"><pre><code id="cmd">curl -fsSL https://raw.githubusercontent.com/dgsgc/star-tracker-controller/main/install.sh | sh</code></pre><button class="copy" type="button" id="copy">Copy</button></div>
-    <p class="small" style="margin-top:22px">Before the first night, check your camera on the bench. On the Pi, run these three lines (the first pauses Star Tracker Controller, the last starts it again):</p>
-    <pre><code>sudo systemctl stop star-tracker-controller
-~/star-tracker-controller/venv/bin/python ~/star-tracker-controller/tools/camera_check.py
-sudo systemctl start star-tracker-controller</code></pre>
-    <p class="small">It tells you what works, ready to paste into a <a href="https://github.com/dgsgc/star-tracker-controller/issues/new?template=camera-report.yml">camera report</a>. On a camera that isn't a Canon, add <code>--try-bulb</code> to the middle line to try one real 2-second exposure.</p>
+    <p class="small" style="margin-top:22px">Before the first night, check your camera indoors with the lens cap on: <b>Settings → Check my camera</b> on the phone page. It takes about two minutes, ticks each check as it's done, says what to do about any that fail, and ends with a report you can copy into a <a href="https://github.com/dgsgc/star-tracker-controller/issues/new?template=camera-report.yml">camera report</a>.</p>
     <p class="small">Running the installer again updates it and keeps your settings: <a href="https://github.com/dgsgc/star-tracker-controller/releases/latest">what's new in the latest version</a>. Want to try it first? It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p>
     <figure class="diag"><a class="zoom" href="img/checklist.svg"><img src="img/checklist.svg" width="1120" height="470" alt="Checklist for the camera and the tracker before a night" loading="lazy"></a><figcaption>Before each night: the camera and tracker settings that matter.</figcaption></figure>
   </div>
