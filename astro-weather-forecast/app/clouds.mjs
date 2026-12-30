@@ -9,6 +9,8 @@ export const covered = (p) => Math.cos(p.lat * RAD) * Math.cos(p.lon * RAD) > Ma
 const mercY = (lat) => R * Math.log(Math.tan(Math.PI / 4 + lat * RAD / 2)), half = (p) => 150e3 / Math.cos(p.lat * RAD);     // web map metres stretch away from the equator
 const map = (p, layer, size, more = '', wide = 1) => { const x = p.lon * RAD * R, y = mercY(p.lat), h = half(p) * wide;
   return `${SAT}wms?service=WMS&version=1.3.0&request=GetMap&crs=EPSG:3857&styles=&format=image/png&layers=${layer}&width=${size}&height=${size}&bbox=${[x - h, y - h, x + h, y + h].map(Math.round)}${more}`; };
+// For the widget with the map, which fetches its own (Widget/Clouds.swift): the newest picture's address, and the coast's
+export const mapUrls = (p) => covered(p) ? { map: map(p, LAYER, PX), coast: map(p, 'backgrounds:ne_10m_coastline', 600, '&transparent=true') } : null;
 const picture = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => no(new Error('No picture')); i.src = src; });
 const sheet = (size) => Object.assign(document.createElement('canvas'), { width: size, height: size });
 // amount(k): cloud at each point, 0 to 255, as the see-through part of a white picture

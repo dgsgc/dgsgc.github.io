@@ -41,6 +41,31 @@ function weather(wx, sky) {
   };
 }
 
+// Where a night starts and ends, by the Sun.
+function edges({ sunAlt }, noon) {
+  const end = noon + DAY;
+  let least = [90, noon]; for (let t = noon; t < end; t += 600e3) { const a = sunAlt(t); if (a < least[0]) least = [a, t]; }
+  let set = cross(sunAlt, noon, end, -0.833, false), rise = cross(sunAlt, noon, end, -0.833, true);
+  if (set === null || rise === null) [set, rise] = least[0] > -0.833 ? [least[1] - 600e3, least[1] + 600e3] : [set ?? noon, rise ?? end];     // the far north: no night, or no day
+  const dark = [cross(sunAlt, noon, end, -18, false), cross(sunAlt, noon, end, -18, true)], dusk = [cross(sunAlt, noon, end, -6, false) ?? set, cross(sunAlt, noon, end, -6, true) ?? rise];
+  const limit = Math.min(-6, Math.max(-12, least[0] + 4));     // dark enough to count: the Sun 12 below, or near midsummer the darkest few hours
+  return { set, rise, dark, dusk, limit, dim: [cross(sunAlt, noon, end, limit, false) ?? set, cross(sunAlt, noon, end, limit, true) ?? rise] };
+}
+// Each planet's height through a night, when it's up, and its best while it's reasonably dark.
+function planets(sky, n) {
+  const { set, rise, dusk } = n, ps = IDS.map((id) => {
+    let b = null, from = null, to = null; const alts = [];
+    for (let t = set, k = 0; t <= rise; t += 300e3, k++) { const alt = sky.planetAlt(id, t); if (k % 3 === 0 || t + 300e3 > rise) alts.push([t, +alt.toFixed(1)]);
+      if (alt > 0) { from ??= t; to = t; if (t >= dusk[0] && t <= dusk[1] && (!b || alt > b.alt)) b = { t, alt }; } }
+    if (b) b.alt = Math.round(b.alt);
+    return { id, name: id[0].toUpperCase() + id.slice(1), from, to, atSet: from === set, atRise: to !== null && to > rise - 360e3, best: b, alts };
+  });
+  n.pluto = ps.pop(); n.planets = ps.filter((p) => p.best?.alt >= 8); n.low = ps.filter((p) => p.best && p.best.alt < 8); n.hidden = ps.filter((p) => !p.best);
+  return n;
+}
+// Only the planets on a night further ahead, for the slider on the Planets page.
+export const planetsOn = (sky, noon) => planets(sky, { noon, ...edges(sky, noon) });
+
 export function work(place, wx, moment) {
   const sky = skyFor(place), { real, sunAlt, where } = sky, NOW = sky.toLocal(moment), wxAt = weather(wx, sky);
   // Tonight: from sunrise on it's the coming night, before that it's still last night's.
@@ -52,13 +77,9 @@ export function work(place, wx, moment) {
   const all = [];
   for (let i = -1; i < 15; i++) {     // tonight and the next 6, then as many more as the forecast reaches
     const noon = START + i * DAY, end = noon + DAY;
-    let least = [90, noon]; for (let t = noon; t < end; t += 600e3) { const a = sunAlt(t); if (a < least[0]) least = [a, t]; }
-    let set = cross(sunAlt, noon, end, -0.833, false), rise = cross(sunAlt, noon, end, -0.833, true);
-    if (set === null || rise === null) [set, rise] = least[0] > -0.833 ? [least[1] - 600e3, least[1] + 600e3] : [set ?? noon, rise ?? end];     // the far north: no night, or no day
-    const dark = [cross(sunAlt, noon, end, -18, false), cross(sunAlt, noon, end, -18, true)], dusk = [cross(sunAlt, noon, end, -6, false) ?? set, cross(sunAlt, noon, end, -6, true) ?? rise];
-    const limit = Math.min(-6, Math.max(-12, least[0] + 4));     // dark enough to count: the Sun 12 below, or near midsummer the darkest few hours
+    const { set, rise, dark, dusk, limit, dim } = edges(sky, noon);
     const day = []; for (let t = noon; t < end; t += H) { const h = hour(t, limit); if (h) day.push(h); }
-    const n = { noon, set, rise, dark, dusk, limit, dim: [cross(sunAlt, noon, end, limit, false) ?? set, cross(sunAlt, noon, end, limit, true) ?? rise], day, hours: day.filter((h) => h.t >= Math.floor(set / H) * H && h.t <= Math.ceil(rise / H) * H) };
+    const n = { noon, set, rise, dark, dusk, limit, dim, day, hours: day.filter((h) => h.t >= Math.floor(set / H) * H && h.t <= Math.ceil(rise / H) * H) };
     n.none = n.hours.length < (rise - set) / H * 0.7; if (n.none && i > 6) break;
     let top = null; for (let t = noon - 2 * H; t < noon + 2.5 * H; t += 60e3) { const alt = sunAlt(t); if (!top || alt > top.alt) top = { t, alt }; } n.top = top;
     n.moon = []; for (let t = set; t <= rise; t += 600e3) n.moon.push([t, sky.moonAlt(t)]);
@@ -67,15 +88,8 @@ export function work(place, wx, moment) {
     all.push(n);
     if (i < 0) continue;
     n.seeing = n.hours.filter((h) => h.see).length >= n.hours.length / 2;
-    const ps = IDS.map((id) => {
-      let b = null, from = null, to = null; const alts = [];
-      for (let t = set, k = 0; t <= rise; t += 300e3, k++) { const alt = sky.planetAlt(id, t); if (k % 3 === 0 || t + 300e3 > rise) alts.push([t, +alt.toFixed(1)]);
-        if (alt > 0) { from ??= t; to = t; if (t >= dusk[0] && t <= dusk[1] && (!b || alt > b.alt)) b = { t, alt }; } }
-      const p = { id, name: id[0].toUpperCase() + id.slice(1), from, to, atSet: from === set, atRise: to !== null && to > rise - 360e3, best: b, alts };
-      if (b) { b.alt = Math.round(b.alt); const d = real(b.t), w = where(id, d); Object.assign(p, { mag: +w.mag.toFixed(1), size: +w.size.toFixed(1), km: Math.round(w.distAu * 149.5979), lit: +w.lit.toFixed(2), next: best[id], waxing: evening(id, d) }); }
-      return p;
-    });
-    n.pluto = ps.pop(); n.planets = ps.filter((p) => p.best?.alt >= 8); n.low = ps.filter((p) => p.best && p.best.alt < 8); n.hidden = ps.filter((p) => !p.best);
+    planets(sky, n);
+    for (const p of [...n.planets, ...n.low, n.pluto]) if (p.best) { const d = real(p.best.t), w = where(p.id, d); Object.assign(p, { mag: +w.mag.toFixed(1), size: +w.size.toFixed(1), km: Math.round(w.distAu * 149.5979), lit: +w.lit.toFixed(2), next: best[p.id], waxing: evening(p.id, d) }); }
   }
   const early = []; for (let t = all[0].noon - 12 * H; t < all[0].noon; t += H) { const h = hour(t, -12); if (h) early.push(h); }
   const hours = [...early, ...all.flatMap((n) => n.day)], N = all.slice(1);
