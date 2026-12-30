@@ -197,11 +197,12 @@ let view = 'white';
 const spots = () => { if (!SUN) return '<h3 class="cap">Sun now</h3><div class="card sp"><small>Getting the latest photos</small></div>'; if (!SUN[view]) view = 'white';
   return `<h3 class="cap">Sun now</h3><div class="card sp"><div class="seg" role="group" aria-label="View">${Object.entries(VIEWS).filter(([k]) => SUN[k]).map(([k, w]) => `<button data-view="${k}" aria-pressed="${k === view}">${w[0]}</button>`).join('')}</div><button class="pic ${view}" aria-haspopup="dialog" aria-label="Photo of the Sun in ${VIEWS[view][0]}. Show it bigger"><img src="${SUN[view].src}" alt=""></button><small>${taken(view)}</small>${view === 'flares' ? `<dl>${flare().map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : view === 'white' && SUN.spots ? `<p>${SUN.spots}</p>` : ''}</div>`; };
 const sunFirst = () => NOW > N[0].set ? 1 : 0;     // after sunset, on to tomorrow
-function sunPage(i) {
+// The Sun page (all) has the first day with the days ahead and the photos. A day's own page has its bars, then its hours.
+function sunPage(i, all) {
   const n = N[i], first = sunFirst(), now = NOW >= n.light.rise && NOW <= n.light.set ? NOW : 0, c = sunny(n), name = i > first ? dn(n) : dayName(n);
-  return two(`<div class="card"><div class="tn"><b>${name}</b><span>${new Date(n.noon).toLocaleDateString('en-GB', { ...(i === first && { weekday: 'short' }), day: 'numeric', month: 'long', timeZone: 'UTC' })}</span></div><div class="count ${c && c >= Math.min(3, n.light.hours.filter((h) => ahead(h) && h.t + H / 2 < n.light.set).length) ? 'good' : c ? 'some' : ''}"><h2>${noSun(n) ? 'No forecast yet' : `${c || 'No'} clear hour${c === 1 ? '' : 's'}`}</h2>${i === first ? `<button class="day24" data-go="sunhours" aria-label="${name}, hour by hour">Hourly${chev}</button>` : ''}</div>${sunSky(n, now)}</div>${i === first && now ? cloudCard() : ''}`
-    + (i === first ? `<h3 class="cap">Forecast</h3><div class="slide">${N.map((n, j) => j <= first ? '' : `<button data-go="sun${j}" aria-label="${dn(n)}: ${LOOK[sunKind(n)][1]}${n.light.unsure ? ' (less certain)' : ''}, ${sunny(n)} clear hours of daylight"><b>${dd(n)}</b><span class="${LOOK[sunKind(n)][0]}${n.light.unsure ? ' un' : ''}">${icon({ c: SUNNY, few: SOMESUN, windy: col('Wind')[2], no: CROSS, none: DASH }[sunKind(n)])}</span><small>${sunny(n)}h</small></button>`).join('')}</div>` : ''),
-    (i === first ? spots() : '<h3 class="cap">Hour by hour</h3>' + table(n, now, light(n))));
+  return two(`<div class="card"><div class="tn"><b>${name}</b><span>${new Date(n.noon).toLocaleDateString('en-GB', { ...(i === first && { weekday: 'short' }), day: 'numeric', month: 'long', timeZone: 'UTC' })}</span></div><div class="count ${c && c >= Math.min(3, n.light.hours.filter((h) => ahead(h) && h.t + H / 2 < n.light.set).length) ? 'good' : c ? 'some' : ''}"><h2>${noSun(n) ? 'No forecast yet' : `${c || 'No'} clear hour${c === 1 ? '' : 's'}`}</h2>${all ? `<button class="day24" data-go="sun${i}" aria-label="${name}, hour by hour">Hourly${chev}</button>` : ''}</div>${sunSky(n, now)}</div>${all && now ? cloudCard() : ''}`
+    + (all ? `<h3 class="cap">Forecast</h3><div class="slide">${N.map((n, j) => j <= first ? '' : `<button data-go="sun${j}" aria-label="${dn(n)}: ${LOOK[sunKind(n)][1]}${n.light.unsure ? ' (less certain)' : ''}, ${sunny(n)} clear hours of daylight"><b>${dd(n)}</b><span class="${LOOK[sunKind(n)][0]}${n.light.unsure ? ' un' : ''}">${icon({ c: SUNNY, few: SOMESUN, windy: col('Wind')[2], no: CROSS, none: DASH }[sunKind(n)])}</span><small>${sunny(n)}h</small></button>`).join('')}</div>` : ''),
+    (all ? spots() : '<h3 class="cap">Hour by hour</h3>' + table(n, now, light(n))));
 }
 const SUNNY = '<circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M5.500 18.500l1.700-1.700M16.800 7.200l1.700-1.700"/>';
 // The solar system: a picture of each planet (the Sun and Moon are in the snapshot) and a bar for when it's up, on the snapshot's clock (sunset to sunrise).
@@ -256,9 +257,9 @@ const snapKey = (n, set = SNAP) => Object.entries(set).map(([name, [unit, pic, l
 function table(n, now, day) {
   if (now && !day ? !HOURS.some((h) => h.t + H > now) : !(day ?? n).hours.length) return '<div class="card">No forecast yet</div>';     // day: that date's daylight instead (the Sun page)
   // 24 hours, day and night (solar observing too), 08:00 to 08:00: a day, then its night. Today's leaves out the hours that have passed (and keeps the hour you're in, when the Sun rises after 08:00).
-  const [from, to] = day ? [day.set, day.rise] : [now || n.noon - 4 * H, Math.max(n.noon + 20 * H - 1, now)];
+  const [from, to] = day ? [now || day.set, day.rise] : [now || n.noon - 4 * H, Math.max(n.noon + 20 * H - 1, now)];
   const evs = [PREV, ...N].flatMap((n) => [[n.top.t, `Sun highest, ${Math.round(n.top.alt)}° up`], [n.set, 'Sunset'], [n.dark[0], 'Astronomical night starts'], [n.moonRise, 'Moon rises'], [n.moonSet, 'Moon sets'], [n.dark[1], 'Astronomical night ends'], [n.rise, 'Sunrise'], ...(day ? [[day.set, 'Sunrise']] : [])]).filter((e, i, all) => !(day && /Moon/.test(e[1])) && e[0] >= from && e[0] <= to && all.findIndex((q) => q[1] === e[1] && Math.abs(q[0] - e[0]) < H) === i).sort((a, b) => a[0] - b[0]);
-  const hs = day ? day.hours : HOURS.filter((h) => h.t + H > from && h.t <= to);
+  const hs = day ? day.hours.filter((h) => h.t + H > from) : HOURS.filter((h) => h.t + H > from && h.t <= to);
   // d marks a row in astronomical night (a strip down its left edge), its start and end lines included. The first date and each new one get a line of their own.
   const d = (t) => !day && [PREV, ...N].some((q) => t >= (q.dark[0] ?? Infinity) && t <= q.dark[1]) ? ' d' : '';
   const date = (h, i) => !day && (!i || new Date(h.t).getUTCHours() === 0) ? `<tr class="ev date${d(h.t)}"><td colspan="${COLS.length}"><b>${new Date(h.t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' })}</b></td></tr>` : '';
@@ -319,7 +320,9 @@ const two = (...parts) => `<div class="side">${parts.map((p) => `<div>${p}</div>
 // The 24 hour pages, tonight's and each night's after it, all alike: the night's bars, then the hours. The arrows or a swipe go from one night to the next.
 const isNight = (v) => /^\d{1,2}$/.test(v) && !!N[+v];
 const during = (i) => !i && NOW >= N[0].set && NOW <= N[0].rise ? NOW : 0;     // tonight's Now line
-const opens = (v) => v === '0' ? Math.floor(NOW / H) * H : null;     // tonight's opens at the hour you're in
+const isDay = (v) => /^sun\d{1,2}$/.test(v) && +v.slice(3) >= sunFirst() && !!N[+v.slice(3)];     // the Sun's day pages, sunrise to sunset, work the same way
+const opens = (v) => v === '0' || (isDay(v) && !+v.slice(3)) ? Math.floor(NOW / H) * H : null;     // tonight's, or today's, opens at the hour you're in
+const turning = (v) => isNight(v) || isDay(v), turnPage = (v) => isDay(v) ? sunPage(+v.slice(3)) : nightPage(+v), beside = (v, by) => v.replace(/\d+$/, (i) => +i + by);     // beside: the address of the page before or after
 const arrow = (to, say, d, ok) => `<button class="icon" data-night="${to}" aria-label="${say}" ${ok ? '' : 'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
 function nightPage(i) {
   const n = N[i];
@@ -333,18 +336,17 @@ function draw() {
   take(); const v = location.hash.slice(1), slid = app.querySelector('.slide')?.scrollLeft, same = v === shown;
   if (!same) { play(false); mapAt = null; weekOn = 0; }
   if (!v || v === 'sun') cloudsFrom = v;
-  if (!same) opened = v === 'sunhours' ? Math.floor(NOW / H) * H : opens(v);
-  app.className = ['planets', 'sunhours', 'settings', 'guide', 'about', 'clouds'].includes(v) ? 'one' : '';
+  if (!same) opened = opens(v);
+  app.className = ['planets', 'settings', 'guide', 'about', 'clouds'].includes(v) ? 'one' : '';
   if (v === 'clouds') { app.innerHTML = back('Clouds', cloudsFrom) + cloudPage(); live.wantClouds(); }
   else if (v === 'settings') app.innerHTML = back('Settings') + settings() + `<div class="rows more"><button class="row" data-go="guide"><b>Guide to the circles and bars</b>${chev}</button><button class="row" data-go="about"><b>About, privacy and sources</b>${chev}</button></div>`;
   else if (v === 'guide') app.innerHTML = back('Guide', 'settings') + guide();
   else if (v === 'about') app.innerHTML = back('About', 'settings') + about();
   else if (v === 'planets') app.innerHTML = back('Planets') + planetList();
-  else if (isNight(v)) { const i = +v, to = (to, say, pic) => arrow(to, say, pic, isNight(`${to}`));
-    app.innerHTML = back('24h detail').replace('</header>', `<span class="ar">${to(i - 1, 'The night before', 'M15 5l-7 7 7 7')}${to(i + 1, 'The next night', 'M9 5l7 7-7 7')}</span></header>`) + `<div class="nights"><div>${nightPage(i)}</div></div>`; }
+  else if (turning(v)) { const day = isDay(v), to = (by, say, pic) => arrow(beside(v, by), say, pic, turning(beside(v, by)));
+    app.innerHTML = back(day ? 'Sun' : '24h detail', day ? 'sun' : '').replace('</header>', `<span class="ar">${to(-1, day ? 'The day before' : 'The night before', 'M15 5l-7 7 7 7')}${to(1, day ? 'The next day' : 'The next night', 'M9 5l7 7-7 7')}</span></header>`) + `<div class="nights"><div>${turnPage(v)}</div></div>`; }
   else if (/^[a-z]+[1-6]?$/.test(v) && planetOn(v.replace(/\d/, ''), +v.replace(/\D/g, ''))?.best) { const i = +v.replace(/\D/g, ''), n = N[i], p = planetOn(v.replace(/\d/, ''), i); app.innerHTML = back(p.name, 'planets') + planetPage(n, p, !i && NOW >= n.set && NOW <= n.rise ? NOW : 0); }
-  else if (v === 'sunhours') { const n = N[sunFirst()]; app.innerHTML = back(`Sun, ${dayName(n).toLowerCase()}`, 'sun') + table(n, NOW >= n.light.rise && NOW <= n.light.set ? NOW : 0, light(n)); }
-  else if (/^sun\d*$/.test(v) && N[+v.slice(3)]) { const i = +v.slice(3) || sunFirst(); app.innerHTML = back('Sun', v === 'sun' ? '' : 'sun') + sunPage(i); live.wantSun(); if (v === 'sun') live.wantClouds(); }
+  else if (v === 'sun' || /^sun(hours|\d+)$/.test(v)) { app.innerHTML = back('Sun') + sunPage(sunFirst(), true); live.wantSun(); live.wantClouds(); }     // a day that has gone shows the Sun page
   else { const n = N[0], on = NOW >= n.set && NOW <= n.rise ? NOW : 0;     // by day the clock is all still to come, so no Now line
     const old = !MADE || NOW - MADE > 6 * H, day = Math.floor(NOW / 864e5) === Math.floor(MADE / 864e5) ? '' : short(MADE) + ', ';
     app.innerHTML = `<header><div class="brand">${logo}AWF</div><button class="mid${old || live.note ? ' old' : ''}" data-place aria-haspopup="dialog" aria-label="Place: ${esc(live.place.name)}. Change it"><span>${live.note ? live.note : !old ? esc(live.place.name) : !MADE ? live.busy ? 'Getting the forecast' : 'No forecast' : `Updated ${day}${hm(MADE)}`}</span>${chev}</button>${gear}</header>` + two(`<div class="card">${heading(n, 'Tonight', `<button class="day24" data-go="0" aria-label="24 hour detail for tonight">24h detail${chev}</button>`, tonight(n))}${sky(n, on)}</div>` + cloudCard() + week(), links() + soon()); live.wantClouds(); }
@@ -383,15 +385,15 @@ addEventListener('hashchange', draw);
 document.addEventListener('load', (e) => { if (e.target.matches?.('.pic img')) e.target.parentElement.classList.add('in'); }, true);     // the photo is here: stop the loading ring
 addEventListener('error', (e) => { if (e.target.matches?.('.pic img')) e.target.parentElement.classList.add('in'); if (e.target.matches?.('.sp .pic img')) e.target.closest('.sp').querySelector('small').textContent = 'No photo right now'; }, true);
 // Every minute, and whenever new figures arrive: redraw, unless a popup is open or the moons' slider is in use.
-// A swipe on a 24 hour page: the next night follows the finger in, and takes over past a quarter of the way or on a flick. Not from the screen's edge, where a swipe goes back.
+// A swipe on a 24 hour page or one of the Sun's days: the next one follows the finger in, and takes over past a quarter of the way or on a flick. Not from the screen's edge, where a swipe goes back.
 let drag = null;
 const pull = (x, how) => { for (const [el, at] of [[drag.el, 0], [drag.next, drag.dir]]) if (el) { el.style.transition = how; el.style.transform = `translateX(calc(${at * 100}% + ${at * 16 + x}px))`; } };
-app.addEventListener('touchstart', (e) => { if (drag?.dir) return; const t = e.touches[0], el = e.target.closest('.nights > div'); drag = el && e.touches.length === 1 && t.clientX > 30 && t.clientX < innerWidth - 30 ? { el, x: t.clientX, y: t.clientY, at: e.timeStamp, i: +location.hash.slice(1), dir: 0 } : null; }, { passive: true });
+app.addEventListener('touchstart', (e) => { if (drag?.dir) return; const t = e.touches[0], el = e.target.closest('.nights > div'); drag = el && e.touches.length === 1 && t.clientX > 30 && t.clientX < innerWidth - 30 ? { el, x: t.clientX, y: t.clientY, at: e.timeStamp, v: location.hash.slice(1), dir: 0 } : null; }, { passive: true });
 app.addEventListener('touchmove', (e) => {
   if (!drag || drag.done) return; const x = e.touches[0].clientX - drag.x, y = e.touches[0].clientY - drag.y;
   if (!drag.dir) { if (Math.hypot(x, y) < 10) return; if (Math.abs(x) < 1.5 * Math.abs(y)) { drag = null; return; } }
   const dir = x < 0 ? 1 : -1;
-  if (dir !== drag.dir) { drag.dir = dir; drag.next?.remove(); drag.next = null; const to = drag.i + dir; if (isNight(`${to}`)) { const was = opened; opened = opens(`${to}`); drag.to = to; drag.next = drag.el.parentElement.appendChild(Object.assign(document.createElement('div'), { className: 'nx', inert: true, innerHTML: nightPage(to) })); opened = was; } }
+  if (dir !== drag.dir) { drag.dir = dir; drag.next?.remove(); drag.next = null; const to = beside(drag.v, dir); if (turning(to)) { const was = opened; opened = opens(to); drag.to = to; drag.next = drag.el.parentElement.appendChild(Object.assign(document.createElement('div'), { className: 'nx', inert: true, innerHTML: turnPage(to) })); opened = was; } }
   drag.dx = drag.next ? x : x / 4; pull(drag.dx, 'none');
 }, { passive: true });
 const letGo = (e) => {

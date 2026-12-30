@@ -46,7 +46,7 @@ async function sun(force) {     // the Sun's photos and figures, only while its 
 async function sky(force) { const v = location.hash.slice(1), p = live.place; if (!p || document.hidden || !['', 'sun', 'clouds'].includes(v)) return; const full = v === 'clouds';
   await clouds.look(p, false, force).then((x) => { if (x) changed(); return full && clouds.look(p, true); }).then((x) => { if (x) changed(); }); }
 // Pulling down in the app: fetch it all again now. If it can't, the home page says so for a few seconds and keeps the last forecast.
-globalThis.awfRefresh = async () => { const [ok] = await Promise.all([refresh(true), /^#sun\d*$/.test(location.hash) && sun(true), sky(true)]);
+globalThis.awfRefresh = async () => { const [ok] = await Promise.all([refresh(true), location.hash === '#sun' && sun(true), sky(true)]);
   if (!ok) { live.note = 'Couldn’t update'; changed(); setTimeout(() => { live.note = ''; changed(); }, 5000); } return ok; };
 // Puts a place among the saved ones, or finds it there. The first one gets the star.
 function keep(p) {
@@ -71,6 +71,6 @@ export async function follow() {
 export const saveNight = (on) => { try { localStorage.night = on ? '1' : ''; } catch { /* fine */ } if (inApp) ask('night', { on }); };
 export function start(f) {
   changed = f; if (inApp) ask('night', { on: document.documentElement.dataset.theme === 'night' }); sums(true); changed(); refresh();
-  const tick = () => { if (document.hidden) return; sums(); changed(); refresh(); if (/^#sun\d*$/.test(location.hash)) sun(); sky(); };
+  const tick = () => { if (document.hidden) return; sums(); changed(); refresh(); if (location.hash === '#sun') sun(); sky(); };
   setInterval(tick, MIN); const front = () => { tick(); follow(); }; document.addEventListener('visibilitychange', () => { if (!document.hidden) front(); }); globalThis.awfActive = front;
 }
