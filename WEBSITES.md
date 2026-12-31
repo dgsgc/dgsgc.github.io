@@ -154,6 +154,7 @@ master first, then copy on.
   later with its relay on, and finds the monitor by itself. Windows: live in the Microsoft Store
   since 14 Dec 2026 (9P1SQ57SFX3H), the main Windows install on the page; the GitHub installer is the alternative with its warning steps. No version number beside the Store badge. ToupTek StellaVita was dropped in 1.0.1 (owner, 7 Dec 2026): don't list it.
 - STC: hero shows "In development." (amber pill at the top right of the hero, above the heading below 1080 px; owner 13 Dec 2026); remove it only when the owner says.
+- STC app: 1.0 for iPhone and iPad on the App Store since 31 Dec 2026 (badge in Get started, `#app`; help and privacy pages linked). The Mac version is with Apple: add it to the page, the home card and App help when it's out.
 - STC: no "not tested yet" notes on its page (owner, 27 Dec 2026), and nothing claimed as tested or proven in their place.
 - STC: two ways since 26 Dec 2026: Full control (the original Star Adventurer) and Camera only (any other star tracker; never "no tracker"); ST-4 is removed. Call
   something tested only once the project's README says so. Not yet tried on hardware (12 Dec 2026; for our own reference, not marked on the page): Canon bodies with Bulb in M, the installer, Go to with a Dec stepper (not on the page). Never quote the test count, and keep the personal rig's narrowband features off (the page does say that focus, alignment and Go to photos can be set up to 30 s for narrowband filters: that's in the public code, 27 Dec 2026).

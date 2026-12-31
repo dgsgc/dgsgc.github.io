@@ -287,6 +287,12 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 .mini .for.sa { color: var(--accent); background: rgba(91,143,240,.14); }
 @media (max-width: 900px) { .mini { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .mini { grid-template-columns: 1fr; } }
+.appline { display: flex; align-items: center; gap: 20px; margin: 26px 0; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); scroll-margin-top: 20px; }
+.appline p { margin: 0; color: var(--text2); }
+.appline p b { color: var(--text); }
+.appstore { display: inline-block; line-height: 0; flex: none; }
+.appstore img { height: 48px; width: auto; display: block; }
+@media (max-width: 640px) { .appline { flex-direction: column; align-items: flex-start; } }
 .night { list-style: none; counter-reset: nt; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 20px; }
 .night li { counter-increment: nt; }
 .night .shot { aspect-ratio: 4 / 5; margin-bottom: 12px; }
@@ -385,7 +391,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     <h2>A night with it</h2>
     <p class="muted">Home on the phone page lists the night's steps in order, and the big button is always the next thing to do. Everything you set only now and then is in Settings. On a tablet, the picture and the controls sit side by side, polar alignment adds a target showing where the mount points compared with the pole, and focus fits on one screen.</p>
     <ol class="night">
-      <li><div class="shot"><img src="img/setup.jpg" style="object-position:center 0%" width="600" height="1298" alt="First-time setup: focal length, pixel size and image width" loading="lazy"></div><h3>Open its page</h3><p>On your home Wi-Fi, a field Wi-Fi you saved, or the Pi's own network as a backup. No app to install. The first time, three short steps set it up.</p></li>
+      <li><div class="shot"><img src="img/setup.jpg" style="object-position:center 0%" width="600" height="1298" alt="First-time setup: focal length, pixel size and image width" loading="lazy"></div><h3>Open its page</h3><p>On your home Wi-Fi, a field Wi-Fi you saved, or the Pi's own network as a backup. Use any browser, or the <a href="#app">free iPhone and iPad app</a>. The first time, three short steps set it up.</p></li>
       <li><div class="shot"><img src="img/polar.jpg?v=2" style="object-position:center 12%" width="600" height="1298" alt="Polar alignment: 40.2 arcminutes from the pole in large figures, with arrows to lower the altitude by 35 arcminutes and move west by 20" loading="lazy"></div><h3>Polar align</h3><p>Two plate-solved frames with a turn of RA between them, then a large live figure and an arrow for each bolt.</p></li>
       <li><div class="shot"><img src="img/camera.jpg" style="object-position:center 0%" width="600" height="1298" alt="Camera settings: ISO, aperture and image format for imaging and for alignment frames" loading="lazy"></div><h3>Set the camera and focus</h3><p>ISO, aperture and format, then focus by hand or with autofocus on a Canon STM lens.</p></li>
       <li><div class="shot"><img src="img/planner.jpg?v=2" style="object-position:center 11%" width="600" height="1298" alt="Add a plan: Orion and the Rosette, two panels sent from the Target Planner, ready to save to the rig" loading="lazy"></div><h3>Load a plan</h3><p>Send a target or mosaic from the Target Planner, or shoot without a plan.</p></li>
@@ -472,6 +478,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     </ol>
     <div class="cmd"><pre><code id="cmd">curl -fsSL https://raw.githubusercontent.com/dgsgc/star-tracker-controller/main/install.sh | sh</code></pre><button class="copy" type="button" id="copy">Copy</button></div>
     <p class="small" style="margin-top:22px">Before the first night, check your camera indoors with the lens cap on: <b>Settings → Check my camera</b> on the phone page. It takes about two minutes, ticks each check as it's done, says what to do about any that fail, and ends with a report you can copy into a <a href="https://github.com/dgsgc/star-tracker-controller/issues/new?template=camera-report.yml">camera report</a>.</p>
+    <div class="appline" id="app"><a class="appstore" href="https://apps.apple.com/app/id6852890295"><img src="img/app-store-badge.svg" width="144" height="48" alt="Download Star Tracker Controller on the App Store"></a><p><b>On an iPhone or iPad?</b> The free app finds your controller on your Wi-Fi and opens its page by itself. No controller yet? It has a demo to try. It needs iOS or iPadOS 17 or later. <a href="support/">App help</a> · <a href="privacy/">Privacy</a></p></div>
     <p class="small">Running the installer again updates it and keeps your settings: <a href="https://github.com/dgsgc/star-tracker-controller/releases/latest">what's new in the latest version</a>. Want to try it first? It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p>
     <figure class="diag"><a class="zoom" href="img/checklist.svg"><img src="img/checklist.svg" width="1120" height="470" alt="Checklist for the camera and the tracker before a night" loading="lazy"></a><figcaption>Before each night: the camera and tracker settings that matter.</figcaption></figure>
   </div>
@@ -488,7 +495,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <details><summary>Which lenses work with plate solving?</summary><p>About 24–85 mm on APS-C, or 35–135 mm on full frame. Longer lenses can still take pictures, but polar alignment and finding targets may not work.</p></details>
       <details><summary>Do I need to solder anything?</summary><p>No, with a Pi Zero 2 WH and an ordinary USB hub on the original Star Adventurer: the Dec motor's wires push onto the Pi's pins. With a hub HAT, check that the motor's wires can still reach the Pi's pins. On any other tracker there's nothing to solder: one USB lead goes to the camera.</p></details>
       <details><summary>How do I get the frames off?</summary><p>They stay on the camera's card (on the Pi with a Pentax). Take the card out after the night, or copy them over the network from your computer with the fetch_frames tool, which never deletes anything from the card.</p></details>
-      <details><summary>Can I try it without the hardware?</summary><p>Yes. It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p></details>
+      <details><summary>Can I try it without the hardware?</summary><p>Yes. The <a href="#app">iPhone and iPad app</a> has a demo of a night. There's also a simulator with a fake camera, mount and stars to run on a computer: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p></details>
     </div>
   </div>
 </section>
