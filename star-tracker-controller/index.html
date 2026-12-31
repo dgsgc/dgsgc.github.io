@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Star Tracker Controller (STC): run a tracker from your phone</title>
-<meta name="description" content="Free Raspberry Pi controller for the original Star Adventurer and other star trackers, run from your phone: plate-solved polar alignment, mosaics and Bulb runs, with dithering and Go to on the Star Adventurer.">
+<title>Build your own Star Tracker Controller (STC)</title>
+<meta name="description" content="A do-it-yourself guide to running a star tracker from your phone: advice on the parts, build steps and free Raspberry Pi software, for the original Star Adventurer and other star trackers.">
 <meta property="og:title" content="Star Tracker Controller (STC)">
-<meta property="og:description" content="Polar alignment, mosaics and imaging runs for your star tracker, all from your phone.">
+<meta property="og:description" content="Advice, build steps and free software for running your star tracker from your phone.">
 <meta property="og:image" content="https://astroimagingtools.com/star-tracker-controller/img/og.jpg?v=6">
 <meta property="og:url" content="https://astroimagingtools.com/star-tracker-controller/">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
  "@type": "SoftwareApplication",
  "name": "Star Tracker Controller",
  "alternateName": "STC",
- "description": "Free Raspberry Pi controller for the original Star Adventurer and other star trackers, run from your phone: plate-solved polar alignment, mosaics and Bulb runs, with dithering and Go to on the Star Adventurer.",
+ "description": "A do-it-yourself guide to running a star tracker from your phone: advice on the parts, build steps and free Raspberry Pi software, for the original Star Adventurer and other star trackers.",
  "url": "https://astroimagingtools.com/star-tracker-controller/",
  "image": "https://astroimagingtools.com/star-tracker-controller/img/og.jpg?v=6",
  "applicationCategory": "UtilitiesApplication",
@@ -293,6 +293,20 @@ footer .fgrid > p, footer .fmain > p { max-width: 60ch; }
 .appstore { display: inline-block; line-height: 0; flex: none; }
 .appstore img { height: 48px; width: auto; display: block; }
 @media (max-width: 640px) { .appline { flex-direction: column; align-items: flex-start; } }
+.build { list-style: none; counter-reset: bd; padding: 0; margin: 28px 0 0; max-width: 900px; }
+.build > li { counter-increment: bd; position: relative; padding: 0 0 30px 54px; }
+.build > li::before { content: counter(bd); position: absolute; left: 0; top: -3px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 16px; color: var(--accent); background: rgba(91,143,240,.14); border: 1px solid rgba(91,143,240,.35); }
+.build > li:not(:last-child)::after { content: ""; position: absolute; left: 17.5px; top: 40px; bottom: 6px; width: 1px; background: var(--line); }
+.build h3, .route .build h3 { font-size: 19px; margin: 2px 0 8px; }
+.build p, .build ul { color: var(--text2); margin: 0 0 10px; }
+.build ul { padding-left: 20px; } .build li li { margin-bottom: 6px; }
+.build b { color: var(--text); }
+.build .opt { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 650; color: var(--text2); background: #1d2229; vertical-align: 2px; }
+.note { margin: 0 0 24px; max-width: 900px; padding: 14px 18px; border-radius: var(--r); background: rgba(224,164,58,.1); border: 1px solid rgba(224,164,58,.35); color: var(--text2); } .note b { color: var(--text); }
+.riskh { margin: 34px 0 8px; font-size: 20px; } .risks { margin: 0; padding-left: 20px; color: var(--text2); max-width: 900px; } .risks li { margin-bottom: 8px; }
+.pins { border-collapse: collapse; margin: 4px 0 14px; font-size: 15px; }
+.pins th, .pins td { padding: 8px 12px; border: 1px solid var(--line); text-align: center; } .pins th { text-align: left; font-weight: 600; } .pins td { color: var(--text2); }
+@media (max-width: 640px) { .build > li { padding-left: 46px; } .pins th, .pins td { padding: 6px 5px; font-size: 13px; } .build .spec tr, .build .spec td { display: block; width: auto; } .build .spec td:first-child { padding-bottom: 0; } .build .spec td:last-child { border-top: 0; padding-top: 2px; } }
 .night { list-style: none; counter-reset: nt; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 20px; }
 .night li { counter-increment: nt; }
 .night .shot { aspect-ratio: 4 / 5; margin-bottom: 12px; }
@@ -349,16 +363,16 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <div class="wrap">
     <a class="short" href="#" style="--c:#5b8ff0"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="20" height="14" rx="3" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="19" r="4" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2-3h6l2 3" fill="none" stroke="#5b8ff0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 2.2l1.06 2.74 2.74 1.06-2.74 1.06-1.06 2.74-1.06-2.74-2.74-1.06 2.74-1.06z" fill="#5b8ff0"/></svg><span><b>STC</b><small>Star Tracker Controller</small></span></a>
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <nav id="site-nav"><a href="#why">Features</a><a href="#night">A night with it</a><a href="#tracker">Your tracker</a><a href="#start">Get started</a><a href="#faq">Questions</a><a href="https://astroimagingtools.com/">More tools</a></nav>
+    <nav id="site-nav"><a href="#before">Before you start</a><a href="#night">What it does</a><a href="#tracker">Build it</a><a href="#start">Software</a><a href="#advice">Advice</a><a href="#faq">Questions</a><a href="https://astroimagingtools.com/">More tools</a></nav>
   </div>
 </header>
 
 <main>
 <div class="wrap hero">
   <p class="status">In development.</p>
-  <h1>Polar alignment, mosaics and imaging runs<br>for your star tracker.</h1>
-  <p class="lead">A small Raspberry Pi at the mount runs your camera, plate-solves for polar alignment and gets you to each panel of a mosaic. You run it all from your phone, with no laptop in the field.</p>
-  <p class="muted">Works with the original Sky-Watcher Star Adventurer and a Canon EOS DSLR with B on the mode dial: it drives the mount over USB, dithers between frames and, with a small Dec motor, goes to each target by itself. On any other star tracker it runs the camera only: you turn the tracker by hand, and there's no dithering. Pentax K DSLRs are supported too, with one extra program.</p>
+  <h1>Build your own<br>star tracker controller.</h1>
+  <p class="lead">A do-it-yourself guide, with advice on the parts, build steps and the free software. A small Raspberry Pi at the mount runs your camera, helps you polar align and gets you to each target, all from your phone.</p>
+  <p class="muted">It isn't a kit or a finished product. You choose the parts, make a few of them yourself and fit them to your own tracker, so every build comes out a little different.</p>
   <div class="devices" role="img" aria-label="Star Tracker Controller on an iPad, showing the night's steps with polar alignment and focus done, and on an iPhone, turning RA and Dec to a mosaic panel">
     <div class="tablet"><div class="screen" style="aspect-ratio:4/3"><img src="img/ipad-home.jpg?v=3" width="1400" height="1050" alt=""></div></div>
     <div class="handset"><div class="screen"><img src="img/goto.jpg?v=2" width="600" height="1298" alt=""></div></div>
@@ -366,30 +380,21 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <p class="cap">Screenshots from its simulator (a fake camera, mount and stars).</p>
 </div>
 
-<section id="why">
-  <div class="wrap">
-    <h2>Features</h2>
-    <div class="mini">
-      <div><span class="for">Every tracker</span><h3>Bulb runs from your phone</h3><p>Any length, with ISO, aperture and format set over USB. For Canon EOS and Pentax K DSLRs: <a href="#start">which cameras</a>.</p></div>
-      <div><span class="for sa">Original Star Adventurer</span><h3>Dithering on a tracker</h3><p>A small random move between frames, never while the shutter is open. In RA over USB, and in Dec too with the Dec motor.</p></div>
-      <div><span class="for">Every tracker</span><h3>Plate-solved polar alignment</h3><p>Two frames, then live updates while you turn the altitude and azimuth bolts. On the original Star Adventurer the rig turns RA between the frames itself; on others you turn it by hand. Buildings in the photo are left out, so a roof or wall in view is fine.</p></div>
-      <div><span class="for">Every tracker</span><h3>Mosaics</h3><p>Plan in the <a href="https://astroimagingtools.com/astro-target-planner/">Astro Target Planner</a> and press Send. Each panel is solved, then it goes there or tells you how far to turn.</p></div>
-      <div><span class="for sa">Original Star Adventurer</span><h3>Go to and Park</h3><p>With a Dec motor it turns both axes and corrects until it's on target, then parks at the end of the night.</p></div>
-      <div><span class="for sa">Original Star Adventurer</span><h3>Shoot the whole plan</h3><p>Goes to each mosaic panel in turn and shoots it, then parks at the end if you like.</p></div>
-      <div><span class="for">Every tracker</span><h3>Focus you can trust</h3><p>Autofocus with a Canon STM lens, a star-size watch during runs, and a check on the first frame of each run.</p></div>
-      <div><span class="for">Every tracker</span><h3>Flats and darks</h3><p>Listed on Home after the plan, before anything moves. After the last run, it offers darks that match your lights.</p></div>
-      <div><span class="for">Every tracker</span><h3>Red Night view</h3><p>The whole phone page turns red on black, the picture included, to keep your eyes dark-adapted.</p></div>
-      <div><span class="for">Every tracker</span><h3>Set up in three steps</h3><p>The first time, it asks for your site and your lens and camera, and looks for your tracker over USB by itself. Everything else waits in Settings.</p></div>
-      <div><span class="for">Every tracker</span><h3>Made for the field</h3><p>Save a garden or field Wi-Fi while you're still at home (<b>Settings → Wi-Fi and clock → Add a network</b>): it's saved even out of range. Passwords stay on the Pi. With no known network in range, the Pi makes its own Wi-Fi as a backup and takes its clock from your phone. If the Wi-Fi drops in the night it brings up its own network, and restarts the Wi-Fi chip if that stops. When you shut it down, the page says when it's safe to unplug.</p></div>
-      <div><span class="for">Every tracker</span><h3>Works with the other tools</h3><p><a href="https://astroimagingtools.com/astro-rig-monitor/">Astro Rig Monitor</a> watches its runs and warns about cloud and focus drift.</p></div>
+<section id="before">
+  <div class="wrap"><span id="why"></span>
+    <h2>Before you start</h2>
+    <div class="opts">
+      <div class="card"><h3>What you get here</h3><ul><li>Which parts to buy, and why.</li><li>Steps for two builds: one that controls the original Star Adventurer, and a simpler one for any other star tracker.</li><li>The software, free and open source, with an installer.</li><li>A free iPhone and iPad app. Any browser works too.</li></ul></div>
+      <div class="card"><h3>What you bring</h3><ul><li>Your own tracker, camera and lens.</li><li>A computer to write a memory card, and one command to paste into a terminal.</li><li>Time on the bench, to check each part before a night out.</li><li>For the full Star Adventurer build: a Windows PC, once. For its Dec motor: a 3D printer or a printing service, and some careful fitting.</li></ul></div>
     </div>
+    <p style="margin-top:22px">The full build follows one rig: an original Star Adventurer, a Canon EOS 60D, a 50 mm lens and a Raspberry Pi Zero 2 W. Yours will differ, so treat the parts and sizes as a starting point and adapt them. <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/will-it-work.md">Will it work with mine?</a> lists trackers, cameras, lenses and Pis.</p>
   </div>
 </section>
 
 <section id="night">
   <div class="wrap" id="phone">
-    <h2>A night with it</h2>
-    <p class="muted">Home on the phone page lists the night's steps in order, and the big button is always the next thing to do. Everything you set only now and then is in Settings. On a tablet, the picture and the controls sit side by side, polar alignment adds a target showing where the mount points compared with the pole, and focus fits on one screen.</p>
+    <h2>What the software does</h2>
+    <p class="muted">The Pi serves a page to your phone or tablet. Home lists the night's steps in order, and the big button is always the next thing to do.</p>
     <ol class="night">
       <li><div class="shot"><img src="img/setup.jpg" style="object-position:center 0%" width="600" height="1298" alt="First-time setup: focal length, pixel size and image width" loading="lazy"></div><h3>Open its page</h3><p>On your home Wi-Fi, a field Wi-Fi you saved, or the Pi's own network as a backup. Use any browser, or the <a href="#app">free iPhone and iPad app</a>. The first time, three short steps set it up.</p></li>
       <li><div class="shot"><img src="img/polar.jpg?v=2" style="object-position:center 12%" width="600" height="1298" alt="Polar alignment: 40.2 arcminutes from the pole in large figures, with arrows to lower the altitude by 35 arcminutes and move west by 20" loading="lazy"></div><h3>Polar align</h3><p>Two plate-solved frames with a turn of RA between them, then a large live figure and an arrow for each bolt.</p></li>
@@ -400,17 +405,22 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <li><div class="shot"><img src="img/run.jpg?v=2" style="object-position:center 42%" width="600" height="1298" alt="Shooting Orion: frame 3 of 5, 7 minutes left, one dither so far" loading="lazy"></div><h3>Shoot and dither</h3><p>Frames done, time left and star size on the same page, and dithers on the original Star Adventurer. Check on it when you like.</p></li>
       <li><div class="shot"><img src="img/night.jpg?v=2" style="object-position:center 66%" width="600" height="1298" alt="Home in the red Night view: ready to shoot, with tonight's steps (polar alignment, focus, the plan, flats and darks) and Shoot the plan" loading="lazy"></div><h3>Flats, darks and Park</h3><p>Home lists flats and darks after the plan, before anything moves. Then Park, on the original Star Adventurer, or let it park at the end. Shown here in the red Night view.</p></li>
     </ol>
+    <div class="mini" style="margin-top:34px">
+      <div><span class="for sa">Original Star Adventurer</span><h3>Dithering</h3><p>A small random move between frames, never while the shutter is open. In RA over USB, and in Dec too with the Dec motor.</p></div>
+      <div><span class="for sa">Original Star Adventurer</span><h3>Shoot the whole plan</h3><p>With the Dec motor it goes to each mosaic panel in turn, shoots it, then parks at the end if you like.</p></div>
+      <div><span class="for">Every tracker</span><h3>Wi-Fi in the field</h3><p>Save a field Wi-Fi at home and it joins there by itself. With none in range, the Pi makes its own.</p></div>
+    </div>
     <p class="small" style="margin-top:22px">Screenshots from its simulator (a fake camera, mount and stars).</p>
   </div>
 </section>
 
 <section id="tracker">
   <div class="wrap" id="works">
-    <h2>Which tracker do you have?</h2>
-    <p class="muted">There are two ways to use it. Pick yours to see only that one: what it can do, what to buy and how to set it up. Not sure? See <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/will-it-work.md">Will it work with mine?</a> for trackers, cameras, lenses and Raspberry Pis.</p>
+    <h2>Choose your build</h2>
+    <p class="muted">Start with camera only, even on a Star Adventurer. Get one good night from it, then add the mount's USB, then the Dec motor. Each step is useful by itself.</p>
     <div class="choose">
-      <a class="pick" href="#sa" data-route="sa"><h3>Full control: the original Star Adventurer</h3><p>The first Sky-Watcher Star Adventurer: it has a mini-USB port and an <b>N / TIMELAPSE / S</b> switch. The rig drives it over USB, and with a Dec motor it goes to each target by itself.</p><span class="go">This route ↓</span></a>
-      <a class="pick" href="#other" data-route="other"><h3>Camera only: any other star tracker</h3><p>The Pi runs the camera, and you turn the tracker by hand. A Pi, a card, power and one USB lead to the camera: no USB hub and no extra parts.</p><span class="go">This route ↓</span></a>
+      <a class="pick" href="#sa" data-route="sa"><h3>Full control: the original Star Adventurer</h3><p>The first Sky-Watcher Star Adventurer: it has a mini-USB port and an <b>N / TIMELAPSE / S</b> switch. The Pi drives the mount over USB. A small motor on Dec is an optional second stage.</p><span class="go">This route ↓</span></a>
+      <a class="pick" href="#other" data-route="other"><h3>Camera only: any other star tracker</h3><p>The Pi runs the camera, and you turn the tracker by hand. A Pi, a card, power and one USB lead: nothing to solder, and nothing connected to the tracker.</p><span class="go">This route ↓</span></a>
     </div>
   </div>
 </section>
@@ -418,69 +428,99 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 <section id="sa" class="route">
   <div class="wrap" id="build"><span id="build-sa"></span><span id="usb"></span>
     <h2>Full control: the original Star Adventurer</h2>
-    <p class="muted">The Pi talks to the mount through its own mini-USB port. Do it in two steps: USB first, then add the Dec motor when you're ready.</p>
-    <div class="opts">
-      <div class="card"><span class="step">Step 1</span><h3>USB only</h3><ul><li>A USB hub, or a USB hub HAT (any make for the Zero 2 W), for the camera and the mount, and a mini-USB <b>data</b> lead (a charge-only lead won't work).</li><li>Sky-Watcher's Advanced firmware 3.130 on the mount, put on once from a Windows PC.</li><li>The rig turns RA for polar alignment and Go to, dithers in RA and parks. It tells you how far to turn Dec by hand.</li></ul></div>
-      <div class="card"><span class="step">Step 2</span><h3>Add the Dec motor</h3><ul><li>A 28BYJ-48 motor (5 V) with a ULN2003 driver board, a 200 mm GT2 belt, a 20-tooth pulley on the motor and a printed 60-tooth pulley on the Dec slow-motion shaft.</li><li>Full Go to on both axes, and Dec dithers.</li><li><b>Shoot the whole plan</b> goes to each mosaic panel in turn and shoots it.</li></ul></div>
-    </div>
-    <p class="small">Staying on Sky-Watcher's Standard firmware: only start and stop tracking, and RA dithers.</p>
-    <h3>What to buy</h3>
-    <table class="spec">
-      <tr><td>Computer</td><td>Raspberry Pi Zero 2 WH (the H means the pins are fitted), a microSD card and a 5 V supply of 2.5 A or more. A Pi 3, 4 or 5 works too; a 4 or 5 <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#which-raspberry-pi">needs a stronger supply</a>. The first Pi Zero and Zero W won't do: they can't run the 64-bit system this needs.</td></tr>
-      <tr><td>USB</td><td>On a Zero, a USB hub with an OTG adapter, or a USB hub HAT (any make for the Zero 2 W); a Pi 3, 4 or 5 has enough ports without one. Then a mini-USB data lead for the mount and a USB lead for the camera.</td></tr>
-      <tr><td>Dec motor</td><td>The motor, driver board, belt and pulleys above, an M3 nut and grub screw for the printed pulley, and six jumper wires.</td></tr>
-      <tr><td>Soldering</td><td>None with a Pi Zero 2 WH and an ordinary USB hub: the motor's wires push onto the Pi's pins. With a hub HAT, check that the motor's wires can still reach the Pi's pins. You make the motor mount and a camera riser to suit your rig; the guide gives the sizes.</td></tr>
-    </table>
-    <h3>Details</h3>
-    <table class="spec">
-      <tr><td>Mount settings</td><td>Dial on the star, switch in the middle (TIMELAPSE), Range of Rotation left at 360. To put that back: dial on the star, hold both arrow buttons for 5 seconds. The rig finds the mount by itself once it's plugged in.</td></tr>
-      <tr><td>Moves</td><td>RA turns at 72× by default (about 74× at most); the Dec motor at about 13.5° a minute. Go to refuses targets below a set height (15° by default). After a backward RA move, Go to takes up the play in the gears so tracking bites at once. After a Go to it waits until the stars hold still, then starts shooting.</td></tr>
-      <tr><td>Safety</td><td>A home position with guards against winding more than 180° away, Park and <b>Set home here</b>, and an option to park at the end of the night.</td></tr>
-    </table>
+    <p class="muted">Over USB alone, the rig dithers, turns RA by itself and tells you how far to turn Dec. Add the Dec motor when you want it to go to targets by itself.</p>
     <figure class="diag"><a class="zoom" href="img/star-adventurer.svg"><img src="img/star-adventurer.svg" width="1120" height="760" alt="The original Star Adventurer build: Pi Zero 2 WH, USB hub to the camera and the mount's mini-USB, and a ULN2003 board driving a 28BYJ-48 motor and belt on the Dec shaft" loading="lazy"></a><figcaption>RA over the mount's USB, Dec by a small motor and belt on the slow-motion shaft.</figcaption></figure>
-    <p class="guide"><a class="btn primary" href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/star-adventurer.md">Full guide: the original Star Adventurer</a></p>
-    <p class="small">Step by step from the parts to the first night, with the firmware, the Dec motor and daytime tests. Then carry on at <a href="#start">Get started</a>.</p>
+    <ol class="build">
+      <li><h3>Get the parts</h3>
+        <table class="spec">
+          <tr><td>Computer</td><td>Raspberry Pi Zero 2 <b>WH</b> (the H means the pins are fitted) and a microSD card, 16 GB or more. A Pi 3, 4 or 5 is supported too.</td></tr>
+          <tr><td>Power</td><td>A 5 V supply of 2.5 A or more. A Pi 4 or 5 <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#which-raspberry-pi">needs a stronger one</a>.</td></tr>
+          <tr><td>USB</td><td>On a Zero, a USB hub with an OTG adapter, or a hub HAT made for the Zero 2 W. A Pi 3, 4 or 5 has enough ports. Then a mini-USB <b>data</b> lead for the mount and a USB lead for the camera.</td></tr>
+          <tr><td>Dec motor (optional)</td><td>A 28BYJ-48 motor, <b>5 V</b> version, with a ULN2003 driver board; six female-to-female jumper wires; a 20-tooth GT2 pulley with a 5 mm bore; a closed 200 mm GT2 belt, 6 mm wide; an M3 nut and an M3 grub screw of about 8 mm.</td></tr>
+          <tr><td>To print or make</td><td>The <a href="https://github.com/dgsgc/star-tracker-controller/tree/main/hardware/dec-drive">60-tooth pulley</a>, printed in PETG (a PLA one wore out within a day). A motor mount, a camera riser and a box for the Pi, which you make to fit your rig.</td></tr>
+        </table></li>
+      <li><h3>Put the software on, and check the camera</h3>
+        <p>Follow <a href="#start">Software</a> below. Then run <b>Settings → Check my camera</b> indoors, with the lens cap on. It takes about two minutes. You can already use it as camera only.</p></li>
+      <li><h3>Prepare the mount</h3>
+        <p>The mount needs Sky-Watcher's own <b>Advanced firmware</b> (3.130) so the Pi can turn RA both ways. You put it on once, from a Windows PC. It's only for the original Star Adventurer: don't put it on a 2i, a Mini, a GTi or any other model.</p>
+        <p>After that, leave the dial on the star and the switch in the middle (TIMELAPSE). <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/star-adventurer.md#4-prepare-the-mount">Firmware steps</a></p></li>
+      <li><h3>Connect the mount and test it by day</h3>
+        <p>On a Zero, plug the camera and the mount into the hub, and the hub into the Pi's data port (the one marked USB, not PWR IN). The page says when it has found the mount. Then check that RA turns both ways, with a hand near the power.</p>
+        <p><a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/star-adventurer.md#6-test-it-by-day">The tests and what you should see</a></p></li>
+      <li><h3>Fit the Dec motor <span class="opt">Optional</span></h3>
+        <p>The motor turns the Dec slow-motion shaft through the belt. Fit the printed pulley on the shaft, opposite the rubber knob, with its screw on the flat.</p>
+        <ul><li><b>Motor mount:</b> the two shafts sit parallel, 58.6 mm apart with the 60-tooth pulley and the 200 mm belt. Use slots, not round holes, so you can set the belt.</li><li><b>Riser:</b> raise the camera until it clears the pulley and motor through a full turn of Dec.</li><li><b>Belt:</b> just taut. Too tight and the motor stalls; too loose and it skips.</li></ul>
+        <p>Unplug the Pi, then join the driver board to its pins. With a hub HAT, check first that the wires can still reach them: some HATs cover them.</p>
+        <table class="pins"><tr><th>ULN2003 board</th><td>IN1</td><td>IN2</td><td>IN3</td><td>IN4</td><td>5 V</td><td>GND</td></tr><tr><th>Pi pin</th><td>16</td><td>18</td><td>22</td><td>32</td><td>2</td><td>25</td></tr></table>
+        <p>Last, measure how far each motor step moves the camera, indoors. <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/star-adventurer.md#2-fit-the-dec-motor">All the sizes</a> · <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/star-adventurer.md#7-measure-the-dec-motor">Measuring it</a></p></li>
+      <li><h3>Check it can swing freely</h3>
+        <p>Turn both axes by hand through their full swing, watching the cables, the tripod legs and the lens. Do this before you raise the limits on how far the rig may move.</p></li>
+    </ol>
+    <div class="note"><b>Known fault in version 0.11.0:</b> the first Go to from home, with the camera at the pole, can turn RA the wrong way. Stay with it, and press <b>Stop</b> if it does.</div>
+    <p class="guide"><a class="btn primary" href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/star-adventurer.md">Full Star Adventurer guide</a></p>
+    <p class="small">Everything above in detail, with the settings to start from, the first night and what to do if something goes wrong.</p>
   </div>
 </section>
 
 <section id="other" class="route">
   <div class="wrap"><span id="build-st4"></span>
     <h2>Camera only: any other star tracker</h2>
-    <p class="muted">Your tracker follows the stars by itself, as usual, and you turn it by hand. The Pi runs the camera: one USB lead, with nothing to solder or connect to the tracker. Using it on yours? <a href="https://github.com/dgsgc/star-tracker-controller/issues">Tell us how it goes</a>.</p>
-    <table class="spec">
-      <tr><td>What you get</td><td>Bulb runs from your phone, focus, polar alignment (you turn RA), finding targets and mosaics from a plan (it says how far to turn), and flats and darks.</td></tr>
-      <tr><td>What you don't</td><td>Dithering, Go to and Park. Without dithering, fixed patterns from the sensor can show as faint streaks in the stack; darks and flats help.</td></tr>
-      <tr><td>What to buy</td><td>Raspberry Pi Zero 2 W, a microSD card, a 5 V supply of 2.5 A or more and a USB lead to the camera (micro-USB OTG on a Zero). A Pi 3, 4 or 5 works too; a 4 or 5 <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#which-raspberry-pi">needs a stronger supply</a>.</td></tr>
-      <tr><td>Your tracker</td><td>Nothing to choose: the rig asks what's on its USB ports, without moving anything. If no tracker answers, it runs the camera only.</td></tr>
-      <tr><td>Next for full control</td><td>The Star Adventurer 2i, the Star Adventurer Mini and the iOptron SkyGuider Pro. Have one, and could run a short test? <a href="https://github.com/dgsgc/star-tracker-controller/issues">Tell us on GitHub</a>.</td></tr>
-    </table>
+    <p class="muted">Your tracker follows the stars by itself, as usual. The Pi takes the exposures, checks focus, helps you polar align and tells you how far to turn for each target. There's no dithering, Go to or Park.</p>
     <figure class="diag"><a class="zoom" href="img/setup.svg"><img src="img/setup.svg" width="1120" height="520" alt="Camera only: a USB lead from the Raspberry Pi to the camera on the tracker, 5 V power to the Pi, and the phone on Wi-Fi; nothing connects the Pi to the tracker" loading="lazy"></a><figcaption>One USB lead to the camera. Nothing connects the Pi to the tracker.</figcaption></figure>
-    <p class="guide"><a class="btn primary" href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md">Camera only guide: any star tracker</a></p>
-    <p class="small">The parts, setting it up, <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#which-raspberry-pi">which Raspberry Pi</a> and <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#power">power</a>. Then carry on at <a href="#start">Get started</a>.</p>
+    <ol class="build">
+      <li><h3>Get the parts</h3>
+        <table class="spec">
+          <tr><td>Computer</td><td>Raspberry Pi Zero 2 W and a microSD card, 16 GB or more. A Pi 3, 4 or 5 is supported too.</td></tr>
+          <tr><td>Power</td><td>A 5 V supply or power bank, 2.5 A or more. A Pi 4 or 5 <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#which-raspberry-pi">needs a stronger one</a>.</td></tr>
+          <tr><td>USB</td><td>One lead to the camera: micro-USB (OTG) on a Zero, ordinary USB on a Pi 3, 4 or 5.</td></tr>
+        </table></li>
+      <li><h3>Put the software on</h3><p>See <a href="#start">Software</a> below, then come back here.</p></li>
+      <li><h3>Plug the camera in</h3><p>Use the Pi's data port (on a Zero, the one marked USB, not PWR IN). On the page, <b>Your tracker</b> should say <b>Camera only</b>.</p></li>
+      <li><h3>Check the camera</h3><p>Run <b>Settings → Check my camera</b> indoors, with the lens cap on. It takes about two minutes.</p></li>
+    </ol>
+    <p class="guide"><a class="btn primary" href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md">Full camera only guide</a></p>
+    <p class="small">Have a Star Adventurer 2i, a Star Adventurer Mini or an iOptron SkyGuider Pro? They're next for full control. <a href="https://github.com/dgsgc/star-tracker-controller/issues">Tell us on GitHub</a> if you could run a short test.</p>
   </div>
 </section>
 
 <section id="start">
   <div class="wrap">
-    <h2>Get started</h2>
-    <p class="muted">The same for both ways.</p>
-    <table class="spec">
-      <tr><td>Cameras</td><td><b>Supported:</b> Canon EOS DSLRs from about 2008 on with B on the mode dial, with autofocus on an STM lens; and the Pentax K DSLRs that <a href="https://github.com/asalamon74/pktriggercord">pktriggercord</a> supports, with that <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/testing-pentax.md">one extra program</a>, focused by hand (<a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/cameras.md#groups">not the KP, K-3 II, K-3 III or 645Z</a>). <b>Other cameras:</b> Canon EOS bodies with Bulb in M instead of B on the dial, Canon EOS mirrorless, and Nikon, Sony, Olympus / OM System and Panasonic bodies that offer Bulb over USB: a two-minute check on the bench tells you what works (see <a href="https://github.com/dgsgc/star-tracker-controller#cameras">Cameras</a>, with details by make in the <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/cameras.md">camera notes</a>); please <a href="https://github.com/dgsgc/star-tracker-controller/issues/new?template=camera-report.yml">send in a camera report</a>. <b>Not supported:</b> Fujifilm.</td></tr>
-      <tr><td>Lenses</td><td>For polar alignment and finding targets, about 24–85 mm on APS-C or 35–135 mm on full frame.</td></tr>
-      <tr><td>Narrowband filters</td><td>In <b>Settings → Camera</b>, switch on <b>Narrowband filter</b> and set longer photos, up to 30 seconds, for focus, polar alignment and Go to.</td></tr>
-      <tr><td>Computer</td><td>Raspberry Pi Zero 2 W, 3, 4 or 5, on Raspberry Pi OS Lite. The Zero 2 W is the one to get: it's small and uses the least power. A Pi 4 or 5 <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#which-raspberry-pi">needs a stronger supply</a>. The first Pi Zero and Zero W won't do: they can't run the 64-bit system this needs.</td></tr>
-    </table>
-    <ol class="steps" style="margin-top:30px">
-      <li><h3>Build it for your tracker</h3><p>Follow <a href="#sa">the original Star Adventurer</a> or <a href="#other">any other star tracker</a> above.</p></li>
-      <li><h3>Install it on the Pi</h3><p>Put Raspberry Pi OS Lite (64-bit) on a card with Raspberry Pi Imager, and in its settings set a hostname, your home Wi-Fi and SSH. The Wi-Fi is set there, on the computer, so your phone stays on its own Wi-Fi and never has to change networks. Then run the one-line installer below.</p></li>
-      <li><h3>Set it up from your phone</h3><p>On your phone, on that same Wi-Fi, open <b>http://tracker.local</b> (your Pi's name). Setup takes three short steps: your site, your lens and camera (focal length, pixel size and width), and your tracker, which it looks for by itself.</p></li>
-      <li><h3>First night</h3><p>Camera dial on <b>B</b> (or <b>M</b> if it has no B), lens on <b>MF</b>. Home lists the night's steps: polar alignment, focus, then <b>Open the plan</b> or <b>Shoot the plan</b> for a mosaic, or <b>Shoot without a plan</b>.</p></li>
-    </ol>
+    <h2>Software</h2>
+    <p class="muted">The same for both builds.</p>
+    <ol class="build">
+      <li><h3>Write the card</h3><p>Use Raspberry Pi Imager to put <b>Raspberry Pi OS Lite (64-bit)</b> on the card. In its settings, set a hostname (for example <code>tracker</code>), your user, your home Wi-Fi and its country, and SSH. A Zero 2 W joins 2.4 GHz Wi-Fi only.</p></li>
+      <li><h3>Run the installer</h3><p>Start the Pi, connect to it over SSH and paste this line:</p>
     <div class="cmd"><pre><code id="cmd">curl -fsSL https://raw.githubusercontent.com/dgsgc/star-tracker-controller/main/install.sh | sh</code></pre><button class="copy" type="button" id="copy">Copy</button></div>
-    <p class="small" style="margin-top:22px">Before the first night, check your camera indoors with the lens cap on: <b>Settings → Check my camera</b> on the phone page. It takes about two minutes, ticks each check as it's done, says what to do about any that fail, and ends with a report you can copy into a <a href="https://github.com/dgsgc/star-tracker-controller/issues/new?template=camera-report.yml">camera report</a>.</p>
+      <p class="small">Run it again later to update: it keeps your settings.</p></li>
+      <li><h3>Set it up from your phone</h3><p>On that same Wi-Fi, open <b>http://tracker.local</b> (your Pi's name). Three short steps ask for your site, your lens and camera, and look for your tracker.</p></li>
+      <li><h3>Your first night</h3><p>Camera dial on <b>B</b> (or <b>M</b> if it has no B), lens on <b>MF</b>. Then follow the steps on Home: polar align, focus, open a plan or shoot without one, then flats and darks. Stay with the rig for its first Go to, with <b>Stop</b> on the screen.</p></li>
+    </ol>
     <div class="appline" id="app"><a class="appstore" href="https://apps.apple.com/app/id6852890295"><img src="img/app-store-badge.svg" width="144" height="48" alt="Download Star Tracker Controller on the App Store"></a><p><b>On an iPhone or iPad?</b> The free app finds your controller on your Wi-Fi and opens its page by itself. No controller yet? It has a demo to try. It needs iOS or iPadOS 17 or later. <a href="support/">App help</a> · <a href="privacy/">Privacy</a></p></div>
-    <p class="small">Running the installer again updates it and keeps your settings: <a href="https://github.com/dgsgc/star-tracker-controller/releases/latest">what's new in the latest version</a>. Want to try it first? It has a simulator with a fake camera, mount and stars: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p>
     <figure class="diag"><a class="zoom" href="img/checklist.svg"><img src="img/checklist.svg" width="1120" height="470" alt="Checklist for the camera and the tracker before a night" loading="lazy"></a><figcaption>Before each night: the camera and tracker settings that matter.</figcaption></figure>
+  </div>
+</section>
+
+<section id="advice">
+  <div class="wrap">
+    <h2>Advice from our build</h2>
+    <div class="mini">
+      <div><h3>Which Raspberry Pi</h3><p>The Zero 2 WH: it's small and uses the least power. The first Pi Zero and Zero W won't work.</p></div>
+      <div><h3>Power</h3><p>If the Pi keeps restarting, change its USB power lead first. If it restarts when something moves, the supply is too weak. <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/hardware.md#power">More on power</a></p></div>
+      <div><h3>Camera and lens</h3><p>Easiest: a Canon EOS DSLR with B on the dial, and about 24–85 mm on APS-C or 35–135 mm on full frame. Use a dummy battery for a long night. <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/cameras.md">Camera notes</a></p></div>
+      <div><h3>Balance</h3><p>Keep RA slightly heavy on the east side, so its gears stay pressed together. Balanced exactly, or heavy to the west, it can tip through the slack and trail a photo.</p></div>
+      <div><h3>Cables</h3><p>Leave slack for the whole swing, and fix each cable near the camera so a tug doesn't reach the mount.</p></div>
+      <div><h3>Focus</h3><p>Focus on the stars every night, not by last night's number, and again after you change a filter.</p></div>
+      <div><h3>If autofocus fails</h3><p>Look at its photos. Nearly black: use longer ones. Nearly white: lower the ISO for alignment photos.</p></div>
+      <div><h3>Front filters</h3><p>A metal step ring holds one squarely. Very narrow filters lose light towards the edges with a wide lens: about 15 nm suits a 50 mm better than 6 nm.</p></div>
+      <div><h3>Mosaics</h3><p>Plan them with overlap, so you can use the sharper middle of each photo.</p></div>
+    </div>
+    <h3 class="riskh">Before you switch it on</h3>
+    <ul class="risks">
+      <li>You build this at your own risk. Sky-Watcher doesn't support adding the motor, and changing the mount may affect its warranty.</li>
+      <li>Unplug the Pi before you touch the wiring, and check each wire before switching on: a wrong one can damage the Pi.</li>
+      <li>The mount moves by itself. Keep fingers, hair and cables clear: it can't see a tripod leg, a cable or a wall.</li>
+      <li>Never point the camera at the Sun.</li>
+    </ul>
   </div>
 </section>
 
@@ -488,11 +528,12 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <div class="wrap">
     <h2>Questions</h2>
     <div class="faq">
+      <details><summary>Can I buy one ready made?</summary><p>No. There's no kit and no ready-made memory card. This is a guide and free software for building your own.</p></details>
+      <details><summary>Where can I ask if I get stuck?</summary><p><a href="https://github.com/dgsgc/star-tracker-controller/issues">Open an issue on GitHub</a>, or use the form below. Say which tracker, camera and Pi you have. Reports of what worked help other builders too.</p></details>
       <details><summary>Which trackers does it work with?</summary><p>Full control: the original Sky-Watcher Star Adventurer, over its own USB port.</p><p>Camera only: any other star tracker. The Pi runs the camera and you turn the tracker by hand.</p><p>Next for full control: the Star Adventurer 2i, the Star Adventurer Mini and the iOptron SkyGuider Pro.</p><p>Look yours up in <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/will-it-work.md">Will it work with mine?</a>, and once you've used it, <a href="https://github.com/dgsgc/star-tracker-controller/issues/new?template=tracker-report.yml">tell us how it went</a>.</p></details>
       <details><summary>Which cameras?</summary><p><b>Canon EOS DSLRs</b> from about 2008 on, with B on the mode dial. Autofocus needs an STM lens; focus others by hand.</p><p><b>Pentax K DSLRs</b> that <a href="https://github.com/asalamon74/pktriggercord">pktriggercord</a> supports, with that <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/testing-pentax.md">one extra program</a>. You focus by hand, and the photos are kept on the Pi. Newer bodies take exposures from 10 seconds to 20 minutes. The KP, K-3 II, K-3 III and 645Z <a href="https://github.com/dgsgc/star-tracker-controller/blob/main/docs/cameras.md#groups">can't be used</a>.</p><p><b>Other cameras:</b> Canon EOS bodies with no B on the dial (put it on M and it sets Bulb itself), Canon EOS mirrorless, and Nikon, Sony, Olympus / OM System and Panasonic bodies that offer Bulb over USB, focused by hand: run the <a href="https://github.com/dgsgc/star-tracker-controller#cameras">two-minute camera check</a> to see what works with yours, and tell us how it went.</p><p><b>Not supported:</b> Fujifilm.</p></details>
       <details><summary>Can it turn the mount itself?</summary><p>On the original Star Adventurer, yes: over USB it can start and stop tracking, turn RA for Go to and polar alignment, and park. Shooting a whole plan by itself also needs the Dec stepper motor. See <a href="#usb">Original Star Adventurer over USB</a>.</p></details>
       <details><summary>Do I need a laptop or internet in the field?</summary><p>No. Save the field's Wi-Fi at home and it joins it there by itself. With no known network in range, it makes its own network for your phone as a backup, and takes its clock from the phone so plate solving works anywhere.</p></details>
-      <details><summary>Which lenses work with plate solving?</summary><p>About 24–85 mm on APS-C, or 35–135 mm on full frame. Longer lenses can still take pictures, but polar alignment and finding targets may not work.</p></details>
       <details><summary>Do I need to solder anything?</summary><p>No, with a Pi Zero 2 WH and an ordinary USB hub on the original Star Adventurer: the Dec motor's wires push onto the Pi's pins. With a hub HAT, check that the motor's wires can still reach the Pi's pins. On any other tracker there's nothing to solder: one USB lead goes to the camera.</p></details>
       <details><summary>How do I get the frames off?</summary><p>They stay on the camera's card (on the Pi with a Pentax). Take the card out after the night, or copy them over the network from your computer with the fetch_frames tool, which never deletes anything from the card.</p></details>
       <details><summary>Can I try it without the hardware?</summary><p>Yes. The <a href="#app">iPhone and iPad app</a> has a demo of a night. There's also a simulator with a fake camera, mount and stars to run on a computer: see <a href="https://github.com/dgsgc/star-tracker-controller#try-it-without-hardware">Try it without hardware</a>.</p></details>
