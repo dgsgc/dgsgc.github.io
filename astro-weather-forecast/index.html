@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AWF: Astro Weather Forecast</title>
-<meta name="description" content="A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.">
+<meta name="description" content="A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. On the App Store and in your browser.">
 <meta property="og:title" content="AWF: Astro Weather Forecast">
-<meta property="og:description" content="A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.">
+<meta property="og:description" content="A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. On the App Store and in your browser.">
 <meta property="og:image" content="https://astroimagingtools.com/astro-weather-forecast/img/og.jpg?v=4">
 <meta property="og:url" content="https://astroimagingtools.com/astro-weather-forecast/">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
  "@type": "SoftwareApplication",
  "name": "AWF: Astro Weather Forecast",
  "alternateName": "AWF",
- "description": "A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. In your browser, and coming to the App Store.",
+ "description": "A free weather app for astronomers: clear hours tonight, cloud, rain, Moon, wind and dew at a glance, with the nights ahead. On the App Store and in your browser.",
  "url": "https://astroimagingtools.com/astro-weather-forecast/",
  "image": "https://astroimagingtools.com/astro-weather-forecast/img/og.jpg?v=4",
  "applicationCategory": "WeatherApplication",
@@ -188,6 +188,8 @@ footer a { color: var(--text2); }
 .window img { width: 100%; }
 .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .install.two { grid-template-columns: repeat(2, 1fr); }
+.appstore { display: inline-block; line-height: 0; }
+.appstore img { height: 48px; width: auto; display: block; }
 @media (max-width: 820px) { .grid2, .install.two { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .window { width: 38%; } }
 
@@ -407,7 +409,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
 <main>
 <div class="wrap hero awf-hero">
   <div>
-  <p class="status">In development. In your browser now, coming to the App Store.</p>
+  <p class="status">In development. On the App Store and in your browser.</p>
   <h1>Can you image or observe tonight?</h1>
   <p class="lead">AWF answers that at a glance: how many clear, dark hours you'll get, with cloud, rain, the Moon, wind, dew and seeing, and the nights ahead below.</p>
   <p class="muted">Free, for iPhone, iPad, Android and computers.</p>
@@ -425,11 +427,11 @@ footer .fbottom p:last-child { margin-bottom: 0; }
       <article class="feat"><div class="shot"><img src="img/feat-tonight.jpg?v=4" width="1000" height="958" alt="Tonight on AWF: mostly clear, 8 of 12 hours, with a coloured bar for each condition" loading="lazy"></div><div><h3>Tonight at a glance</h3><p>How many clear, dark hours you'll get, with a bar each for cloud, rain, the Moon, wind, dew and seeing.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-hours.jpg?v=4" width="1000" height="958" alt="Tonight hour by hour, with cloud, rain, wind, dew, seeing and temperature figures" loading="lazy"></div><div><h3>Hour by hour</h3><p>Every figure for the next 24 hours, or for any night ahead, coloured good, fair or poor.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-clouds.jpg?v=5" width="1000" height="958" alt="The Clouds page: a satellite cloud picture with a time slider, from the last few hours to the next hour" loading="lazy"></div><div><h3>Watch the clouds</h3><p>The latest satellite picture around you, the last few hours, and where the clouds are heading in the next hour (experimental). For most of Europe, Africa, the Middle East and eastern South America.</p></div></article>
-      <article class="feat"><div class="shot"><img src="img/feat-planets.jpg?v=4" width="1000" height="958" alt="The Planets page: when each one is up and its highest point, with a slider to look months ahead" loading="lazy"></div><div><h3>Planets</h3><p>When each one is up and how high it gets, with Jupiter's and Saturn's moons. Slide ahead to see how they change over the next six months.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-planets.jpg?v=5" width="1000" height="958" alt="The Planets page: when each one is up tonight, with a curve of its height" loading="lazy"></div><div><h3>Planets</h3><p>When each one is up and how high it gets, with Jupiter's and Saturn's moons.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-sun.jpg?v=4" width="1000" height="958" alt="Today&#x27;s photo of the Sun with its sunspots, and tabs for H-alpha and flares" loading="lazy"></div><div><h3>The Sun</h3><p>Clear daytime hours, and today's sunspot, H-alpha and flare pictures.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-night-view.jpg?v=4" width="1000" height="958" alt="The same page in Night view, all in red" loading="lazy"></div><div><h3>Night view</h3><p>Turns the whole app red to protect your night vision.</p></div></article>
       <article class="feat"><div class="shot"><img src="img/feat-places.jpg?v=4" width="1000" height="958" alt="The Places list: Sierra Nevada starred, with La Palma, Exmoor and Tucson saved" loading="lazy"></div><div><h3>Several places</h3><p>Save the places you observe from and switch between them. Your favourite opens first and, in the app, is on your widgets.</p></div></article>
-      <article class="feat"><div class="shot"><img src="img/feat-widgets.jpg?v=4" width="1000" height="958" alt="The large widget on an iPhone: tonight is mostly clear, with a dated circle for each of the next 10 nights" loading="lazy"></div><div><h3>Home Screen widgets</h3><p>Tonight and the nights ahead, for iPhone and iPad, in three sizes.</p></div></article>
+      <article class="feat"><div class="shot"><img src="img/feat-widgets.jpg?v=5" width="1000" height="958" alt="The large widget on an iPhone: tonight is partly clear, with a circle for each of the nights ahead" loading="lazy"></div><div><h3>Home Screen widgets</h3><p>Tonight and the nights ahead, for iPhone and iPad, in three sizes.</p></div></article>
     </div>
     <div class="minis"><div class="mini"><h3>The nights ahead</h3><p>Green, amber or red for each one, and the Moon. An outlined circle means the forecasts don't agree yet.</p></div><div class="mini"><h3>Coming up</h3><p>Meteor showers, conjunctions and planets at their best.</p></div><div class="mini"><h3>Choice of forecast models</h3><p>The list suits your part of the world, and includes ECMWF, the Met Office and an AI model.</p></div></div>
     <p class="small" style="margin-top:22px">Pictures from the iPhone and iPad app. <a href="#versions">What the browser version leaves out</a>.</p>
@@ -453,8 +455,8 @@ footer .fbottom p:last-child { margin-bottom: 0; }
   <div class="wrap">
     <h2>Get started</h2>
     <div class="install two">
+      <div class="card"><h3>iPhone and iPad</h3><p class="muted">Free on the App Store. It needs iOS or iPadOS 17 or later.</p><div class="btns"><a class="appstore" href="https://apps.apple.com/app/id6853357955"><img src="img/app-store-badge.svg" width="144" height="48" alt="Download AWF on the App Store"></a></div></div>
       <div class="card"><h3>Android and computers</h3><p class="muted">AWF runs in your browser, with nothing to install. To keep it on an Android home screen, open it in Chrome, then menu → <b>Add to Home screen</b> (or <b>Install app</b>).</p><div class="btns"><a class="btn primary" href="app/">Open AWF</a></div></div>
-      <div class="card"><h3>iPhone and iPad</h3><p class="muted" style="margin:0">The app is coming to the App Store, free. It needs iOS or iPadOS 17 or later.</p></div>
     </div>
   </div>
 </section>
@@ -466,7 +468,7 @@ footer .fbottom p:last-child { margin-bottom: 0; }
     <div class="faq">
       <details><summary>What counts as a clear hour?</summary><p>An hour that's dark, dry and less than a third cloud.</p></details>
       <details><summary>Does it work where I live?</summary><p>The forecast works worldwide. The Clouds card shows only where the satellite can see: most of Europe, Africa, the Middle East and eastern South America.</p></details>
-      <details id="versions"><summary>What does the browser version leave out?</summary><p>Seeing, the H-alpha pictures and the Home Screen widgets. The forecasts, cloud map, planets, Sun, saved places and Night view are the same.</p></details>
+      <details id="versions"><summary>What does the browser version leave out?</summary><p>Seeing, the H-alpha pictures and the Home Screen widgets. The forecasts, cloud map, planets, Sun, saved places and Night view are there too, and the Planets page has a slider to look up to six months ahead.</p></details>
       <details><summary>Which forecast model should I choose?</summary><p>It depends on where you live. If the forecast often looks wrong, try another one in Settings.</p></details>
       <details><summary>Does it need my exact location?</summary><p>No. The app asks for your approximate location only, or you can type a town. In a browser, <b>Use my location</b> may give an exact position. Whichever you use, it's rounded to about a kilometre before it's kept or sent. The <a href="privacy/">privacy page</a> lists what goes to each weather service.</p></details>
       <details><summary>Is it free?</summary><p>Yes. There's no account, no ads and no tracking.</p></details>
